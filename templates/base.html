@@ -640,81 +640,90 @@
                     </div>
                 </div>
 
-                <!-- Destination Detail Sidebar — PRO LEVEL REDESIGN -->
-                <div id="destSidebar" class="w-full md:w-[400px] lg:w-[440px] bg-white border-t md:border-t-0 md:border-l border-gray-100 flex flex-col h-[520px] md:h-[640px] overflow-y-auto flex-shrink-0 shadow-2xl" style="display: none;">
+                <!-- Destination Detail Sidebar — PRO LEVEL v2 -->
+                <div id="destSidebar" class="w-full md:w-[400px] lg:w-[440px] bg-white border-t md:border-t-0 md:border-l border-gray-100 flex flex-col h-[560px] md:h-[660px] overflow-hidden flex-shrink-0 shadow-2xl" style="display: none;">
 
-                    <!-- HERO IMAGE — taller, full overlay title -->
-                    <div class="relative h-48 sm:h-56 bg-gray-900 flex-shrink-0 overflow-hidden group">
+                    <!-- HERO IMAGE -->
+                    <div class="relative h-52 sm:h-60 bg-gray-900 flex-shrink-0 overflow-hidden group">
                         <img id="destImg" src="https://images.unsplash.com/photo-1588598198321-9735fd52455f?auto=format&fit=crop&w=900&q=85" alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                        <!-- Deep gradient overlay -->
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10"></div>
-                        <!-- Side glow accent -->
-                        <div class="absolute inset-0 bg-gradient-to-br from-orange-900/20 to-transparent pointer-events-none"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/5"></div>
+                        <div class="absolute inset-0 bg-gradient-to-br from-orange-900/15 to-transparent pointer-events-none"></div>
 
-                        <!-- Category Badge -->
+                        <!-- Badge -->
                         <span id="destBadge" class="absolute top-3 left-3 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-[#FF5B00] text-white shadow-lg backdrop-blur-sm">
                             ⭐ FEATURED
                         </span>
 
-                        <!-- Close Button -->
+                        <!-- Close -->
                         <button type="button" onclick="focusDestination('all')" title="Close" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-all cursor-pointer z-10 shadow-lg backdrop-blur-sm border border-white/10">
                             <i class="fa-solid fa-xmark text-sm"></i>
                         </button>
 
-                        <!-- Title block on image -->
-                        <div class="absolute bottom-0 left-0 right-0 p-4 pb-3">
-                            <p id="destSubtitle" class="text-[10px] font-black uppercase tracking-widest text-orange-400 mb-1 drop-shadow-md">Cultural Triangle</p>
-                            <h4 id="destTitle" class="text-lg sm:text-xl font-black leading-tight text-white drop-shadow-lg">🦁 Sigiriya Rock Fortress</h4>
+                        <!-- Title -->
+                        <div class="absolute bottom-0 left-0 right-0 px-4 pb-4">
+                            <p id="destSubtitle" class="text-[10px] font-black uppercase tracking-widest text-orange-400 mb-1">Cultural Triangle</p>
+                            <h4 id="destTitle" class="text-xl font-black leading-tight text-white drop-shadow-lg">🦁 Sigiriya Rock Fortress</h4>
                         </div>
                     </div>
 
-                    <!-- BODY -->
-                    <div class="flex-1 flex flex-col bg-white overflow-y-auto">
+                    <!-- SCROLLABLE BODY -->
+                    <div class="flex-1 overflow-y-auto flex flex-col">
 
-                        <!-- Description section -->
-                        <div class="px-4 pt-4 pb-3">
-                            <p id="destDesc" class="text-[13px] text-gray-600 leading-relaxed">
+                        <!-- Description -->
+                        <div class="px-5 pt-5 pb-4">
+                            <p id="destDesc" class="text-[13.5px] text-gray-600 leading-[1.7]">
                                 5th-century UNESCO sky palace carved atop a 200m sheer granite monolith. Marvel at ancient water gardens, mirror walls, and world-famous frescoes.
                             </p>
                         </div>
 
-                        <!-- INFO CARDS ROW -->
-                        <div class="px-4 pb-3 grid grid-cols-2 gap-2.5">
+                        <!-- Weather + Distance cards -->
+                        <div class="px-5 pb-4 space-y-3">
 
-                            <!-- Live Weather -->
-                            <div id="destWeatherContainer" class="col-span-2 flex items-center justify-between p-3 rounded-2xl bg-gradient-to-r from-sky-50 via-blue-50/80 to-cyan-50/40 border border-sky-100 text-xs shadow-sm">
-                                <div class="flex items-center gap-2.5 min-w-0">
-                                    <span id="destWeatherIcon" class="text-2xl flex-shrink-0 drop-shadow">⛅</span>
+                            <!-- Weather -->
+                            <div id="destWeatherContainer" class="flex items-center justify-between p-3.5 rounded-2xl bg-gradient-to-r from-sky-50 via-blue-50/80 to-cyan-50/40 border border-sky-100 shadow-sm">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <span id="destWeatherIcon" class="text-3xl flex-shrink-0">⛅</span>
                                     <div class="min-w-0">
-                                        <div class="flex items-center gap-2 flex-wrap">
-                                            <span id="destWeatherTemp" class="font-black text-sm text-gray-900">Checking...</span>
+                                        <div class="flex items-center gap-2">
+                                            <span id="destWeatherTemp" class="font-black text-base text-gray-900">--°C</span>
                                             <span id="destWeatherCondition" class="text-[9px] font-black text-sky-700 bg-sky-100 px-2 py-0.5 rounded-full uppercase tracking-wide">LIVE</span>
                                         </div>
-                                        <p id="destWeatherDetail" class="text-[10px] text-gray-500 truncate mt-0.5">Fetching live weather...</p>
+                                        <p id="destWeatherDetail" class="text-[11px] text-gray-500 truncate mt-0.5">Fetching weather...</p>
                                     </div>
                                 </div>
                                 <a href="https://open-meteo.com" target="_blank" class="text-[9px] font-bold text-sky-600 bg-white px-2 py-1 rounded-lg shadow-sm flex-shrink-0 border border-sky-100 hover:bg-sky-50 transition">Open-Meteo</a>
                             </div>
 
-                            <!-- Road Distance card -->
-                            <div class="col-span-2 p-3 rounded-2xl bg-gradient-to-br from-blue-50 via-sky-50/60 to-indigo-50/30 border border-blue-100 text-xs space-y-2.5 shadow-sm">
-                                <div class="flex items-center justify-between">
-                                    <div class="flex items-center gap-2 min-w-0">
-                                        <span class="text-xl flex-shrink-0">🛣️</span>
+                            <!-- Road Distance — prominent display, collapsed origin row -->
+                            <div id="destRoadDistanceCard" class="rounded-2xl bg-gradient-to-br from-blue-50 via-sky-50/60 to-indigo-50/30 border border-blue-100 shadow-sm overflow-hidden">
+
+                                <!-- Main distance row -->
+                                <div class="flex items-center justify-between px-4 py-3.5">
+                                    <div class="flex items-center gap-3 min-w-0">
+                                        <span class="text-2xl flex-shrink-0">🛣️</span>
                                         <div class="min-w-0">
-                                            <span id="destRoadKmText" class="font-black text-blue-950 text-sm leading-tight block">Calculating...</span>
-                                            <p id="destRoadTimeText" class="text-[10px] text-blue-600 font-bold truncate">Real road driving distance</p>
+                                            <span id="destRoadKmText" class="font-black text-blue-950 text-base leading-tight block">Calculating...</span>
+                                            <p id="destRoadTimeText" class="text-[11px] text-blue-600 font-bold truncate">Set a starting point below</p>
                                         </div>
                                     </div>
-                                    <span class="text-[9px] font-black text-blue-700 bg-blue-100 px-2 py-1 rounded-full flex-shrink-0">Real Roads</span>
+                                    <span class="text-[9px] font-black text-blue-700 bg-blue-100 px-2.5 py-1 rounded-full flex-shrink-0 ml-2">Real Roads</span>
                                 </div>
 
-                                <!-- Origin Selector -->
-                                <div class="border-t border-blue-100 pt-2.5 space-y-2">
-                                    <div class="flex items-center justify-between text-[10px] font-black text-gray-500">
-                                        <span class="uppercase tracking-wide">Measure From:</span>
-                                        <span id="activeOriginLabel" class="text-blue-700 font-black truncate max-w-[160px]">📍 My Location</span>
+                                <!-- Origin toggle row — always visible, compact -->
+                                <div class="border-t border-blue-100/80 px-4 py-2.5 flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        <i class="fa-solid fa-location-dot text-blue-500 text-xs flex-shrink-0"></i>
+                                        <span id="activeOriginLabel" class="text-[11px] font-black text-blue-700 truncate max-w-[180px]">📍 My Location</span>
                                     </div>
+                                    <!-- Toggle expand button -->
+                                    <button type="button" onclick="toggleOriginPicker()" id="originToggleBtn" class="text-[10px] font-black text-blue-600 hover:text-blue-800 bg-white border border-blue-200 px-2.5 py-1 rounded-full transition flex items-center gap-1 cursor-pointer flex-shrink-0">
+                                        <i class="fa-solid fa-pen-to-square text-[9px]"></i> Change
+                                    </button>
+                                </div>
+
+                                <!-- Collapsed origin picker (hidden by default) -->
+                                <div id="originPickerExpanded" class="border-t border-blue-100 px-4 pb-3 pt-2.5 space-y-2 bg-white/70" style="display:none;">
+                                    <p class="text-[10px] font-black text-gray-500 uppercase tracking-wide">Choose Starting Point:</p>
                                     <div class="flex items-center gap-1.5 relative">
                                         <button type="button" id="btnSidePickMyLocation" onclick="useMyLocation()" title="Use GPS" class="w-9 h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm transition flex items-center justify-center cursor-pointer flex-shrink-0 shadow-md">
                                             <i class="fa-solid fa-crosshairs text-sm"></i>
@@ -735,45 +744,39 @@
                             </div>
                         </div>
 
-                        <!-- ACTION BUTTONS — sticky bottom section -->
-                        <div class="mt-auto px-4 pb-4 pt-2 space-y-2.5 border-t border-gray-100 bg-white">
+                        <!-- ACTION BUTTONS -->
+                        <div class="mt-auto px-5 pb-5 pt-3 space-y-3 border-t border-gray-100 bg-white">
 
-                            <!-- Get Driving Route -->
+                            <!-- Get Driving Route — primary CTA -->
                             <button id="destDirectionsBtn"
                                     type="button"
                                     onclick="getDirectionsForCurrentSpot()"
-                                    class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-black text-sm transition-all shadow-lg shadow-blue-500/30 flex items-center justify-center gap-2.5 cursor-pointer active:scale-[0.98]">
-                                <i class="fa-solid fa-route text-base"></i>
+                                    class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-black text-[15px] transition-all shadow-xl shadow-blue-500/25 flex items-center justify-center gap-3 cursor-pointer active:scale-[0.98]">
+                                <i class="fa-solid fa-route text-lg"></i>
                                 <span>Get Driving Route</span>
                             </button>
 
-                            <!-- Tour / Vehicle Packages -->
+                            <!-- Explore Tours / Vehicle Packages -->
                             <button id="destActionBtn"
                                     type="button"
                                     onclick="viewSpotTours()"
-                                    class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-[#FF5B00] to-orange-500 hover:from-orange-600 hover:to-orange-500 text-white font-black text-sm transition-all shadow-lg shadow-orange-500/30 flex items-center justify-center gap-2.5 cursor-pointer active:scale-[0.98]">
-                                <i class="fa-solid fa-compass text-base"></i>
+                                    class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#FF5B00] to-orange-500 hover:from-orange-600 hover:to-orange-400 text-white font-black text-[15px] transition-all shadow-xl shadow-orange-500/25 flex items-center justify-center gap-3 cursor-pointer active:scale-[0.98]">
+                                <i class="fa-solid fa-compass text-lg"></i>
                                 <span id="destActionBtnText">Explore Tours &amp; Activities</span>
-                                <i class="fa-solid fa-arrow-right text-xs ml-auto"></i>
+                                <i class="fa-solid fa-arrow-right text-sm ml-auto"></i>
                             </button>
 
-                            <!-- WhatsApp — small inline text link, not full button -->
-                            <div class="flex items-center justify-center gap-1.5">
+                            <!-- WhatsApp subtle link -->
+                            <div class="flex items-center justify-center">
                                 <a id="destWhatsappBtn"
                                    href="https://wa.me/94770000000"
                                    target="_blank"
-                                   class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 hover:text-emerald-900 transition-colors">
-                                    <i class="fa-brands fa-whatsapp text-sm text-emerald-500"></i>
+                                   class="inline-flex items-center gap-2 text-[12px] font-bold text-emerald-700 hover:text-emerald-900 py-1 transition-colors">
+                                    <i class="fa-brands fa-whatsapp text-base text-emerald-500"></i>
                                     <span id="destWhatsappBtnText">Inquire via WhatsApp</span>
-                                    <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[9px] opacity-60"></i>
                                 </a>
                             </div>
-
-                            <!-- Helper hint -->
-                            <p class="text-[10px] text-gray-400 text-center">
-                                <i class="fa-solid fa-map-pin text-[9px] mr-1 text-orange-400"></i>
-                                Click any map pin to view its details
-                            </p>
                         </div>
                     </div>
                 </div>
@@ -2032,6 +2035,21 @@
             }
         }
 
+        function toggleOriginPicker() {
+            var picker = document.getElementById('originPickerExpanded');
+            var btn = document.getElementById('originToggleBtn');
+            if (!picker) return;
+            if (picker.style.display === 'none' || picker.style.display === '') {
+                picker.style.display = 'block';
+                if (btn) btn.innerHTML = '<i class="fa-solid fa-xmark text-[9px]"></i> Close';
+                var inp = document.getElementById('startLocationInput');
+                if (inp) setTimeout(function(){ inp.focus(); }, 100);
+            } else {
+                picker.style.display = 'none';
+                if (btn) btn.innerHTML = '<i class="fa-solid fa-pen-to-square text-[9px]"></i> Change';
+            }
+        }
+
         function useMyLocation() {
             activeOriginMode = 'gps';
             currentOriginCoords = cachedUserGpsCoords; // may be null until GPS resolves
@@ -2061,6 +2079,11 @@
                 if (currentSelectedSpot) {
                     updateSpotDistancePreview(currentSelectedSpot.coords);
                 }
+                // Auto-collapse picker after selection
+                var picker = document.getElementById('originPickerExpanded');
+                var btn = document.getElementById('originToggleBtn');
+                if (picker) picker.style.display = 'none';
+                if (btn) btn.innerHTML = '<i class="fa-solid fa-pen-to-square text-[9px]"></i> Change';
             });
         }
 
@@ -2229,6 +2252,12 @@
             closeAllLocationDropdowns();
 
             showMapToast(`🛣️ Origin set to ${name}`);
+
+            // Auto-collapse origin picker after town is selected
+            var picker = document.getElementById('originPickerExpanded');
+            var btn = document.getElementById('originToggleBtn');
+            if (picker) picker.style.display = 'none';
+            if (btn) btn.innerHTML = '<i class="fa-solid fa-pen-to-square text-[9px]"></i> Change';
 
             if (currentTargetCoords) {
                 calculateAndDrawRoute(currentTargetCoords, currentTargetName, currentOriginCoords, currentOriginLabel);
