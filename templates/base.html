@@ -713,7 +713,7 @@
                             <div class="flex items-center justify-between text-[10px] font-extrabold text-gray-500">
                                 <span>Starting From:</span>
                                 <span id="routeOriginStatusBadge"
-                                    class="text-blue-700 font-black truncate max-w-[150px]">📍 My Location</span>
+                                    class="text-blue-700 font-black truncate max-w-[150px]">📍 Location not set</span>
                             </div>
                             <div class="flex items-center gap-1 relative">
                                 <!-- GPS icon button -->
@@ -865,9 +865,9 @@
                                             <span class="text-xl flex-shrink-0">🛣️</span>
                                             <div class="min-w-0">
                                                 <span id="destRoadKmText"
-                                                    class="font-black text-blue-950 text-xs sm:text-sm leading-tight block">Calculating...</span>
+                                                    class="font-black text-blue-950 text-xs sm:text-sm leading-tight block">Road Distance</span>
                                                 <p id="destRoadTimeText"
-                                                    class="text-[10px] text-blue-600 font-bold truncate">Real road driving distance</p>
+                                                    class="text-[10px] text-blue-600 font-bold truncate">Choose starting point to calculate distance</p>
                                             </div>
                                         </div>
                                         <span
@@ -880,7 +880,7 @@
                                         <div class="flex items-center gap-1.5 min-w-0">
                                             <i class="fa-solid fa-location-dot text-blue-500 text-[11px] flex-shrink-0"></i>
                                             <span id="activeOriginLabel"
-                                                class="text-[10px] sm:text-[11px] font-black text-blue-700 truncate max-w-[200px]">📍 My Location</span>
+                                                class="text-[10px] sm:text-[11px] font-black text-blue-700 truncate max-w-[200px]">📍 Location not set</span>
                                         </div>
                                         <button type="button" onclick="toggleOriginPicker()" id="originToggleBtn"
                                             class="text-[10px] font-black text-blue-600 hover:text-blue-800 bg-white border border-blue-200 px-2 py-0.5 rounded-full transition flex items-center gap-1 cursor-pointer flex-shrink-0">
@@ -1342,9 +1342,9 @@
             galle: { key: 'galle', name: 'Galle Fort 🏰', coords: [6.0272, 80.2170], chipLabel: '🏰 Galle' },
             custom: { key: 'custom', name: 'Custom Map Pin 🎯', coords: null, isCustom: true, chipLabel: '🎯 Pick Map' }
         };
-        let selectedOriginKey = 'gps';
+        let selectedOriginKey = 'none';
         let currentOriginCoords = null;
-        let currentOriginLabel = '📍 My Location';
+        let currentOriginLabel = '';
         let locationSearchDebounce = null;
         let customPickedCoords = null;
         let isPickingOnMap = false;
@@ -2022,16 +2022,22 @@
             if (!kmText || !destCoords) return;
 
             let startCoords = currentOriginCoords;
-            let startLabel = currentOriginLabel || 'your location';
+            let startLabel = currentOriginLabel;
 
+            if (!startCoords && cachedUserGpsCoords) {
+                startCoords = cachedUserGpsCoords;
+                startLabel = 'your live location 📍';
+            }
+
+            // If user has NOT set an origin: do NOT calculate fake distance from Colombo!
             if (!startCoords) {
-                if (cachedUserGpsCoords) {
-                    startCoords = cachedUserGpsCoords;
-                    startLabel = 'your live location 📍';
-                } else {
-                    startCoords = [6.9271, 79.8612];
-                    startLabel = 'Colombo (Click My Location for GPS)';
+                kmText.textContent = 'Road Distance: Set Starting Point';
+                timeText.textContent = 'Choose your location to check drive distance & time';
+                const sideLabel = document.getElementById('activeOriginLabel');
+                if (sideLabel && (sideLabel.textContent === '📍 My Location' || !sideLabel.textContent.trim())) {
+                    sideLabel.textContent = '📍 Location not set';
                 }
+                return;
             }
 
             const dLat = (destCoords[0] - startCoords[0]) * 111;
@@ -2043,7 +2049,7 @@
             const durationStr = hours > 0 ? `${hours}h ${mins}m` : `${mins} mins`;
 
             kmText.textContent = `Road Distance: ~${roadKm} km`;
-            timeText.textContent = `Estimated ${durationStr} drive from ${startLabel}`;
+            timeText.textContent = `Estimated ${durationStr} drive from ${startLabel || 'your location'}`;
         }
 
         function viewSpotTours() {
@@ -2288,14 +2294,21 @@
             if (sideInput) sideInput.value = '';
             if (cardInput) cardInput.value = '';
             toggleClearOriginButtons(false);
-            currentOriginCoords = cachedUserGpsCoords;
-            currentOriginLabel = '📍 My Location';
-            activeOriginMode = 'gps';
+            if (cachedUserGpsCoords) {
+                currentOriginCoords = cachedUserGpsCoords;
+                currentOriginLabel = '📍 My Location';
+                activeOriginMode = 'gps';
+                updateMyLocationButtons(true);
+            } else {
+                currentOriginCoords = null;
+                currentOriginLabel = '';
+                activeOriginMode = 'none';
+                updateMyLocationButtons(false);
+            }
             const sideLabel = document.getElementById('activeOriginLabel');
-            if (sideLabel) sideLabel.textContent = '📍 My Location';
+            if (sideLabel) sideLabel.textContent = currentOriginLabel || '📍 Location not set';
             const cardBadge = document.getElementById('routeOriginStatusBadge');
-            if (cardBadge) cardBadge.textContent = '📍 My Location';
-            updateMyLocationButtons(true);
+            if (cardBadge) cardBadge.textContent = currentOriginLabel || '📍 Location not set';
             if (currentSelectedSpot) {
                 updateSpotDistancePreview(currentSelectedSpot.coords);
             }
@@ -2627,6 +2640,13 @@
 
         function _promptSelectOrigin() {
             showMapToast('⚠️ Please select your starting location first — use My Location, search a city, or Pick on Map!');
+            // Auto-expand origin picker in sidebar if collapsed
+            var picker = document.getElementById('originPickerExpanded');
+            var btn = document.getElementById('originToggleBtn');
+            if (picker && (picker.style.display === 'none' || picker.style.display === '')) {
+                picker.style.display = 'block';
+                if (btn) btn.innerHTML = '<i class="fa-solid fa-xmark text-[9px]"></i> Close';
+            }
             // Visually highlight the origin selector row in both sidebar and card
             ['destRoadDistanceCard', 'mapRouteCard'].forEach(function (panelId) {
                 const panel = document.getElementById(panelId);
