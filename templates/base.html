@@ -642,6 +642,15 @@
                 <div class="flex-grow h-[480px] md:h-[580px] lg:h-[600px] relative">
                     <div id="sriLankaMap" class="w-full h-full"></div>
 
+                    <!-- Floating Clear Route Button on Map (Visible when Route is Active) -->
+                    <div id="floatingRouteClearBtn" style="display:none;" class="absolute top-3 left-3 z-[1001]">
+                        <button type="button" onclick="clearActiveRoute()"
+                            class="px-3.5 py-1.5 rounded-xl bg-gray-900/95 hover:bg-black text-white text-xs font-black shadow-xl flex items-center gap-2 border border-white/20 transition cursor-pointer hover:scale-105 active:scale-95">
+                            <i class="fa-solid fa-xmark text-rose-400 text-sm"></i>
+                            <span>Clear Route</span>
+                        </button>
+                    </div>
+
                     <!-- Floating Map Theme Switcher (Ultra Colorful 3D Views) -->
                     <div
                         class="absolute top-3 right-3 z-[1000] bg-white/95 backdrop-blur-md p-1 rounded-2xl border border-gray-200/90 shadow-lg flex items-center gap-1">
@@ -924,8 +933,8 @@
                             <!-- Get Driving Route -->
                             <button id="destDirectionsBtn" type="button" onclick="getDirectionsForCurrentSpot()"
                                 class="w-full py-2.5 sm:py-3 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-xs sm:text-sm transition-all shadow-md shadow-blue-500/20 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]">
-                                <i class="fa-solid fa-route text-sm"></i>
-                                <span>Get Driving Route</span>
+                                <i class="fa-solid fa-route text-sm" id="destDirectionsBtnIcon"></i>
+                                <span id="destDirectionsBtnText">Get Driving Route</span>
                             </button>
 
                             <!-- Explore Tours / Vehicle Packages -->
@@ -1828,7 +1837,10 @@
             // Clear weather widget & active route on island overview
             const wBox = document.getElementById('destWeatherContainer');
             if (wBox) wBox.style.display = 'none';
-            clearActiveRoute();
+            clearActiveRoute(true);
+
+            // Hide zone spot pins so they don't form an overlapping clump ("guliya") at the destination!
+            clearSpotMarkers();
             currentActiveZoneCoords = null;
             currentActiveZoneTitle = '';
             currentSelectedSpot = null;
@@ -1846,6 +1858,11 @@
         // SHOW DEDICATED SPOT DETAIL (NO CLUTTERED 13-ITEM LIST)
         function showSpotDetail(spot, region) {
             if (!spot) return;
+            if (activeRoutePolyline) {
+                clearActiveRoute(true);
+            }
+            updateDirectionsButtonState(false);
+
             currentSelectedSpot = spot;
             currentSelectedRegion = region;
             currentTargetCoords = spot.coords;
@@ -2682,7 +2699,10 @@
                 if (durEl) durEl.textContent = 'Estimating...';
             }
 
-            clearActiveRoute();
+            clearActiveRoute(true);
+
+            // Hide zone spot pins so they don't form an overlapping clump ("guliya") at the destination!
+            clearSpotMarkers();
 
             // Determine origin: use forced coords → current saved origin → GPS cache → prompt user
             let originCoords = forceOriginCoords || currentOriginCoords;
@@ -2814,6 +2834,7 @@
                 }).addTo(leafletMapInstance);
 
                 leafletMapInstance.fitBounds(activeRoutePolyline.getBounds(), { padding: [55, 55] });
+                updateDirectionsButtonState(true);
                 return;
             }
 
@@ -2835,9 +2856,35 @@
             }).addTo(leafletMapInstance);
 
             leafletMapInstance.fitBounds(activeRoutePolyline.getBounds(), { padding: [50, 50] });
+            updateDirectionsButtonState(true);
         }
 
-        function clearActiveRoute() {
+        function updateDirectionsButtonState(isRouteActive) {
+            const btn = document.getElementById('destDirectionsBtn');
+            const icon = document.getElementById('destDirectionsBtnIcon');
+            const text = document.getElementById('destDirectionsBtnText');
+            const floatBtn = document.getElementById('floatingRouteClearBtn');
+
+            if (floatBtn) {
+                floatBtn.style.display = isRouteActive ? 'block' : 'none';
+            }
+
+            if (!btn) return;
+
+            if (isRouteActive) {
+                btn.onclick = function () { clearActiveRoute(false); };
+                btn.className = "w-full py-2.5 sm:py-3 px-4 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-700 hover:to-red-700 text-white font-extrabold text-xs sm:text-sm transition-all shadow-md shadow-red-500/25 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]";
+                if (icon) icon.className = "fa-solid fa-xmark text-sm";
+                if (text) text.textContent = "Clear Driving Route";
+            } else {
+                btn.onclick = getDirectionsForCurrentSpot;
+                btn.className = "w-full py-2.5 sm:py-3 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-xs sm:text-sm transition-all shadow-md shadow-blue-500/20 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]";
+                if (icon) icon.className = "fa-solid fa-route text-sm";
+                if (text) text.textContent = "Get Driving Route";
+            }
+        }
+
+        function clearActiveRoute(skipRestore) {
             isPickingOnMap = false;
             const mapEl = document.getElementById('sriLankaMap');
             if (mapEl) mapEl.style.cursor = '';
@@ -2860,6 +2907,22 @@
             }
             const card = document.getElementById('mapRouteCard');
             if (card) card.style.display = 'none';
+
+            updateDirectionsButtonState(false);
+
+            if (!skipRestore) {
+                // Restore zone tourist spots
+                if (currentSelectedRegion) {
+                    renderZoneSpotMarkers(currentSelectedRegion);
+                }
+                if (currentSelectedSpot) {
+                    highlightActiveSpotMarker(currentSelectedSpot.name);
+                    if (leafletMapInstance) {
+                        leafletMapInstance.flyTo(currentSelectedSpot.coords, 14.5, { duration: 1.1, easeLinearity: 0.25 });
+                    }
+                }
+                showMapToast('Driving route cleared');
+            }
         }
 
         // Close modal on backdrop click
