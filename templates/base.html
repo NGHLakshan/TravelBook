@@ -935,16 +935,6 @@
                                 <span id="destActionBtnText">Explore Tours &amp; Activities</span>
                                 <i class="fa-solid fa-arrow-right text-xs ml-auto"></i>
                             </button>
-
-                            <!-- WhatsApp link -->
-                            <div class="flex items-center justify-center pt-0.5">
-                                <a id="destWhatsappBtn" href="https://wa.me/94770000000" target="_blank"
-                                    class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 hover:text-emerald-900 transition-colors">
-                                    <i class="fa-brands fa-whatsapp text-sm text-emerald-500"></i>
-                                    <span id="destWhatsappBtnText">Inquire via WhatsApp</span>
-                                    <i class="fa-solid fa-arrow-up-right-from-square text-[8px] opacity-60"></i>
-                                </a>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -1915,8 +1905,6 @@
             const pkgHub = getPackageHub(spot, region);
             const actBtn = document.getElementById('destActionBtn');
             const actText = document.getElementById('destActionBtnText');
-            const waBtn = document.getElementById('destWhatsappBtn');
-            const waText = document.getElementById('destWhatsappBtnText');
 
             if (actBtn) actBtn.style.display = 'flex';
 
@@ -1932,15 +1920,6 @@
                 if (actBtn) {
                     actBtn.className = "w-full py-2.5 sm:py-3 px-4 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-extrabold text-xs sm:text-sm transition-all shadow-md shadow-orange-500/20 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]";
                 }
-            }
-
-            if (waText) {
-                waText.textContent = `Inquire Private Cab to ${spot.name}`;
-            }
-            if (waBtn) {
-                const msg = `Hello CeylonGo, I would like to plan a visit / private chauffeur ride to ${spot.name} (${spot.type || 'Attraction'})!`;
-                waBtn.href = 'https://wa.me/94770000000?text=' + encodeURIComponent(msg);
-                waBtn.className = "inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 hover:text-emerald-900 transition-colors";
             }
         }
 
