@@ -639,7 +639,7 @@
             <!-- Modal Body (Split: Map on left, Destination & Spots Info Card on right) -->
             <div class="flex-grow flex flex-col md:flex-row min-h-0 relative">
                 <!-- Interactive Map Canvas (Full vertical height for complete Sri Lanka teardrop shape) -->
-                <div class="flex-grow h-[480px] md:h-[640px] lg:h-[700px] xl:h-[730px] relative">
+                <div class="flex-grow h-[480px] md:h-[580px] lg:h-[600px] relative">
                     <div id="sriLankaMap" class="w-full h-full"></div>
 
                     <!-- Floating Map Theme Switcher (Ultra Colorful 3D Views) -->
@@ -788,9 +788,9 @@
                     </div>
                 </div>
 
-                <!-- Destination Detail Sidebar — PRO LEVEL v3 (Spacious & Scroll-Free) -->
+                <!-- Destination Detail Sidebar — PRO LEVEL v4 (Compact & Connected) -->
                 <div id="destSidebar"
-                    class="w-full md:w-[440px] lg:w-[480px] xl:w-[500px] bg-white border-t md:border-t-0 md:border-l border-gray-100 flex flex-col h-[520px] md:h-[640px] lg:h-[700px] xl:h-[730px] overflow-hidden flex-shrink-0 shadow-2xl"
+                    class="w-full md:w-[440px] lg:w-[470px] xl:w-[490px] bg-white border-t md:border-t-0 md:border-l border-gray-100 flex flex-col h-[500px] md:h-[580px] lg:h-[600px] overflow-hidden flex-shrink-0 shadow-2xl"
                     style="display: none;">
 
                     <!-- HERO IMAGE (Compact & Cinematic) -->
@@ -822,112 +822,104 @@
                         </div>
                     </div>
 
-                    <!-- SCROLLABLE BODY (Scroll-free on desktop) -->
-                    <div class="flex-1 overflow-y-auto flex flex-col justify-between">
+                    <!-- BODY (Natural Flow, Zero Awkward White Gap) -->
+                    <div class="flex-1 overflow-y-auto px-4 py-3 flex flex-col gap-2.5 bg-white">
 
-                        <div>
-                            <!-- Description (All lines clearly visible without cutoff) -->
-                            <div class="px-4 pt-3 pb-2">
-                                <p id="destDesc" class="text-xs sm:text-[13px] text-gray-600 leading-relaxed font-medium">
-                                    5th-century UNESCO sky palace carved atop a 200m sheer granite monolith. Marvel at ancient water gardens, mirror walls, and world-famous frescoes.
-                                </p>
+                        <!-- Description -->
+                        <p id="destDesc" class="text-xs sm:text-[13px] text-gray-600 leading-relaxed font-medium">
+                            5th-century UNESCO sky palace carved atop a 200m sheer granite monolith. Marvel at ancient water gardens, mirror walls, and world-famous frescoes.
+                        </p>
+
+                        <!-- Weather Widget -->
+                        <div id="destWeatherContainer"
+                            class="flex items-center justify-between p-2.5 rounded-xl bg-gradient-to-r from-sky-50 via-blue-50/80 to-cyan-50/40 border border-sky-100 shadow-2xs">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span id="destWeatherIcon" class="text-2xl flex-shrink-0">⛅</span>
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-2">
+                                        <span id="destWeatherTemp"
+                                            class="font-black text-sm text-gray-900">--°C</span>
+                                        <span id="destWeatherCondition"
+                                            class="text-[9px] font-black text-sky-700 bg-sky-100 px-1.5 py-0.5 rounded-full uppercase tracking-wide">LIVE</span>
+                                    </div>
+                                    <p id="destWeatherDetail" class="text-[10px] text-gray-500 truncate mt-0.5">Fetching weather...</p>
+                                </div>
+                            </div>
+                            <a href="https://open-meteo.com" target="_blank"
+                                class="text-[9px] font-bold text-sky-600 bg-white px-2 py-0.5 rounded-md shadow-2xs border border-sky-100 hover:bg-sky-50 transition flex-shrink-0">Open-Meteo</a>
+                        </div>
+
+                        <!-- Road Distance Card -->
+                        <div id="destRoadDistanceCard"
+                            class="rounded-xl bg-gradient-to-br from-blue-50 via-sky-50/60 to-indigo-50/30 border border-blue-100 shadow-2xs overflow-hidden">
+
+                            <!-- Main distance row -->
+                            <div class="flex items-center justify-between px-3 py-2">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <span class="text-xl flex-shrink-0">🛣️</span>
+                                    <div class="min-w-0">
+                                        <span id="destRoadKmText"
+                                            class="font-black text-blue-950 text-xs sm:text-sm leading-tight block">Road Distance</span>
+                                        <p id="destRoadTimeText"
+                                            class="text-[10px] text-blue-600 font-bold truncate">Choose starting point to calculate distance</p>
+                                    </div>
+                                </div>
+                                <span
+                                    class="text-[9px] font-black text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full flex-shrink-0 ml-1">Real Roads</span>
                             </div>
 
-                            <!-- Weather + Distance cards -->
-                            <div class="px-4 pb-2 space-y-2">
-
-                                <!-- Weather -->
-                                <div id="destWeatherContainer"
-                                    class="flex items-center justify-between p-2.5 rounded-xl bg-gradient-to-r from-sky-50 via-blue-50/80 to-cyan-50/40 border border-sky-100 shadow-2xs">
-                                    <div class="flex items-center gap-2.5 min-w-0">
-                                        <span id="destWeatherIcon" class="text-2xl flex-shrink-0">⛅</span>
-                                        <div class="min-w-0">
-                                            <div class="flex items-center gap-2">
-                                                <span id="destWeatherTemp"
-                                                    class="font-black text-sm text-gray-900">--°C</span>
-                                                <span id="destWeatherCondition"
-                                                    class="text-[9px] font-black text-sky-700 bg-sky-100 px-1.5 py-0.5 rounded-full uppercase tracking-wide">LIVE</span>
-                                            </div>
-                                            <p id="destWeatherDetail" class="text-[10px] text-gray-500 truncate mt-0.5">Fetching weather...</p>
-                                        </div>
-                                    </div>
-                                    <a href="https://open-meteo.com" target="_blank"
-                                        class="text-[9px] font-bold text-sky-600 bg-white px-2 py-0.5 rounded-md shadow-2xs border border-sky-100 hover:bg-sky-50 transition flex-shrink-0">Open-Meteo</a>
+                            <!-- Origin toggle row -->
+                            <div
+                                class="border-t border-blue-100/70 px-3 py-1.5 flex items-center justify-between gap-2 bg-white/50">
+                                <div class="flex items-center gap-1.5 min-w-0">
+                                    <i class="fa-solid fa-location-dot text-blue-500 text-[11px] flex-shrink-0"></i>
+                                    <span id="activeOriginLabel"
+                                        class="text-[10px] sm:text-[11px] font-black text-blue-700 truncate max-w-[200px]">📍 Location not set</span>
                                 </div>
+                                <button type="button" onclick="toggleOriginPicker()" id="originToggleBtn"
+                                    class="text-[10px] font-black text-blue-600 hover:text-blue-800 bg-white border border-blue-200 px-2 py-0.5 rounded-full transition flex items-center gap-1 cursor-pointer flex-shrink-0">
+                                    <i class="fa-solid fa-pen-to-square text-[9px]"></i> Change
+                                </button>
+                            </div>
 
-                                <!-- Road Distance — prominent display, collapsed origin row -->
-                                <div id="destRoadDistanceCard"
-                                    class="rounded-xl bg-gradient-to-br from-blue-50 via-sky-50/60 to-indigo-50/30 border border-blue-100 shadow-2xs overflow-hidden">
-
-                                    <!-- Main distance row -->
-                                    <div class="flex items-center justify-between px-3 py-2">
-                                        <div class="flex items-center gap-2.5 min-w-0">
-                                            <span class="text-xl flex-shrink-0">🛣️</span>
-                                            <div class="min-w-0">
-                                                <span id="destRoadKmText"
-                                                    class="font-black text-blue-950 text-xs sm:text-sm leading-tight block">Road Distance</span>
-                                                <p id="destRoadTimeText"
-                                                    class="text-[10px] text-blue-600 font-bold truncate">Choose starting point to calculate distance</p>
-                                            </div>
-                                        </div>
-                                        <span
-                                            class="text-[9px] font-black text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full flex-shrink-0 ml-1">Real Roads</span>
-                                    </div>
-
-                                    <!-- Origin toggle row -->
-                                    <div
-                                        class="border-t border-blue-100/70 px-3 py-1.5 flex items-center justify-between gap-2 bg-white/50">
-                                        <div class="flex items-center gap-1.5 min-w-0">
-                                            <i class="fa-solid fa-location-dot text-blue-500 text-[11px] flex-shrink-0"></i>
-                                            <span id="activeOriginLabel"
-                                                class="text-[10px] sm:text-[11px] font-black text-blue-700 truncate max-w-[200px]">📍 Location not set</span>
-                                        </div>
-                                        <button type="button" onclick="toggleOriginPicker()" id="originToggleBtn"
-                                            class="text-[10px] font-black text-blue-600 hover:text-blue-800 bg-white border border-blue-200 px-2 py-0.5 rounded-full transition flex items-center gap-1 cursor-pointer flex-shrink-0">
-                                            <i class="fa-solid fa-pen-to-square text-[9px]"></i> Change
+                            <!-- Collapsed origin picker (hidden by default) -->
+                            <div id="originPickerExpanded"
+                                class="border-t border-blue-100 px-3 pb-2.5 pt-2 space-y-1.5 bg-white/90"
+                                style="display:none;">
+                                <p class="text-[9px] font-black text-gray-500 uppercase tracking-wide">Choose Starting Point:</p>
+                                <div class="flex items-center gap-1.5 relative">
+                                    <button type="button" id="btnSidePickMyLocation" onclick="useMyLocation()"
+                                        title="Use GPS"
+                                        class="w-8 h-8 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs transition flex items-center justify-center cursor-pointer flex-shrink-0 shadow-sm">
+                                        <i class="fa-solid fa-crosshairs text-xs"></i>
+                                    </button>
+                                    <div class="relative flex-1">
+                                        <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 text-[10px]"></i>
+                                        <input type="text" id="startLocationInput"
+                                            onkeydown="handleInputKeyDown(event, false)"
+                                            oninput="handleStartLocationInput(this.value, false)"
+                                            onfocus="handleStartLocationInput(this.value, false)"
+                                            placeholder="Search city/town..." autocomplete="off"
+                                            class="w-full pl-7 pr-6 py-1.5 rounded-xl border border-gray-200 text-xs focus:outline-none focus:border-blue-500 bg-white font-semibold text-gray-800 placeholder-gray-400">
+                                        <button type="button" id="btnClearSideOrigin" onclick="clearTypedOrigin()"
+                                            style="display:none;" title="Clear"
+                                            class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 text-xs cursor-pointer">
+                                            <i class="fa-solid fa-circle-xmark"></i>
                                         </button>
-                                    </div>
-
-                                    <!-- Collapsed origin picker (hidden by default) -->
-                                    <div id="originPickerExpanded"
-                                        class="border-t border-blue-100 px-3 pb-2.5 pt-2 space-y-1.5 bg-white/90"
-                                        style="display:none;">
-                                        <p class="text-[9px] font-black text-gray-500 uppercase tracking-wide">Choose Starting Point:</p>
-                                        <div class="flex items-center gap-1.5 relative">
-                                            <button type="button" id="btnSidePickMyLocation" onclick="useMyLocation()"
-                                                title="Use GPS"
-                                                class="w-8 h-8 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs transition flex items-center justify-center cursor-pointer flex-shrink-0 shadow-sm">
-                                                <i class="fa-solid fa-crosshairs text-xs"></i>
-                                            </button>
-                                            <div class="relative flex-1">
-                                                <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 text-[10px]"></i>
-                                                <input type="text" id="startLocationInput"
-                                                    onkeydown="handleInputKeyDown(event, false)"
-                                                    oninput="handleStartLocationInput(this.value, false)"
-                                                    onfocus="handleStartLocationInput(this.value, false)"
-                                                    placeholder="Search city/town..." autocomplete="off"
-                                                    class="w-full pl-7 pr-6 py-1.5 rounded-xl border border-gray-200 text-xs focus:outline-none focus:border-blue-500 bg-white font-semibold text-gray-800 placeholder-gray-400">
-                                                <button type="button" id="btnClearSideOrigin" onclick="clearTypedOrigin()"
-                                                    style="display:none;" title="Clear"
-                                                    class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 text-xs cursor-pointer">
-                                                    <i class="fa-solid fa-circle-xmark"></i>
-                                                </button>
-                                                <div id="startLocationDropdown" style="display:none;"
-                                                    class="absolute left-0 right-0 bottom-full mb-1 bg-white border border-gray-200 rounded-xl shadow-2xl z-[1050] max-h-52 overflow-y-auto py-1">
-                                                </div>
-                                            </div>
-                                            <button type="button" onclick="startMapPickMode()" title="Pick on Map"
-                                                class="w-8 h-8 rounded-xl border border-orange-400 bg-orange-50 hover:bg-orange-100 text-orange-600 text-xs transition flex items-center justify-center cursor-pointer flex-shrink-0">
-                                                <i class="fa-solid fa-map-location-dot text-xs"></i>
-                                            </button>
+                                        <div id="startLocationDropdown" style="display:none;"
+                                            class="absolute left-0 right-0 bottom-full mb-1 bg-white border border-gray-200 rounded-xl shadow-2xl z-[1050] max-h-52 overflow-y-auto py-1">
                                         </div>
                                     </div>
+                                    <button type="button" onclick="startMapPickMode()" title="Pick on Map"
+                                        class="w-8 h-8 rounded-xl border border-orange-400 bg-orange-50 hover:bg-orange-100 text-orange-600 text-xs transition flex items-center justify-center cursor-pointer flex-shrink-0">
+                                        <i class="fa-solid fa-map-location-dot text-xs"></i>
+                                    </button>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- ACTION BUTTONS (Clean, punchy, compact) -->
-                        <div class="px-4 pb-3 pt-2 space-y-2 border-t border-gray-100 bg-white flex-shrink-0">
+                        <!-- ACTION BUTTONS (Directly beneath cards with tight spacing) -->
+                        <div class="pt-1 space-y-2 flex-shrink-0">
 
                             <!-- Get Driving Route -->
                             <button id="destDirectionsBtn" type="button" onclick="getDirectionsForCurrentSpot()"
