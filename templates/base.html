@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -34,38 +35,64 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Leaflet CSS for Interactive Destination Map -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
     <style>
-        body { 
+        body {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
         }
-        input, button, select, textarea {
+
+        input,
+        button,
+        select,
+        textarea {
             font-family: inherit;
         }
-        html { scroll-behavior: smooth; }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        .klook-shadow { box-shadow: 0 4px 20px -2px rgba(17, 24, 39, 0.08); }
-        .klook-shadow-hover:hover { box-shadow: 0 12px 30px -4px rgba(255, 91, 0, 0.15); }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .klook-shadow {
+            box-shadow: 0 4px 20px -2px rgba(17, 24, 39, 0.08);
+        }
+
+        .klook-shadow-hover:hover {
+            box-shadow: 0 12px 30px -4px rgba(255, 91, 0, 0.15);
+        }
+
         .no-select {
             -webkit-user-select: none;
             -moz-user-select: none;
             -ms-user-select: none;
             user-select: none;
         }
+
         .snap-mandatory {
             scroll-snap-type: x mandatory;
             -webkit-overflow-scrolling: touch;
         }
+
         .snap-start {
             scroll-snap-align: start;
         }
+
         /* 3D Game / Adventure Map Styling */
         #sriLankaMap {
             width: 100%;
@@ -73,13 +100,16 @@
             min-height: 380px;
             background: #aadaff;
         }
+
         .leaflet-container {
             font-family: inherit;
         }
+
         .game-badge-marker {
             background: transparent !important;
             border: none !important;
         }
+
         .game-badge-wrapper {
             transform: translate(-50%, -50%);
             display: inline-flex;
@@ -95,13 +125,15 @@
         .game-pin-label {
             display: none !important;
         }
+
         .zoom-compact .game-avatar-orb {
             width: 26px;
             height: 26px;
             font-size: 13px;
             border-width: 2px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
         }
+
         .zoom-compact .game-pin-label {
             display: none !important;
         }
@@ -112,8 +144,9 @@
             height: 32px;
             font-size: 15px;
             border-width: 2px;
-            box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
         }
+
         .zoom-detailed .game-pin-label {
             display: inline-block !important;
             margin-top: 3px;
@@ -125,8 +158,8 @@
             padding: 2px 8px;
             border-radius: 9999px;
             white-space: nowrap;
-            border: 1px solid rgba(255,255,255,0.7);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
             transition: transform 0.2s ease, background 0.2s ease;
         }
 
@@ -142,7 +175,7 @@
             border-radius: 9999px;
             white-space: nowrap;
             border: 1px solid #ffffff;
-            box-shadow: 0 4px 14px rgba(255,91,0,0.45);
+            box-shadow: 0 4px 14px rgba(255, 91, 0, 0.45);
             transform: scale(1.08);
             z-index: 99999 !important;
         }
@@ -157,53 +190,88 @@
             border-color: #ffffff;
             transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
         }
+
         .game-badge-wrapper:hover .game-avatar-orb {
             transform: scale(1.25) translateY(-3px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
             z-index: 99999 !important;
         }
+
         .orb-orange {
             background: linear-gradient(135deg, #FF5B00 0%, #ea580c 100%);
             box-shadow: 0 6px 18px rgba(255, 91, 0, 0.65);
         }
+
         .orb-amber {
             background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
             box-shadow: 0 6px 18px rgba(245, 158, 11, 0.65);
         }
+
         .orb-blue {
             background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
             box-shadow: 0 6px 18px rgba(37, 99, 235, 0.65);
         }
+
         .orb-purple {
             background: linear-gradient(135deg, #9333ea 0%, #7e22ce 100%);
             box-shadow: 0 6px 18px rgba(147, 51, 234, 0.65);
         }
+
         .orb-teal {
             background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
             box-shadow: 0 6px 18px rgba(13, 148, 136, 0.65);
         }
+
         .orb-emerald {
             background: linear-gradient(135deg, #10b981 0%, #059669 100%);
             box-shadow: 0 6px 18px rgba(16, 185, 129, 0.65);
         }
+
         .orb-cyan {
             background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
             box-shadow: 0 6px 18px rgba(6, 182, 212, 0.65);
         }
+
         .game-pulse-glow {
             animation: pulseGlow 2.2s infinite ease-in-out;
         }
+
         @keyframes pulseGlow {
-            0% { box-shadow: 0 0 0 0 rgba(255, 91, 0, 0.7); }
-            65% { box-shadow: 0 0 0 14px rgba(255, 91, 0, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(255, 91, 0, 0); }
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 91, 0, 0.7);
+            }
+
+            65% {
+                box-shadow: 0 0 0 14px rgba(255, 91, 0, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 91, 0, 0);
+            }
         }
+
         @keyframes shake {
-            0%,100% { transform: translateX(0); }
-            20% { transform: translateX(-6px); }
-            40% { transform: translateX(6px); }
-            60% { transform: translateX(-4px); }
-            80% { transform: translateX(4px); }
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            20% {
+                transform: translateX(-6px);
+            }
+
+            40% {
+                transform: translateX(6px);
+            }
+
+            60% {
+                transform: translateX(-4px);
+            }
+
+            80% {
+                transform: translateX(4px);
+            }
         }
 
         /* LOCAL SPOT PINS (Clean, Separated Google Maps / POI Style) */
@@ -217,10 +285,12 @@
             transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
             position: relative;
         }
+
         .spot-marker-container:hover {
             transform: translate(-50%, -50%) scale(1.18);
             z-index: 99999 !important;
         }
+
         .spot-pin-bubble {
             width: 32px;
             height: 32px;
@@ -234,6 +304,7 @@
             font-size: 15px;
             transition: all 0.2s ease;
         }
+
         .spot-marker-container:hover .spot-pin-bubble {
             background: #FF5B00;
             color: #ffffff;
@@ -241,9 +312,11 @@
             box-shadow: 0 6px 18px rgba(255, 91, 0, 0.6);
             transform: scale(1.1);
         }
+
         .spot-marker-container.active-spot {
             z-index: 10000 !important;
         }
+
         .spot-marker-container.active-spot .spot-pin-bubble {
             background: #FF5B00;
             color: #ffffff;
@@ -251,8 +324,10 @@
             box-shadow: 0 0 0 4px rgba(255, 91, 0, 0.35), 0 8px 20px rgba(255, 91, 0, 0.6);
             transform: scale(1.18);
         }
+
         .spot-pin-label {
-            display: none; /* Clean POI mode: Hidden by default so nearby places never stack or overlap */
+            display: none;
+            /* Clean POI mode: Hidden by default so nearby places never stack or overlap */
             position: absolute;
             top: 100%;
             left: 50%;
@@ -275,6 +350,7 @@
             pointer-events: none;
             z-index: 999;
         }
+
         /* Show full badge ONLY for active spot or hovered spot */
         .spot-marker-container:hover .spot-pin-label,
         .spot-marker-container.active-spot .spot-pin-label {
@@ -289,10 +365,12 @@
     </style>
     {% block extra_head %}{% endblock %}
 </head>
+
 <body class="bg-[#F6F7F9] text-gray-800 antialiased min-h-screen flex flex-col">
 
     <!-- Top Announcement Bar -->
-    <div class="bg-gradient-to-r from-orange-600 to-amber-500 text-white text-xs sm:text-sm font-semibold py-2 px-4 text-center flex items-center justify-center gap-2">
+    <div
+        class="bg-gradient-to-r from-orange-600 to-amber-500 text-white text-xs sm:text-sm font-semibold py-2 px-4 text-center flex items-center justify-center gap-2">
         <span>✨ Explore Sri Lanka with Verified Local Hosts & Drivers</span>
         <span class="hidden md:inline">• 24/7 Dedicated Concierge</span>
         <span class="bg-white/20 px-2 py-0.5 rounded-full text-xs">Best Price Guarantee</span>
@@ -305,21 +383,25 @@
                 <!-- Brand Logo -->
                 <div class="flex items-center gap-8">
                     <a href="{% url 'home' %}" class="flex items-center gap-2 group">
-                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FF5B00] to-amber-500 flex items-center justify-center text-white shadow-md shadow-orange-500/30 group-hover:scale-105 transition">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FF5B00] to-amber-500 flex items-center justify-center text-white shadow-md shadow-orange-500/30 group-hover:scale-105 transition">
                             <i class="fa-solid fa-compass text-xl"></i>
                         </div>
                         <div>
-                            <span class="text-2xl font-black tracking-tight text-gray-900">Ceylon<span class="text-[#FF5B00]">Go</span></span>
-                            <span class="hidden sm:block text-[10px] uppercase font-bold tracking-widest text-gray-400">Travel & Experiences</span>
+                            <span class="text-2xl font-black tracking-tight text-gray-900">Ceylon<span
+                                    class="text-[#FF5B00]">Go</span></span>
+                            <span
+                                class="hidden sm:block text-[10px] uppercase font-bold tracking-widest text-gray-400">Travel
+                                & Experiences</span>
                         </div>
                     </a>
 
                     <!-- Top Search Bar (Desktop) -->
                     <div class="hidden lg:block relative w-80">
                         <form action="{% url 'home' %}" method="GET">
-                            <input type="text" name="q" value="{{ search_query|default:'' }}" 
-                                   placeholder="Search tours, attractions, or destinations..." 
-                                   class="w-full pl-10 pr-4 py-2.5 text-sm bg-gray-100/80 border border-transparent rounded-full focus:bg-white focus:border-[#FF5B00] focus:ring-2 focus:ring-orange-100 transition outline-none">
+                            <input type="text" name="q" value="{{ search_query|default:'' }}"
+                                placeholder="Search tours, attractions, or destinations..."
+                                class="w-full pl-10 pr-4 py-2.5 text-sm bg-gray-100/80 border border-transparent rounded-full focus:bg-white focus:border-[#FF5B00] focus:ring-2 focus:ring-orange-100 transition outline-none">
                             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-gray-400 text-sm"></i>
                         </form>
                     </div>
@@ -333,10 +415,10 @@
                     </nav>
 
                     <!-- Interactive Destination Map CTA Button -->
-                    <button type="button" 
-                            onclick="openMapModal()" 
-                            class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 hover:from-[#FF5B00] hover:to-orange-600 text-white shadow-md transition-all duration-300 hover:shadow-orange-500/25 group cursor-pointer border border-gray-700/50">
-                        <i class="fa-solid fa-map-location-dot text-amber-400 group-hover:text-white transition-colors text-sm"></i>
+                    <button type="button" onclick="openMapModal()"
+                        class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 hover:from-[#FF5B00] hover:to-orange-600 text-white shadow-md transition-all duration-300 hover:shadow-orange-500/25 group cursor-pointer border border-gray-700/50">
+                        <i
+                            class="fa-solid fa-map-location-dot text-amber-400 group-hover:text-white transition-colors text-sm"></i>
                         <span>Explore 3D Map</span>
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                     </button>
@@ -357,13 +439,15 @@
                 <!-- Col 1: About -->
                 <div class="md:col-span-1">
                     <div class="flex items-center gap-2 mb-4">
-                        <div class="w-8 h-8 rounded-lg bg-[#FF5B00] flex items-center justify-center text-white font-bold">
+                        <div
+                            class="w-8 h-8 rounded-lg bg-[#FF5B00] flex items-center justify-center text-white font-bold">
                             <i class="fa-solid fa-compass"></i>
                         </div>
                         <span class="text-xl font-black text-white">Ceylon<span class="text-[#FF5B00]">Go</span></span>
                     </div>
                     <p class="text-sm leading-relaxed text-gray-400 mb-4">
-                        Sri Lanka's premier direct-to-vendor travel booking platform. Enjoy curated villas, reliable chauffeurs, and epic adventures with instant WhatsApp confirmation.
+                        Sri Lanka's premier direct-to-vendor travel booking platform. Enjoy curated villas, reliable
+                        chauffeurs, and epic adventures with instant WhatsApp confirmation.
                     </p>
                     <div class="flex items-center gap-3 text-lg text-gray-400">
                         <a href="#" class="hover:text-white transition"><i class="fa-brands fa-facebook"></i></a>
@@ -377,11 +461,16 @@
                 <div>
                     <h4 class="text-white text-sm font-bold uppercase tracking-wider mb-4">Popular Categories</h4>
                     <ul class="space-y-2 text-sm">
-                        <li><a href="/?cat=ella-signature" class="hover:text-white transition">🏔️ Ella Signature Experiences</a></li>
-                        <li><a href="/?cat=tea-trails" class="hover:text-white transition">🌿 Tea Trails & Mountain</a></li>
-                        <li><a href="/?cat=nature-waterfalls" class="hover:text-white transition">💦 Nature & Waterfall Escapes</a></li>
-                        <li><a href="/?cat=wildlife-encounters" class="hover:text-white transition">🦌 Wildlife Encounters</a></li>
-                        <li><a href="/?cat=bespoke-journeys" class="hover:text-white transition">🚐 Bespoke Private Journeys</a></li>
+                        <li><a href="/?cat=ella-signature" class="hover:text-white transition">🏔️ Ella Signature
+                                Experiences</a></li>
+                        <li><a href="/?cat=tea-trails" class="hover:text-white transition">🌿 Tea Trails & Mountain</a>
+                        </li>
+                        <li><a href="/?cat=nature-waterfalls" class="hover:text-white transition">💦 Nature & Waterfall
+                                Escapes</a></li>
+                        <li><a href="/?cat=wildlife-encounters" class="hover:text-white transition">🦌 Wildlife
+                                Encounters</a></li>
+                        <li><a href="/?cat=bespoke-journeys" class="hover:text-white transition">🚐 Bespoke Private
+                                Journeys</a></li>
                     </ul>
                 </div>
 
@@ -389,26 +478,34 @@
                 <div>
                     <h4 class="text-white text-sm font-bold uppercase tracking-wider mb-4">Why CeylonGo</h4>
                     <ul class="space-y-2 text-sm">
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> 100% Best Price Guarantee</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> No Sign-Up Needed</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> Instant WhatsApp Response</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> Hand-picked Local Vendors</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> Safe & Secure Transactions</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> 100% Best
+                            Price Guarantee</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> No Sign-Up
+                            Needed</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> Instant
+                            WhatsApp Response</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> Hand-picked
+                            Local Vendors</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> Safe &
+                            Secure Transactions</li>
                     </ul>
                 </div>
 
                 <!-- Col 4: Contact -->
                 <div>
                     <h4 class="text-white text-sm font-bold uppercase tracking-wider mb-4">Customer Support</h4>
-                    <p class="text-sm text-gray-400 mb-4">Have a question or custom itinerary request? Message our travel concierge anytime.</p>
-                    <a href="https://wa.me/{{ admin_phone|default:'94770000000' }}" target="_blank" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#25D366] text-white text-sm font-bold hover:bg-green-600 transition shadow-lg shadow-green-900/30">
+                    <p class="text-sm text-gray-400 mb-4">Have a question or custom itinerary request? Message our
+                        travel concierge anytime.</p>
+                    <a href="https://wa.me/{{ admin_phone|default:'94770000000' }}" target="_blank"
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#25D366] text-white text-sm font-bold hover:bg-green-600 transition shadow-lg shadow-green-900/30">
                         <i class="fa-brands fa-whatsapp text-lg"></i>
                         Chat on WhatsApp
                     </a>
                 </div>
             </div>
 
-            <div class="pt-8 border-t border-gray-800 text-center text-xs text-gray-500 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div
+                class="pt-8 border-t border-gray-800 text-center text-xs text-gray-500 flex flex-col sm:flex-row justify-between items-center gap-4">
                 <p>&copy; 2026 CeylonGo Travel Platform. All rights reserved.</p>
                 <div class="flex gap-4">
                     <a href="#" class="hover:text-gray-400">Privacy Policy</a>
@@ -422,20 +519,17 @@
     {% block extra_scripts %}{% endblock %}
 
     <!-- ===== SEARCH BACKDROP — only dims content BELOW search bar, no ugly full-page blur ===== -->
-    <div id="searchBackdrop"
-         style="display:none; position:fixed; z-index:99998;
+    <div id="searchBackdrop" style="display:none; position:fixed; z-index:99998;
                 left:0; right:0; bottom:0;
                 background:rgba(10,15,30,0.55);
-                transition:opacity 0.2s ease;"
-         aria-hidden="true">
+                transition:opacity 0.2s ease;" aria-hidden="true">
     </div>
 
     <!-- ===== PORTAL SEARCH DROPDOWN — fixed to body, escapes all parent stacking contexts ===== -->
-    <div id="searchDropdown"
-         style="display:none; position:fixed; z-index:99999; background:#fff; border-radius:20px;
+    <div id="searchDropdown" style="display:none; position:fixed; z-index:99999; background:#fff; border-radius:20px;
                 box-shadow:0 24px 64px -4px rgba(0,0,0,0.18), 0 8px 24px -4px rgba(255,91,0,0.08);
                 border:1px solid #f1f5f9; overflow-y:auto; max-height:480px; transition:opacity 0.15s ease;"
-         aria-live="polite">
+        aria-live="polite">
         <!-- Loading state -->
         <div id="searchLoading" style="display:none;" class="px-5 py-4 flex items-center gap-3 text-gray-500 text-sm">
             <i class="fa-solid fa-spinner fa-spin text-[#FF5B00]"></i>
@@ -452,73 +546,91 @@
     </div>
 
     <!-- ===== LEAFLET JS FOR 3D DESTINATION MAP ===== -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
     <!-- ===== 3D SRI LANKA DESTINATION EXPLORER MODAL ===== -->
-    <div id="destinationMapModal" 
-         class="fixed inset-0 z-[99999] bg-black/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
-         style="display:none;"
-         aria-modal="true" role="dialog">
-        
-        <div class="bg-white w-full max-w-6xl rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh] border border-gray-100">
+    <div id="destinationMapModal"
+        class="fixed inset-0 z-[99999] bg-black/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
+        style="display:none;" aria-modal="true" role="dialog">
+
+        <div
+            class="bg-white w-full max-w-6xl xl:max-w-7xl rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[94vh] border border-gray-100">
             <!-- Modal Header -->
-            <div class="px-5 py-4 bg-gray-900 text-white flex items-center justify-between border-b border-gray-800 flex-shrink-0">
+            <div
+                class="px-5 py-4 bg-gray-900 text-white flex items-center justify-between border-b border-gray-800 flex-shrink-0">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FF5B00] to-amber-500 flex items-center justify-center text-white text-lg shadow-md">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FF5B00] to-amber-500 flex items-center justify-center text-white text-lg shadow-md">
                         <i class="fa-solid fa-earth-asia"></i>
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
-                            <h3 class="text-base sm:text-lg font-black tracking-tight text-white">Sri Lanka Interactive Destination Map</h3>
-                            <span class="text-[10px] font-bold uppercase tracking-wider bg-orange-500/20 text-orange-400 border border-orange-500/30 px-2 py-0.5 rounded-full hidden sm:inline-block">Live Coverage</span>
+                            <h3 class="text-base sm:text-lg font-black tracking-tight text-white">Sri Lanka Interactive
+                                Destination Map</h3>
+                            <span
+                                class="text-[10px] font-bold uppercase tracking-wider bg-orange-500/20 text-orange-400 border border-orange-500/30 px-2 py-0.5 rounded-full hidden sm:inline-block">Live
+                                Coverage</span>
                         </div>
-                        <p class="text-xs text-gray-400">Click any destination pin or region pill to explore verified tours & key attractions</p>
+                        <p class="text-xs text-gray-400">Click any destination pin or region pill to explore verified
+                            tours & key attractions</p>
                     </div>
                 </div>
 
-                <button type="button" 
-                        onclick="closeMapModal()" 
-                        class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-gray-300 hover:text-white flex items-center justify-center transition cursor-pointer">
+                <button type="button" onclick="closeMapModal()"
+                    class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-gray-300 hover:text-white flex items-center justify-center transition cursor-pointer">
                     <i class="fa-solid fa-xmark text-sm"></i>
                 </button>
             </div>
 
             <!-- Quick Region Filter Pills -->
-            <div class="px-4 py-2.5 bg-gray-50 border-b border-gray-200/80 flex items-center justify-between gap-2 flex-shrink-0 overflow-x-auto no-scrollbar">
+            <div
+                class="px-4 py-2.5 bg-gray-50 border-b border-gray-200/80 flex items-center justify-between gap-2 flex-shrink-0 overflow-x-auto no-scrollbar">
                 <div class="flex items-center gap-1.5 min-w-max py-0.5">
-                    <button type="button" data-zone="all" onclick="focusDestination('all')" class="zone-pill px-3 py-1 rounded-full text-xs font-black bg-gray-900 text-white border border-gray-900 whitespace-nowrap transition cursor-pointer shadow-sm">
+                    <button type="button" data-zone="all" onclick="focusDestination('all')"
+                        class="zone-pill px-3 py-1 rounded-full text-xs font-black bg-gray-900 text-white border border-gray-900 whitespace-nowrap transition cursor-pointer shadow-sm">
                         🗺️ All Island
                     </button>
 
-                    <span class="text-[10px] font-black uppercase tracking-wider text-orange-600 bg-orange-100/90 px-2 py-0.5 rounded-md whitespace-nowrap select-none ml-1">
+                    <span
+                        class="text-[10px] font-black uppercase tracking-wider text-orange-600 bg-orange-100/90 px-2 py-0.5 rounded-md whitespace-nowrap select-none ml-1">
                         ⭐ OUR DIRECT HUBS:
                     </span>
-                    <button type="button" data-zone="ella_nuwara_eliya" onclick="focusDestination('ella_nuwara_eliya')" class="zone-pill px-3 py-1 rounded-full text-xs font-bold bg-white hover:bg-orange-50 text-gray-800 border border-gray-200 whitespace-nowrap transition cursor-pointer">
+                    <button type="button" data-zone="ella_nuwara_eliya" onclick="focusDestination('ella_nuwara_eliya')"
+                        class="zone-pill px-3 py-1 rounded-full text-xs font-bold bg-white hover:bg-orange-50 text-gray-800 border border-gray-200 whitespace-nowrap transition cursor-pointer">
                         🏔️ Ella & Nuwara Eliya
                     </button>
-                    <button type="button" data-zone="south_coast_yala" onclick="focusDestination('south_coast_yala')" class="zone-pill px-3 py-1 rounded-full text-xs font-bold bg-white hover:bg-orange-50 text-gray-800 border border-gray-200 whitespace-nowrap transition cursor-pointer">
+                    <button type="button" data-zone="south_coast_yala" onclick="focusDestination('south_coast_yala')"
+                        class="zone-pill px-3 py-1 rounded-full text-xs font-bold bg-white hover:bg-orange-50 text-gray-800 border border-gray-200 whitespace-nowrap transition cursor-pointer">
                         🦌 South Coast & Yala Safari
                     </button>
-                    <button type="button" data-zone="colombo_west" onclick="focusDestination('colombo_west')" class="zone-pill px-3 py-1 rounded-full text-xs font-bold bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 whitespace-nowrap transition cursor-pointer">
+                    <button type="button" data-zone="colombo_west" onclick="focusDestination('colombo_west')"
+                        class="zone-pill px-3 py-1 rounded-full text-xs font-bold bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 whitespace-nowrap transition cursor-pointer">
                         🚐 Private Cabs & Chauffeurs
                     </button>
 
-                    <span class="text-[10px] font-black uppercase tracking-wider text-gray-400 whitespace-nowrap select-none ml-2">
+                    <span
+                        class="text-[10px] font-black uppercase tracking-wider text-gray-400 whitespace-nowrap select-none ml-2">
                         EXPLORE ZONES:
                     </span>
-                    <button type="button" data-zone="northern_jaffna" onclick="focusDestination('northern_jaffna')" class="zone-pill px-3 py-1 rounded-full text-xs font-bold bg-white hover:bg-purple-50 text-purple-700 border border-purple-200 whitespace-nowrap transition cursor-pointer">
+                    <button type="button" data-zone="northern_jaffna" onclick="focusDestination('northern_jaffna')"
+                        class="zone-pill px-3 py-1 rounded-full text-xs font-bold bg-white hover:bg-purple-50 text-purple-700 border border-purple-200 whitespace-nowrap transition cursor-pointer">
                         🏰 Jaffna & North (8)
                     </button>
-                    <button type="button" data-zone="cultural_triangle" onclick="focusDestination('cultural_triangle')" class="zone-pill px-3 py-1 rounded-full text-xs font-bold bg-white hover:bg-gray-100 text-gray-700 border border-gray-200 whitespace-nowrap transition cursor-pointer">
+                    <button type="button" data-zone="cultural_triangle" onclick="focusDestination('cultural_triangle')"
+                        class="zone-pill px-3 py-1 rounded-full text-xs font-bold bg-white hover:bg-gray-100 text-gray-700 border border-gray-200 whitespace-nowrap transition cursor-pointer">
                         🏛️ Cultural Triangle (13)
                     </button>
-                    <button type="button" data-zone="kandy_hills" onclick="focusDestination('kandy_hills')" class="zone-pill px-3 py-1 rounded-full text-xs font-bold bg-white hover:bg-gray-100 text-gray-700 border border-gray-200 whitespace-nowrap transition cursor-pointer">
+                    <button type="button" data-zone="kandy_hills" onclick="focusDestination('kandy_hills')"
+                        class="zone-pill px-3 py-1 rounded-full text-xs font-bold bg-white hover:bg-gray-100 text-gray-700 border border-gray-200 whitespace-nowrap transition cursor-pointer">
                         👑 Kandy & Hills (15)
                     </button>
-                    <button type="button" data-zone="east_coast" onclick="focusDestination('east_coast')" class="zone-pill px-3 py-1 rounded-full text-xs font-bold bg-white hover:bg-gray-100 text-gray-700 border border-gray-200 whitespace-nowrap transition cursor-pointer">
+                    <button type="button" data-zone="east_coast" onclick="focusDestination('east_coast')"
+                        class="zone-pill px-3 py-1 rounded-full text-xs font-bold bg-white hover:bg-gray-100 text-gray-700 border border-gray-200 whitespace-nowrap transition cursor-pointer">
                         🏄 East Coast (6)
                     </button>
-                    <button type="button" data-zone="rainforest_nature" onclick="focusDestination('rainforest_nature')" class="zone-pill px-3 py-1 rounded-full text-xs font-bold bg-white hover:bg-gray-100 text-gray-700 border border-gray-200 whitespace-nowrap transition cursor-pointer">
+                    <button type="button" data-zone="rainforest_nature" onclick="focusDestination('rainforest_nature')"
+                        class="zone-pill px-3 py-1 rounded-full text-xs font-bold bg-white hover:bg-gray-100 text-gray-700 border border-gray-200 whitespace-nowrap transition cursor-pointer">
                         🌳 Rainforest & Nature (3)
                     </button>
                 </div>
@@ -527,57 +639,71 @@
             <!-- Modal Body (Split: Map on left, Destination & Spots Info Card on right) -->
             <div class="flex-grow flex flex-col md:flex-row min-h-0 relative">
                 <!-- Interactive Map Canvas (Full vertical height for complete Sri Lanka teardrop shape) -->
-                <div class="flex-grow h-[460px] md:h-[600px] relative">
+                <div class="flex-grow h-[480px] md:h-[640px] lg:h-[700px] xl:h-[730px] relative">
                     <div id="sriLankaMap" class="w-full h-full"></div>
 
                     <!-- Floating Map Theme Switcher (Ultra Colorful 3D Views) -->
-                    <div class="absolute top-3 right-3 z-[1000] bg-white/95 backdrop-blur-md p-1 rounded-2xl border border-gray-200/90 shadow-lg flex items-center gap-1">
-                        <button type="button" onclick="switchMapTheme('osm')" id="btnThemeOsm" class="theme-btn px-2.5 py-1 rounded-xl text-xs font-black bg-[#FF5B00] text-white transition shadow-sm cursor-pointer">
+                    <div
+                        class="absolute top-3 right-3 z-[1000] bg-white/95 backdrop-blur-md p-1 rounded-2xl border border-gray-200/90 shadow-lg flex items-center gap-1">
+                        <button type="button" onclick="switchMapTheme('osm')" id="btnThemeOsm"
+                            class="theme-btn px-2.5 py-1 rounded-xl text-xs font-black bg-[#FF5B00] text-white transition shadow-sm cursor-pointer">
                             🌿 Vibrant Topo
                         </button>
-                        <button type="button" onclick="switchMapTheme('natgeo')" id="btnThemeNatgeo" class="theme-btn px-2.5 py-1 rounded-xl text-xs font-bold text-gray-700 hover:bg-gray-100 transition cursor-pointer">
+                        <button type="button" onclick="switchMapTheme('natgeo')" id="btnThemeNatgeo"
+                            class="theme-btn px-2.5 py-1 rounded-xl text-xs font-bold text-gray-700 hover:bg-gray-100 transition cursor-pointer">
                             🗺️ NatGeo Map
                         </button>
-                        <button type="button" onclick="switchMapTheme('satellite')" id="btnThemeSatellite" class="theme-btn px-2.5 py-1 rounded-xl text-xs font-bold text-gray-700 hover:bg-gray-100 transition cursor-pointer">
+                        <button type="button" onclick="switchMapTheme('satellite')" id="btnThemeSatellite"
+                            class="theme-btn px-2.5 py-1 rounded-xl text-xs font-bold text-gray-700 hover:bg-gray-100 transition cursor-pointer">
                             🛰️ 3D Satellite
                         </button>
                     </div>
 
                     <!-- Floating Quick Zoom & Reset Controls -->
                     <div class="absolute bottom-3 right-3 z-[1000] flex flex-col gap-1.5">
-                        <button type="button" onclick="zoomInMap()" title="Smooth Zoom In" class="w-8 h-8 rounded-xl bg-white/95 backdrop-blur-md border border-gray-200/90 shadow-md text-gray-700 hover:text-[#FF5B00] flex items-center justify-center font-black text-sm transition hover:scale-105 cursor-pointer">
+                        <button type="button" onclick="zoomInMap()" title="Smooth Zoom In"
+                            class="w-8 h-8 rounded-xl bg-white/95 backdrop-blur-md border border-gray-200/90 shadow-md text-gray-700 hover:text-[#FF5B00] flex items-center justify-center font-black text-sm transition hover:scale-105 cursor-pointer">
                             <i class="fa-solid fa-plus text-xs"></i>
                         </button>
-                        <button type="button" onclick="zoomOutMap()" title="Smooth Zoom Out" class="w-8 h-8 rounded-xl bg-white/95 backdrop-blur-md border border-gray-200/90 shadow-md text-gray-700 hover:text-[#FF5B00] flex items-center justify-center font-black text-sm transition hover:scale-105 cursor-pointer">
+                        <button type="button" onclick="zoomOutMap()" title="Smooth Zoom Out"
+                            class="w-8 h-8 rounded-xl bg-white/95 backdrop-blur-md border border-gray-200/90 shadow-md text-gray-700 hover:text-[#FF5B00] flex items-center justify-center font-black text-sm transition hover:scale-105 cursor-pointer">
                             <i class="fa-solid fa-minus text-xs"></i>
                         </button>
-                        <button type="button" onclick="focusDestination('all')" title="Reset Island View" class="w-8 h-8 rounded-xl bg-white/95 backdrop-blur-md border border-gray-200/90 shadow-md text-gray-700 hover:text-[#FF5B00] flex items-center justify-center font-black text-xs transition hover:scale-105 cursor-pointer">
+                        <button type="button" onclick="focusDestination('all')" title="Reset Island View"
+                            class="w-8 h-8 rounded-xl bg-white/95 backdrop-blur-md border border-gray-200/90 shadow-md text-gray-700 hover:text-[#FF5B00] flex items-center justify-center font-black text-xs transition hover:scale-105 cursor-pointer">
                             <i class="fa-solid fa-arrows-rotate text-[11px]"></i>
                         </button>
                     </div>
 
                     <!-- Map overlay helper badge -->
-                    <div class="absolute bottom-3 left-3 z-[1000] pointer-events-none bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-xl border border-gray-200/80 shadow-md flex items-center gap-2 text-xs font-bold text-gray-700 hidden sm:flex">
+                    <div
+                        class="absolute bottom-3 left-3 z-[1000] pointer-events-none bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-xl border border-gray-200/80 shadow-md flex items-center gap-2 text-xs font-bold text-gray-700 hidden sm:flex">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                         <span>Interactive Destination Map • Smooth Zoom & Pan</span>
                     </div>
 
                     <!-- Floating Notification Toast -->
-                    <div id="mapToast" style="display:none;" class="absolute top-16 left-1/2 -translate-x-1/2 z-[1002] bg-gray-900/95 text-white px-4 py-2 rounded-2xl text-xs font-bold shadow-2xl border border-white/20 flex items-center gap-2 pointer-events-none transition-all">
+                    <div id="mapToast" style="display:none;"
+                        class="absolute top-16 left-1/2 -translate-x-1/2 z-[1002] bg-gray-900/95 text-white px-4 py-2 rounded-2xl text-xs font-bold shadow-2xl border border-white/20 flex items-center gap-2 pointer-events-none transition-all">
                         <span id="mapToastText">Notification</span>
                     </div>
 
                     <!-- Floating Live Driving Route Card (Google Maps Real Road Route) -->
-                    <div id="mapRouteCard" style="display:none;" class="absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-md z-[1001] bg-white/95 backdrop-blur-md p-3.5 rounded-2xl border border-blue-200 shadow-2xl flex flex-col gap-2.5 transition-all">
+                    <div id="mapRouteCard" style="display:none;"
+                        class="absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-md z-[1001] bg-white/95 backdrop-blur-md p-3.5 rounded-2xl border border-blue-200 shadow-2xl flex flex-col gap-2.5 transition-all">
                         <div class="flex items-start justify-between gap-2">
                             <div class="flex items-center gap-2 min-w-0">
-                                <span class="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center font-black text-sm flex-shrink-0 shadow-sm">🚗</span>
+                                <span
+                                    class="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center font-black text-sm flex-shrink-0 shadow-sm">🚗</span>
                                 <div class="min-w-0">
-                                    <p class="text-xs font-black text-gray-900 truncate" id="routeDestTitle">Route to Destination</p>
-                                    <p class="text-[10px] text-gray-500 truncate" id="routeStartTitle">From: Live GPS Location</p>
+                                    <p class="text-xs font-black text-gray-900 truncate" id="routeDestTitle">Route to
+                                        Destination</p>
+                                    <p class="text-[10px] text-gray-500 truncate" id="routeStartTitle">From: Live GPS
+                                        Location</p>
                                 </div>
                             </div>
-                            <button type="button" onclick="clearActiveRoute()" title="Close route" class="w-6 h-6 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center text-xs transition cursor-pointer flex-shrink-0">
+                            <button type="button" onclick="clearActiveRoute()" title="Close route"
+                                class="w-6 h-6 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center text-xs transition cursor-pointer flex-shrink-0">
                                 <i class="fa-solid fa-xmark"></i>
                             </button>
                         </div>
@@ -586,53 +712,75 @@
                         <div class="space-y-1">
                             <div class="flex items-center justify-between text-[10px] font-extrabold text-gray-500">
                                 <span>Starting From:</span>
-                                <span id="routeOriginStatusBadge" class="text-blue-700 font-black truncate max-w-[150px]">📍 My Location</span>
+                                <span id="routeOriginStatusBadge"
+                                    class="text-blue-700 font-black truncate max-w-[150px]">📍 My Location</span>
                             </div>
                             <div class="flex items-center gap-1 relative">
                                 <!-- GPS icon button -->
-                                <button type="button" id="btnCardPickMyLocation" onclick="useMyLocation()" title="Use My GPS Location" class="w-8 h-8 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm transition flex items-center justify-center cursor-pointer flex-shrink-0 shadow-sm">
+                                <button type="button" id="btnCardPickMyLocation" onclick="useMyLocation()"
+                                    title="Use My GPS Location"
+                                    class="w-8 h-8 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm transition flex items-center justify-center cursor-pointer flex-shrink-0 shadow-sm">
                                     <i class="fa-solid fa-crosshairs text-[13px]"></i>
                                 </button>
                                 <!-- Search input -->
                                 <div class="relative flex-1">
-                                    <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 text-[10px]"></i>
-                                    <input type="text" id="cardStartLocationInput" onkeydown="handleInputKeyDown(event, true)" oninput="handleStartLocationInput(this.value, true)" onfocus="handleStartLocationInput(this.value, true)" placeholder="Search city/town..." autocomplete="off" class="w-full pl-7 pr-6 py-1.5 rounded-xl border border-gray-200 text-xs focus:outline-none focus:border-blue-500 bg-white font-semibold text-gray-800 placeholder-gray-400">
-                                    <button type="button" id="btnClearCardOrigin" onclick="clearTypedOrigin()" style="display:none;" title="Clear" class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 text-xs cursor-pointer">
+                                    <i
+                                        class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 text-[10px]"></i>
+                                    <input type="text" id="cardStartLocationInput"
+                                        onkeydown="handleInputKeyDown(event, true)"
+                                        oninput="handleStartLocationInput(this.value, true)"
+                                        onfocus="handleStartLocationInput(this.value, true)"
+                                        placeholder="Search city/town..." autocomplete="off"
+                                        class="w-full pl-7 pr-6 py-1.5 rounded-xl border border-gray-200 text-xs focus:outline-none focus:border-blue-500 bg-white font-semibold text-gray-800 placeholder-gray-400">
+                                    <button type="button" id="btnClearCardOrigin" onclick="clearTypedOrigin()"
+                                        style="display:none;" title="Clear"
+                                        class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 text-xs cursor-pointer">
                                         <i class="fa-solid fa-circle-xmark"></i>
                                     </button>
-                                    <div id="cardLocationDropdown" style="display:none;" class="absolute left-0 right-0 bottom-full mb-1 bg-white border border-gray-200 rounded-xl shadow-2xl z-[1050] max-h-52 overflow-y-auto py-1"></div>
+                                    <div id="cardLocationDropdown" style="display:none;"
+                                        class="absolute left-0 right-0 bottom-full mb-1 bg-white border border-gray-200 rounded-xl shadow-2xl z-[1050] max-h-52 overflow-y-auto py-1">
+                                    </div>
                                 </div>
                                 <!-- Pick on Map icon button -->
-                                <button type="button" onclick="startMapPickMode()" title="Pick Starting Point on Map" class="w-8 h-8 rounded-xl border border-orange-400 bg-orange-50 hover:bg-orange-100 text-orange-600 font-extrabold text-sm transition flex items-center justify-center cursor-pointer flex-shrink-0">
+                                <button type="button" onclick="startMapPickMode()" title="Pick Starting Point on Map"
+                                    class="w-8 h-8 rounded-xl border border-orange-400 bg-orange-50 hover:bg-orange-100 text-orange-600 font-extrabold text-sm transition flex items-center justify-center cursor-pointer flex-shrink-0">
                                     <i class="fa-solid fa-map-location-dot text-[13px]"></i>
                                 </button>
                             </div>
                         </div>
 
                         <!-- Real Road Distance & Time Banner -->
-                        <div class="flex items-center justify-between bg-blue-50/90 px-3 py-2 rounded-xl border border-blue-100 text-xs">
+                        <div
+                            class="flex items-center justify-between bg-blue-50/90 px-3 py-2 rounded-xl border border-blue-100 text-xs">
                             <div class="flex items-center gap-2">
                                 <span class="text-base">🛣️</span>
                                 <div>
-                                    <span id="routeDistanceText" class="font-black text-blue-950 text-sm">Calculating km...</span>
-                                    <p class="text-[9px] text-blue-700/80 font-bold" id="routeSubtitle">Real Driving Road Distance</p>
+                                    <span id="routeDistanceText" class="font-black text-blue-950 text-sm">Calculating
+                                        km...</span>
+                                    <p class="text-[9px] text-blue-700/80 font-bold" id="routeSubtitle">Real Driving
+                                        Road Distance</p>
                                 </div>
                             </div>
                             <div class="text-right">
-                                <span id="routeDurationText" class="font-black text-gray-900 text-xs flex items-center justify-end gap-1">
+                                <span id="routeDurationText"
+                                    class="font-black text-gray-900 text-xs flex items-center justify-end gap-1">
                                     <i class="fa-solid fa-clock text-[10px] text-gray-400"></i>
                                     <span>-- hrs</span>
                                 </span>
-                                <span class="text-[9px] font-extrabold text-emerald-700 bg-emerald-100/80 px-1.5 py-0.5 rounded-md inline-block mt-0.5">Real Roads</span>
+                                <span
+                                    class="text-[9px] font-extrabold text-emerald-700 bg-emerald-100/80 px-1.5 py-0.5 rounded-md inline-block mt-0.5">Real
+                                    Roads</span>
                             </div>
                         </div>
 
                         <div class="grid grid-cols-2 gap-1.5 pt-0.5">
-                            <a id="routeGmapsBtn" href="#" target="_blank" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 transition text-center shadow-md shadow-blue-500/20">
+                            <a id="routeGmapsBtn" href="#" target="_blank"
+                                class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 transition text-center shadow-md shadow-blue-500/20">
                                 <i class="fa-solid fa-location-arrow text-xs"></i>
                                 <span>Google Maps GPS</span>
                             </a>
-                            <a id="routeBookRideBtn" href="#" target="_blank" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 transition text-center shadow-md shadow-emerald-500/20">
+                            <a id="routeBookRideBtn" href="#" target="_blank"
+                                class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 transition text-center shadow-md shadow-emerald-500/20">
                                 <i class="fa-brands fa-whatsapp text-sm"></i>
                                 <span>Book Cab</span>
                             </a>
@@ -640,141 +788,169 @@
                     </div>
                 </div>
 
-                <!-- Destination Detail Sidebar — PRO LEVEL v2 -->
-                <div id="destSidebar" class="w-full md:w-[400px] lg:w-[440px] bg-white border-t md:border-t-0 md:border-l border-gray-100 flex flex-col h-[560px] md:h-[660px] overflow-hidden flex-shrink-0 shadow-2xl" style="display: none;">
+                <!-- Destination Detail Sidebar — PRO LEVEL v3 (Spacious & Scroll-Free) -->
+                <div id="destSidebar"
+                    class="w-full md:w-[440px] lg:w-[480px] xl:w-[500px] bg-white border-t md:border-t-0 md:border-l border-gray-100 flex flex-col h-[520px] md:h-[640px] lg:h-[700px] xl:h-[730px] overflow-hidden flex-shrink-0 shadow-2xl"
+                    style="display: none;">
 
-                    <!-- HERO IMAGE -->
-                    <div class="relative h-52 sm:h-60 bg-gray-900 flex-shrink-0 overflow-hidden group">
-                        <img id="destImg" src="https://images.unsplash.com/photo-1588598198321-9735fd52455f?auto=format&fit=crop&w=900&q=85" alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <!-- HERO IMAGE (Compact & Cinematic) -->
+                    <div class="relative h-36 sm:h-44 bg-gray-900 flex-shrink-0 overflow-hidden group">
+                        <img id="destImg"
+                            src="https://images.unsplash.com/photo-1588598198321-9735fd52455f?auto=format&fit=crop&w=900&q=85"
+                            alt=""
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/5"></div>
                         <div class="absolute inset-0 bg-gradient-to-br from-orange-900/15 to-transparent pointer-events-none"></div>
 
                         <!-- Badge -->
-                        <span id="destBadge" class="absolute top-3 left-3 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-[#FF5B00] text-white shadow-lg backdrop-blur-sm">
+                        <span id="destBadge"
+                            class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-widest bg-[#FF5B00] text-white shadow-lg backdrop-blur-sm">
                             ⭐ FEATURED
                         </span>
 
                         <!-- Close -->
-                        <button type="button" onclick="focusDestination('all')" title="Close" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-all cursor-pointer z-10 shadow-lg backdrop-blur-sm border border-white/10">
-                            <i class="fa-solid fa-xmark text-sm"></i>
+                        <button type="button" onclick="focusDestination('all')" title="Close"
+                            class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-all cursor-pointer z-10 shadow-lg backdrop-blur-sm border border-white/10">
+                            <i class="fa-solid fa-xmark text-xs"></i>
                         </button>
 
                         <!-- Title -->
-                        <div class="absolute bottom-0 left-0 right-0 px-4 pb-4">
-                            <p id="destSubtitle" class="text-[10px] font-black uppercase tracking-widest text-orange-400 mb-1">Cultural Triangle</p>
-                            <h4 id="destTitle" class="text-xl font-black leading-tight text-white drop-shadow-lg">🦁 Sigiriya Rock Fortress</h4>
+                        <div class="absolute bottom-0 left-0 right-0 px-3.5 pb-2.5">
+                            <p id="destSubtitle"
+                                class="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-orange-400 mb-0.5">Cultural Triangle</p>
+                            <h4 id="destTitle" class="text-base sm:text-lg font-black leading-tight text-white drop-shadow-lg">🦁 Sigiriya Rock Fortress</h4>
                         </div>
                     </div>
 
-                    <!-- SCROLLABLE BODY -->
-                    <div class="flex-1 overflow-y-auto flex flex-col">
+                    <!-- SCROLLABLE BODY (Scroll-free on desktop) -->
+                    <div class="flex-1 overflow-y-auto flex flex-col justify-between">
 
-                        <!-- Description -->
-                        <div class="px-5 pt-5 pb-4">
-                            <p id="destDesc" class="text-[13.5px] text-gray-600 leading-[1.7]">
-                                5th-century UNESCO sky palace carved atop a 200m sheer granite monolith. Marvel at ancient water gardens, mirror walls, and world-famous frescoes.
-                            </p>
-                        </div>
-
-                        <!-- Weather + Distance cards -->
-                        <div class="px-5 pb-4 space-y-3">
-
-                            <!-- Weather -->
-                            <div id="destWeatherContainer" class="flex items-center justify-between p-3.5 rounded-2xl bg-gradient-to-r from-sky-50 via-blue-50/80 to-cyan-50/40 border border-sky-100 shadow-sm">
-                                <div class="flex items-center gap-3 min-w-0">
-                                    <span id="destWeatherIcon" class="text-3xl flex-shrink-0">⛅</span>
-                                    <div class="min-w-0">
-                                        <div class="flex items-center gap-2">
-                                            <span id="destWeatherTemp" class="font-black text-base text-gray-900">--°C</span>
-                                            <span id="destWeatherCondition" class="text-[9px] font-black text-sky-700 bg-sky-100 px-2 py-0.5 rounded-full uppercase tracking-wide">LIVE</span>
-                                        </div>
-                                        <p id="destWeatherDetail" class="text-[11px] text-gray-500 truncate mt-0.5">Fetching weather...</p>
-                                    </div>
-                                </div>
-                                <a href="https://open-meteo.com" target="_blank" class="text-[9px] font-bold text-sky-600 bg-white px-2 py-1 rounded-lg shadow-sm flex-shrink-0 border border-sky-100 hover:bg-sky-50 transition">Open-Meteo</a>
+                        <div>
+                            <!-- Description (All lines clearly visible without cutoff) -->
+                            <div class="px-4 pt-3 pb-2">
+                                <p id="destDesc" class="text-xs sm:text-[13px] text-gray-600 leading-relaxed font-medium">
+                                    5th-century UNESCO sky palace carved atop a 200m sheer granite monolith. Marvel at ancient water gardens, mirror walls, and world-famous frescoes.
+                                </p>
                             </div>
 
-                            <!-- Road Distance — prominent display, collapsed origin row -->
-                            <div id="destRoadDistanceCard" class="rounded-2xl bg-gradient-to-br from-blue-50 via-sky-50/60 to-indigo-50/30 border border-blue-100 shadow-sm overflow-hidden">
+                            <!-- Weather + Distance cards -->
+                            <div class="px-4 pb-2 space-y-2">
 
-                                <!-- Main distance row -->
-                                <div class="flex items-center justify-between px-4 py-3.5">
-                                    <div class="flex items-center gap-3 min-w-0">
-                                        <span class="text-2xl flex-shrink-0">🛣️</span>
+                                <!-- Weather -->
+                                <div id="destWeatherContainer"
+                                    class="flex items-center justify-between p-2.5 rounded-xl bg-gradient-to-r from-sky-50 via-blue-50/80 to-cyan-50/40 border border-sky-100 shadow-2xs">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <span id="destWeatherIcon" class="text-2xl flex-shrink-0">⛅</span>
                                         <div class="min-w-0">
-                                            <span id="destRoadKmText" class="font-black text-blue-950 text-base leading-tight block">Calculating...</span>
-                                            <p id="destRoadTimeText" class="text-[11px] text-blue-600 font-bold truncate">Set a starting point below</p>
+                                            <div class="flex items-center gap-2">
+                                                <span id="destWeatherTemp"
+                                                    class="font-black text-sm text-gray-900">--°C</span>
+                                                <span id="destWeatherCondition"
+                                                    class="text-[9px] font-black text-sky-700 bg-sky-100 px-1.5 py-0.5 rounded-full uppercase tracking-wide">LIVE</span>
+                                            </div>
+                                            <p id="destWeatherDetail" class="text-[10px] text-gray-500 truncate mt-0.5">Fetching weather...</p>
                                         </div>
                                     </div>
-                                    <span class="text-[9px] font-black text-blue-700 bg-blue-100 px-2.5 py-1 rounded-full flex-shrink-0 ml-2">Real Roads</span>
+                                    <a href="https://open-meteo.com" target="_blank"
+                                        class="text-[9px] font-bold text-sky-600 bg-white px-2 py-0.5 rounded-md shadow-2xs border border-sky-100 hover:bg-sky-50 transition flex-shrink-0">Open-Meteo</a>
                                 </div>
 
-                                <!-- Origin toggle row — always visible, compact -->
-                                <div class="border-t border-blue-100/80 px-4 py-2.5 flex items-center justify-between gap-2">
-                                    <div class="flex items-center gap-2 min-w-0">
-                                        <i class="fa-solid fa-location-dot text-blue-500 text-xs flex-shrink-0"></i>
-                                        <span id="activeOriginLabel" class="text-[11px] font-black text-blue-700 truncate max-w-[180px]">📍 My Location</span>
+                                <!-- Road Distance — prominent display, collapsed origin row -->
+                                <div id="destRoadDistanceCard"
+                                    class="rounded-xl bg-gradient-to-br from-blue-50 via-sky-50/60 to-indigo-50/30 border border-blue-100 shadow-2xs overflow-hidden">
+
+                                    <!-- Main distance row -->
+                                    <div class="flex items-center justify-between px-3 py-2">
+                                        <div class="flex items-center gap-2.5 min-w-0">
+                                            <span class="text-xl flex-shrink-0">🛣️</span>
+                                            <div class="min-w-0">
+                                                <span id="destRoadKmText"
+                                                    class="font-black text-blue-950 text-xs sm:text-sm leading-tight block">Calculating...</span>
+                                                <p id="destRoadTimeText"
+                                                    class="text-[10px] text-blue-600 font-bold truncate">Real road driving distance</p>
+                                            </div>
+                                        </div>
+                                        <span
+                                            class="text-[9px] font-black text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full flex-shrink-0 ml-1">Real Roads</span>
                                     </div>
-                                    <!-- Toggle expand button -->
-                                    <button type="button" onclick="toggleOriginPicker()" id="originToggleBtn" class="text-[10px] font-black text-blue-600 hover:text-blue-800 bg-white border border-blue-200 px-2.5 py-1 rounded-full transition flex items-center gap-1 cursor-pointer flex-shrink-0">
-                                        <i class="fa-solid fa-pen-to-square text-[9px]"></i> Change
-                                    </button>
-                                </div>
 
-                                <!-- Collapsed origin picker (hidden by default) -->
-                                <div id="originPickerExpanded" class="border-t border-blue-100 px-4 pb-3 pt-2.5 space-y-2 bg-white/70" style="display:none;">
-                                    <p class="text-[10px] font-black text-gray-500 uppercase tracking-wide">Choose Starting Point:</p>
-                                    <div class="flex items-center gap-1.5 relative">
-                                        <button type="button" id="btnSidePickMyLocation" onclick="useMyLocation()" title="Use GPS" class="w-9 h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm transition flex items-center justify-center cursor-pointer flex-shrink-0 shadow-md">
-                                            <i class="fa-solid fa-crosshairs text-sm"></i>
+                                    <!-- Origin toggle row -->
+                                    <div
+                                        class="border-t border-blue-100/70 px-3 py-1.5 flex items-center justify-between gap-2 bg-white/50">
+                                        <div class="flex items-center gap-1.5 min-w-0">
+                                            <i class="fa-solid fa-location-dot text-blue-500 text-[11px] flex-shrink-0"></i>
+                                            <span id="activeOriginLabel"
+                                                class="text-[10px] sm:text-[11px] font-black text-blue-700 truncate max-w-[200px]">📍 My Location</span>
+                                        </div>
+                                        <button type="button" onclick="toggleOriginPicker()" id="originToggleBtn"
+                                            class="text-[10px] font-black text-blue-600 hover:text-blue-800 bg-white border border-blue-200 px-2 py-0.5 rounded-full transition flex items-center gap-1 cursor-pointer flex-shrink-0">
+                                            <i class="fa-solid fa-pen-to-square text-[9px]"></i> Change
                                         </button>
-                                        <div class="relative flex-1">
-                                            <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 text-[10px]"></i>
-                                            <input type="text" id="startLocationInput" onkeydown="handleInputKeyDown(event, false)" oninput="handleStartLocationInput(this.value, false)" onfocus="handleStartLocationInput(this.value, false)" placeholder="Search city/town..." autocomplete="off" class="w-full pl-7 pr-6 py-2 rounded-xl border border-gray-200 text-xs focus:outline-none focus:border-blue-500 bg-white font-semibold text-gray-800 placeholder-gray-400">
-                                            <button type="button" id="btnClearSideOrigin" onclick="clearTypedOrigin()" style="display:none;" title="Clear" class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 text-xs cursor-pointer">
-                                                <i class="fa-solid fa-circle-xmark"></i>
+                                    </div>
+
+                                    <!-- Collapsed origin picker (hidden by default) -->
+                                    <div id="originPickerExpanded"
+                                        class="border-t border-blue-100 px-3 pb-2.5 pt-2 space-y-1.5 bg-white/90"
+                                        style="display:none;">
+                                        <p class="text-[9px] font-black text-gray-500 uppercase tracking-wide">Choose Starting Point:</p>
+                                        <div class="flex items-center gap-1.5 relative">
+                                            <button type="button" id="btnSidePickMyLocation" onclick="useMyLocation()"
+                                                title="Use GPS"
+                                                class="w-8 h-8 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs transition flex items-center justify-center cursor-pointer flex-shrink-0 shadow-sm">
+                                                <i class="fa-solid fa-crosshairs text-xs"></i>
                                             </button>
-                                            <div id="startLocationDropdown" style="display:none;" class="absolute left-0 right-0 bottom-full mb-1 bg-white border border-gray-200 rounded-xl shadow-2xl z-[1050] max-h-52 overflow-y-auto py-1"></div>
+                                            <div class="relative flex-1">
+                                                <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 text-[10px]"></i>
+                                                <input type="text" id="startLocationInput"
+                                                    onkeydown="handleInputKeyDown(event, false)"
+                                                    oninput="handleStartLocationInput(this.value, false)"
+                                                    onfocus="handleStartLocationInput(this.value, false)"
+                                                    placeholder="Search city/town..." autocomplete="off"
+                                                    class="w-full pl-7 pr-6 py-1.5 rounded-xl border border-gray-200 text-xs focus:outline-none focus:border-blue-500 bg-white font-semibold text-gray-800 placeholder-gray-400">
+                                                <button type="button" id="btnClearSideOrigin" onclick="clearTypedOrigin()"
+                                                    style="display:none;" title="Clear"
+                                                    class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 text-xs cursor-pointer">
+                                                    <i class="fa-solid fa-circle-xmark"></i>
+                                                </button>
+                                                <div id="startLocationDropdown" style="display:none;"
+                                                    class="absolute left-0 right-0 bottom-full mb-1 bg-white border border-gray-200 rounded-xl shadow-2xl z-[1050] max-h-52 overflow-y-auto py-1">
+                                                </div>
+                                            </div>
+                                            <button type="button" onclick="startMapPickMode()" title="Pick on Map"
+                                                class="w-8 h-8 rounded-xl border border-orange-400 bg-orange-50 hover:bg-orange-100 text-orange-600 text-xs transition flex items-center justify-center cursor-pointer flex-shrink-0">
+                                                <i class="fa-solid fa-map-location-dot text-xs"></i>
+                                            </button>
                                         </div>
-                                        <button type="button" onclick="startMapPickMode()" title="Pick on Map" class="w-9 h-9 rounded-xl border-2 border-orange-400 bg-orange-50 hover:bg-orange-100 text-orange-600 text-sm transition flex items-center justify-center cursor-pointer flex-shrink-0">
-                                            <i class="fa-solid fa-map-location-dot text-sm"></i>
-                                        </button>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- ACTION BUTTONS -->
-                        <div class="mt-auto px-5 pb-5 pt-3 space-y-3 border-t border-gray-100 bg-white">
+                        <!-- ACTION BUTTONS (Clean, punchy, compact) -->
+                        <div class="px-4 pb-3 pt-2 space-y-2 border-t border-gray-100 bg-white flex-shrink-0">
 
-                            <!-- Get Driving Route — primary CTA -->
-                            <button id="destDirectionsBtn"
-                                    type="button"
-                                    onclick="getDirectionsForCurrentSpot()"
-                                    class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-black text-[15px] transition-all shadow-xl shadow-blue-500/25 flex items-center justify-center gap-3 cursor-pointer active:scale-[0.98]">
-                                <i class="fa-solid fa-route text-lg"></i>
+                            <!-- Get Driving Route -->
+                            <button id="destDirectionsBtn" type="button" onclick="getDirectionsForCurrentSpot()"
+                                class="w-full py-2.5 sm:py-3 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-xs sm:text-sm transition-all shadow-md shadow-blue-500/20 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]">
+                                <i class="fa-solid fa-route text-sm"></i>
                                 <span>Get Driving Route</span>
                             </button>
 
                             <!-- Explore Tours / Vehicle Packages -->
-                            <button id="destActionBtn"
-                                    type="button"
-                                    onclick="viewSpotTours()"
-                                    class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#FF5B00] to-orange-500 hover:from-orange-600 hover:to-orange-400 text-white font-black text-[15px] transition-all shadow-xl shadow-orange-500/25 flex items-center justify-center gap-3 cursor-pointer active:scale-[0.98]">
-                                <i class="fa-solid fa-compass text-lg"></i>
+                            <button id="destActionBtn" type="button" onclick="viewSpotTours()"
+                                class="w-full py-2.5 sm:py-3 px-4 rounded-xl bg-gradient-to-r from-[#FF5B00] to-orange-500 hover:from-orange-600 hover:to-orange-400 text-white font-extrabold text-xs sm:text-sm transition-all shadow-md shadow-orange-500/20 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]">
+                                <i class="fa-solid fa-compass text-sm"></i>
                                 <span id="destActionBtnText">Explore Tours &amp; Activities</span>
-                                <i class="fa-solid fa-arrow-right text-sm ml-auto"></i>
+                                <i class="fa-solid fa-arrow-right text-xs ml-auto"></i>
                             </button>
 
-                            <!-- WhatsApp subtle link -->
-                            <div class="flex items-center justify-center">
-                                <a id="destWhatsappBtn"
-                                   href="https://wa.me/94770000000"
-                                   target="_blank"
-                                   class="inline-flex items-center gap-2 text-[12px] font-bold text-emerald-700 hover:text-emerald-900 py-1 transition-colors">
-                                    <i class="fa-brands fa-whatsapp text-base text-emerald-500"></i>
+                            <!-- WhatsApp link -->
+                            <div class="flex items-center justify-center pt-0.5">
+                                <a id="destWhatsappBtn" href="https://wa.me/94770000000" target="_blank"
+                                    class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 hover:text-emerald-900 transition-colors">
+                                    <i class="fa-brands fa-whatsapp text-sm text-emerald-500"></i>
                                     <span id="destWhatsappBtnText">Inquire via WhatsApp</span>
-                                    <i class="fa-solid fa-arrow-up-right-from-square text-[9px] opacity-60"></i>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[8px] opacity-60"></i>
                                 </a>
                             </div>
                         </div>
@@ -1181,13 +1357,13 @@
             text.textContent = msg;
             toast.style.display = 'flex';
             clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(function() {
+            toastTimeout = setTimeout(function () {
                 toast.style.display = 'none';
             }, 4000);
         }
 
         function updateZoomPillsUI(zoneKey) {
-            document.querySelectorAll('.zone-pill').forEach(function(pill) {
+            document.querySelectorAll('.zone-pill').forEach(function (pill) {
                 if (pill.getAttribute('data-zone') === zoneKey) {
                     pill.classList.remove('bg-white', 'text-gray-800', 'border-gray-200');
                     if (zoneKey === 'all') {
@@ -1222,7 +1398,7 @@
                     setLandmarksVisibilityForZone(null);
                     const sidebar = document.getElementById('destSidebar');
                     if (sidebar) sidebar.style.display = 'none';
-                    setTimeout(function() {
+                    setTimeout(function () {
                         if (leafletMapInstance) leafletMapInstance.invalidateSize(true);
                     }, 50);
                 }
@@ -1238,7 +1414,7 @@
             modal.style.display = 'flex';
             document.body.style.overflow = 'hidden';
 
-            setTimeout(function() {
+            setTimeout(function () {
                 if (!leafletMapInstance) {
                     initSriLankaMap();
                 } else {
@@ -1248,7 +1424,7 @@
                 }
             }, 100);
 
-            setTimeout(function() {
+            setTimeout(function () {
                 if (leafletMapInstance) {
                     leafletMapInstance.invalidateSize(true);
                     updateZoomLevelClass();
@@ -1282,7 +1458,7 @@
             currentTileLayer = L.tileLayer(theme.url, options).addTo(leafletMapInstance);
 
             // Update UI buttons
-            document.querySelectorAll('.theme-btn').forEach(function(btn) {
+            document.querySelectorAll('.theme-btn').forEach(function (btn) {
                 btn.classList.remove('bg-[#FF5B00]', 'text-white', 'shadow-sm');
                 btn.classList.add('text-gray-700', 'hover:bg-gray-100');
             });
@@ -1328,7 +1504,7 @@
             leafletMapInstance.on('zoom zoomend moveend', updateZoomLevelClass);
 
             // Map click listener for Pick on Map starting point
-            leafletMapInstance.on('click', function(e) {
+            leafletMapInstance.on('click', function (e) {
                 if (isPickingOnMap && e.latlng) {
                     isPickingOnMap = false;
                     const mapEl = document.getElementById('sriLankaMap');
@@ -1378,7 +1554,7 @@
             showAllSriLankaOverview();
 
             // Ensure tile sizing is immediately recalculated
-            setTimeout(function() {
+            setTimeout(function () {
                 if (leafletMapInstance) {
                     leafletMapInstance.invalidateSize(true);
                     leafletMapInstance.fitBounds(SRI_LANKA_BOUNDS, { padding: [15, 15] });
@@ -1387,18 +1563,18 @@
             }, 250);
 
             // Double-check: force compact labels hidden after all animations settle
-            setTimeout(function() { updateZoomLevelClass(); }, 600);
-            setTimeout(function() { updateZoomLevelClass(); }, 1200);
+            setTimeout(function () { updateZoomLevelClass(); }, 600);
+            setTimeout(function () { updateZoomLevelClass(); }, 1200);
         }
 
         function renderGameLandmarks() {
-            landmarkMarkers.forEach(function(item) {
+            landmarkMarkers.forEach(function (item) {
                 if (item && item.marker) leafletMapInstance.removeLayer(item.marker);
                 else if (item) leafletMapInstance.removeLayer(item);
             });
             landmarkMarkers = [];
 
-            GAME_LANDMARKS.forEach(function(lm) {
+            GAME_LANDMARKS.forEach(function (lm) {
                 const iconEmoji = lm.name.split(' ')[0] || '📍';
                 const displayName = lm.short || lm.name.replace(/^[^\s]+\s*/, '');
                 const glowClass = lm.core ? 'game-pulse-glow' : '';
@@ -1420,7 +1596,7 @@
                 });
 
                 const marker = L.marker(lm.coords, { icon: icon }).addTo(leafletMapInstance);
-                marker.on('click', function(e) {
+                marker.on('click', function (e) {
                     if (e && e.originalEvent) {
                         L.DomEvent.stopPropagation(e);
                     }
@@ -1432,7 +1608,7 @@
 
         // Hide overview landmark orbs in the active zone so they don't clash/overlap with spot pins
         function setLandmarksVisibilityForZone(activeZone) {
-            landmarkMarkers.forEach(function(item) {
+            landmarkMarkers.forEach(function (item) {
                 if (!item || !item.marker) return;
                 const el = item.marker.getElement();
                 if (activeZone && item.zone === activeZone) {
@@ -1555,14 +1731,14 @@
             // Fly directly and accurately into the exact place at clean local zoom
             leafletMapInstance.flyTo(lm.coords, 15, { duration: 1.3, easeLinearity: 0.25 });
 
-            setTimeout(function() {
+            setTimeout(function () {
                 isZoomingToTarget = false;
                 updateZoomLevelClass();
             }, 1400);
         }
 
         function clearSpotMarkers() {
-            spotMarkers.forEach(function(m) {
+            spotMarkers.forEach(function (m) {
                 leafletMapInstance.removeLayer(m);
             });
             spotMarkers = [];
@@ -1572,7 +1748,7 @@
             clearSpotMarkers();
             if (!region || !region.spots) return;
 
-            region.spots.forEach(function(spot) {
+            region.spots.forEach(function (spot) {
                 const isSelected = currentSelectedSpot && currentSelectedSpot.name === spot.name;
                 const spotId = 'spot-marker-' + spot.name.replace(/[^a-zA-Z0-9]/g, '-').toLowerCase();
 
@@ -1593,7 +1769,7 @@
                 });
 
                 const marker = L.marker(spot.coords, { icon: icon }).addTo(leafletMapInstance);
-                marker.on('click', function(e) {
+                marker.on('click', function (e) {
                     if (e && e.originalEvent) {
                         L.DomEvent.stopPropagation(e);
                     }
@@ -1607,7 +1783,7 @@
 
         function highlightActiveSpotMarker(spotName) {
             if (!spotName) return;
-            document.querySelectorAll('.spot-marker-container').forEach(function(el) {
+            document.querySelectorAll('.spot-marker-container').forEach(function (el) {
                 el.classList.remove('active-spot');
             });
             const target = document.getElementById('spot-marker-' + spotName.replace(/[^a-zA-Z0-9]/g, '-').toLowerCase());
@@ -1628,7 +1804,7 @@
                 activeZoneKey = 'all';
                 setLandmarksVisibilityForZone(null);
                 showAllSriLankaOverview();
-                setTimeout(function() {
+                setTimeout(function () {
                     isZoomingToTarget = false;
                 }, 1000);
                 return;
@@ -1656,7 +1832,7 @@
             // Fly directly to the first spot at clean local zoom
             leafletMapInstance.flyTo(firstSpot.coords, 15, { duration: 1.3, easeLinearity: 0.25 });
 
-            setTimeout(function() {
+            setTimeout(function () {
                 isZoomingToTarget = false;
                 updateZoomLevelClass();
             }, 1400);
@@ -1678,7 +1854,7 @@
             setLandmarksVisibilityForZone(null);
 
             if (leafletMapInstance) {
-                setTimeout(function() {
+                setTimeout(function () {
                     leafletMapInstance.invalidateSize(true);
                     leafletMapInstance.fitBounds(SRI_LANKA_BOUNDS, { padding: [15, 15] });
                 }, 60);
@@ -1698,7 +1874,7 @@
             if (sidebar) {
                 sidebar.style.display = 'flex';
                 if (leafletMapInstance) {
-                    setTimeout(function() {
+                    setTimeout(function () {
                         leafletMapInstance.invalidateSize(true);
                     }, 60);
                 }
@@ -1756,13 +1932,13 @@
                 // Ella, Nuwara Eliya, Yala -> Tour packages for this area
                 if (actText) actText.textContent = pkgHub.label;
                 if (actBtn) {
-                    actBtn.className = "w-full py-2.5 px-3 rounded-xl bg-[#FF5B00] hover:bg-[#ea580c] text-white font-extrabold text-xs sm:text-sm transition shadow-sm flex items-center justify-center gap-2 cursor-pointer";
+                    actBtn.className = "w-full py-2.5 sm:py-3 px-4 rounded-xl bg-gradient-to-r from-[#FF5B00] to-orange-500 hover:from-orange-600 hover:to-orange-400 text-white font-extrabold text-xs sm:text-sm transition-all shadow-md shadow-orange-500/20 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]";
                 }
             } else {
                 // ANY OTHER DESTINATION -> Show Vehicle Packages on the website!
                 if (actText) actText.textContent = `🚐 View Vehicle & Chauffeur Packages`;
                 if (actBtn) {
-                    actBtn.className = "w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-extrabold text-xs sm:text-sm transition shadow-sm flex items-center justify-center gap-2 cursor-pointer";
+                    actBtn.className = "w-full py-2.5 sm:py-3 px-4 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-extrabold text-xs sm:text-sm transition-all shadow-md shadow-orange-500/20 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]";
                 }
             }
 
@@ -1784,7 +1960,7 @@
             const rId = ((region && region.id) || '').toLowerCase();
 
             // 1. Ella matches
-            if (sName.includes('ella') || sName.includes('nine arch') || sName.includes('ravana') || 
+            if (sName.includes('ella') || sName.includes('nine arch') || sName.includes('ravana') ||
                 sName.includes('lipton') || sName.includes('diyaluma') || sName.includes('little adam') ||
                 (rId === 'ella_nuwara_eliya' && (sName.includes('rock') || sName.includes('bridge') || sName.includes('falls')))) {
                 return {
@@ -1798,7 +1974,7 @@
             }
 
             // 2. Nuwara Eliya matches
-            if (sName.includes('nuwara eliya') || sName.includes('pedro') || sName.includes('gregory') || 
+            if (sName.includes('nuwara eliya') || sName.includes('pedro') || sName.includes('gregory') ||
                 sName.includes('horton') || sName.includes('world’s end') || sName.includes('worlds end') ||
                 sName.includes('st. clair') || sName.includes('ramboda') ||
                 (rId === 'ella_nuwara_eliya' && (sName.includes('lake') || sName.includes('tea') || sName.includes('plains')))) {
@@ -1900,9 +2076,9 @@
             showSpotDetail(firstSpot, region);
         }
 
-        function renderSpotsInSidebar() {}
-        function highlightSpotCard() {}
-        function filterTouristSpots() {}
+        function renderSpotsInSidebar() { }
+        function highlightSpotCard() { }
+        function filterTouristSpots() { }
 
         function viewRegionTours(regionId) {
             const region = SRI_LANKA_REGIONS_DATA[regionId];
@@ -2015,14 +2191,14 @@
 
             if ('geolocation' in navigator) {
                 navigator.geolocation.getCurrentPosition(
-                    function(pos) {
+                    function (pos) {
                         const lat = pos.coords.latitude;
                         const lng = pos.coords.longitude;
                         cachedUserGpsCoords = [lat, lng];
                         showMapToast('✅ Live location detected via GPS!');
                         if (callback) callback(cachedUserGpsCoords, 'My Current Location 📍');
                     },
-                    function(err) {
+                    function (err) {
                         console.warn('Geolocation denied or unavailable:', err);
                         showMapToast('⚠️ GPS not available. Please search a city or Pick on Map to set your start!');
                         if (callback) callback(null, null);
@@ -2043,7 +2219,7 @@
                 picker.style.display = 'block';
                 if (btn) btn.innerHTML = '<i class="fa-solid fa-xmark text-[9px]"></i> Close';
                 var inp = document.getElementById('startLocationInput');
-                if (inp) setTimeout(function(){ inp.focus(); }, 100);
+                if (inp) setTimeout(function () { inp.focus(); }, 100);
             } else {
                 picker.style.display = 'none';
                 if (btn) btn.innerHTML = '<i class="fa-solid fa-pen-to-square text-[9px]"></i> Change';
@@ -2070,7 +2246,7 @@
             closeAllLocationDropdowns();
 
             showMapToast('📍 Detecting your live location via GPS...');
-            getUserGpsLocation(function(coords, label) {
+            getUserGpsLocation(function (coords, label) {
                 currentOriginCoords = coords;
                 currentOriginLabel = 'My Current Location 📍';
                 if (currentTargetCoords) {
@@ -2129,7 +2305,7 @@
         function updateMyLocationButtons(isGpsActive) {
             const sideBtn = document.getElementById('btnSidePickMyLocation');
             const cardBtn = document.getElementById('btnCardPickMyLocation');
-            [sideBtn, cardBtn].forEach(function(btn) {
+            [sideBtn, cardBtn].forEach(function (btn) {
                 if (!btn) return;
                 if (isGpsActive) {
                     btn.className = 'py-1.5 px-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs transition flex items-center gap-1.5 cursor-pointer flex-shrink-0 shadow-2xs';
@@ -2150,12 +2326,12 @@
             const trimmed = (query || '').trim().toLowerCase();
             if (!trimmed) return SRI_LANKA_TOWNS.slice(0, 8);
             const normQuery = normalizePlaceName(trimmed);
-            return SRI_LANKA_TOWNS.filter(function(t) {
+            return SRI_LANKA_TOWNS.filter(function (t) {
                 const nameLow = t.name.toLowerCase();
                 const distLow = (t.district || '').toLowerCase();
                 return nameLow.includes(trimmed) ||
-                       distLow.includes(trimmed) ||
-                       (normQuery.length >= 2 && normalizePlaceName(t.name).includes(normQuery));
+                    distLow.includes(trimmed) ||
+                    (normQuery.length >= 2 && normalizePlaceName(t.name).includes(normQuery));
             });
         }
 
@@ -2177,7 +2353,7 @@
                 // If user typed 3+ chars and few local matches, also enrich asynchronously with Photon/OSM
                 if (raw.length >= 3 && matches.length < 3) {
                     clearTimeout(locationSearchDebounce);
-                    locationSearchDebounce = setTimeout(function() {
+                    locationSearchDebounce = setTimeout(function () {
                         fetchRemotePlaces(raw, isCard, matches);
                     }, 350);
                 }
@@ -2194,7 +2370,7 @@
 
             if (raw.length >= 2) {
                 clearTimeout(locationSearchDebounce);
-                locationSearchDebounce = setTimeout(function() {
+                locationSearchDebounce = setTimeout(function () {
                     fetchRemotePlaces(raw, isCard, []);
                 }, 350);
             }
@@ -2214,7 +2390,7 @@
                 return;
             }
 
-            dropdown.innerHTML = towns.map(function(t) {
+            dropdown.innerHTML = towns.map(function (t) {
                 const escapedName = t.name.replace(/'/g, "\\'");
                 return `
                     <button type="button" 
@@ -2278,7 +2454,7 @@
                 if (res.ok) {
                     const data = await res.json();
                     if (data && data.features && data.features.length > 0) {
-                        remoteResults = data.features.map(function(f) {
+                        remoteResults = data.features.map(function (f) {
                             const p = f.properties || {};
                             const coords = (f.geometry && f.geometry.coordinates) || [80.7, 7.8];
                             const sub = [p.city || p.town || p.county, p.state].filter(Boolean).join(', ');
@@ -2304,7 +2480,7 @@
                     if (res.ok) {
                         const data = await res.json();
                         if (data && data.length > 0) {
-                            remoteResults = data.map(function(item) {
+                            remoteResults = data.map(function (item) {
                                 const shortName = item.display_name.split(',')[0];
                                 return {
                                     name: shortName,
@@ -2322,9 +2498,9 @@
             }
 
             // Deduplicate and merge with existing local matches
-            const seen = new Set(baseList.map(function(x) { return normalizePlaceName(x.name); }));
+            const seen = new Set(baseList.map(function (x) { return normalizePlaceName(x.name); }));
             const merged = baseList.slice();
-            remoteResults.forEach(function(r) {
+            remoteResults.forEach(function (r) {
                 const key = normalizePlaceName(r.name);
                 if (!seen.has(key)) {
                     seen.add(key);
@@ -2375,7 +2551,7 @@
                         return;
                     }
                 }
-            } catch (e) {}
+            } catch (e) { }
 
             try {
                 const res2 = await fetch(`https://nominatim.openstreetmap.org/search?format=json&countrycodes=lk&limit=1&q=${encodeURIComponent(typedCity)}`);
@@ -2388,13 +2564,13 @@
                         return;
                     }
                 }
-            } catch (e) {}
+            } catch (e) { }
 
             showMapToast('⚠️ Could not find "' + typedCity + '". Pick from suggestions or click My Location.');
             if (drawRouteAfter) _doGetDirections();
         }
 
-        document.addEventListener('click', function(e) {
+        document.addEventListener('click', function (e) {
             if (!e.target.closest('#startLocationInput') && !e.target.closest('#startLocationDropdown') &&
                 !e.target.closest('#cardStartLocationInput') && !e.target.closest('#cardLocationDropdown')) {
                 closeAllLocationDropdowns();
@@ -2415,7 +2591,7 @@
         }
 
         // Backward compatibility
-        function updateOriginButtonsUI(key) {}
+        function updateOriginButtonsUI(key) { }
         function selectRouteOrigin(key) {
             if (key === 'gps') {
                 useMyLocation();
@@ -2452,18 +2628,18 @@
         function _promptSelectOrigin() {
             showMapToast('⚠️ Please select your starting location first — use My Location, search a city, or Pick on Map!');
             // Visually highlight the origin selector row in both sidebar and card
-            ['destRoadDistanceCard', 'mapRouteCard'].forEach(function(panelId) {
+            ['destRoadDistanceCard', 'mapRouteCard'].forEach(function (panelId) {
                 const panel = document.getElementById(panelId);
                 if (!panel || panel.style.display === 'none') return;
                 // Find the origin row inside this panel
                 const inputs = panel.querySelectorAll('#startLocationInput, #cardStartLocationInput');
-                inputs.forEach(function(inp) {
+                inputs.forEach(function (inp) {
                     const row = inp.closest('.flex.items-center.gap-1\\.5') || inp.closest('.space-y-1\\.5') || inp.parentElement;
                     if (row) {
                         row.style.outline = '2.5px solid #ef4444';
                         row.style.borderRadius = '12px';
                         row.style.animation = 'shake 0.4s ease';
-                        setTimeout(function() {
+                        setTimeout(function () {
                             row.style.outline = '';
                             row.style.animation = '';
                         }, 2000);
@@ -2530,7 +2706,7 @@
                     currentOriginLabel = originLabel;
                 } else {
                     if (startTitleEl) startTitleEl.textContent = 'From: Detecting your GPS location...';
-                    getUserGpsLocation(function(c, lbl) {
+                    getUserGpsLocation(function (c, lbl) {
                         if (!c) {
                             // GPS failed — ask user to pick manually
                             if (card) card.style.display = 'none';
@@ -2696,19 +2872,19 @@
         }
 
         // Close modal on backdrop click
-        document.getElementById('destinationMapModal').addEventListener('click', function(e) {
+        document.getElementById('destinationMapModal').addEventListener('click', function (e) {
             if (e.target === this) {
                 closeMapModal();
             }
         });
 
         // Close modal on escape key
-        document.addEventListener('keydown', function(e) {
+        document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') {
                 closeMapModal();
             }
         });
     </script>
 </body>
-</html>
 
+</html>
