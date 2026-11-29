@@ -2681,10 +2681,11 @@
         async function calculateAndDrawRoute(destCoords, destName, forceOriginCoords, forceOriginLabel) {
             if (!leafletMapInstance || !destCoords) return;
 
+            // 1. Clear any active route layers FIRST so we start with a clean slate
+            clearActiveRoute(true);
+
+            // 2. Register this new route calculation request and controller
             const thisRequestId = ++currentRouteRequestId;
-            if (activeRouteAbortController) {
-                try { activeRouteAbortController.abort(); } catch (e) {}
-            }
             activeRouteAbortController = new AbortController();
 
             currentTargetCoords = destCoords;
@@ -2704,8 +2705,6 @@
                 if (distEl) distEl.textContent = 'Calculating km...';
                 if (durEl) durEl.textContent = 'Estimating...';
             }
-
-            clearActiveRoute(true);
 
             // Hide zone spot pins so they don't form an overlapping clump ("guliya") at the destination!
             clearSpotMarkers();
@@ -2799,7 +2798,17 @@
             for (let i = 0; i < endpoints.length; i++) {
                 if (thisRequestId !== currentRouteRequestId) return;
                 try {
-                    const res = await fetch(endpoints[i], { signal: activeRouteAbortController.signal });
+                    const timeoutCtrl = new AbortController();
+                    const tId = setTimeout(() => timeoutCtrl.abort(), 6500);
+                    const abortHandler = () => timeoutCtrl.abort();
+                    if (activeRouteAbortController) {
+                        activeRouteAbortController.signal.addEventListener('abort', abortHandler, { once: true });
+                    }
+                    const res = await fetch(endpoints[i], { signal: timeoutCtrl.signal });
+                    clearTimeout(tId);
+                    if (activeRouteAbortController) {
+                        activeRouteAbortController.signal.removeEventListener('abort', abortHandler);
+                    }
                     if (thisRequestId !== currentRouteRequestId) return;
                     if (res.ok) {
                         const data = await res.json();
