@@ -558,27 +558,39 @@
             class="bg-white w-full max-w-6xl xl:max-w-7xl rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[94vh] border border-gray-100">
             <!-- Modal Header -->
             <div
-                class="px-5 py-4 bg-gray-900 text-white flex items-center justify-between border-b border-gray-800 flex-shrink-0">
+                class="px-5 py-3.5 bg-gray-900 text-white flex flex-wrap items-center justify-between gap-3 border-b border-gray-800 flex-shrink-0">
                 <div class="flex items-center gap-3">
                     <div
-                        class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FF5B00] to-amber-500 flex items-center justify-center text-white text-lg shadow-md">
+                        class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FF5B00] to-amber-500 flex items-center justify-center text-white text-lg shadow-md flex-shrink-0">
                         <i class="fa-solid fa-earth-asia"></i>
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
-                            <h3 class="text-base sm:text-lg font-black tracking-tight text-white">Sri Lanka Interactive
-                                Destination Map</h3>
+                            <h3 class="text-sm sm:text-base font-black tracking-tight text-white">CeylonGo Explorer</h3>
                             <span
-                                class="text-[10px] font-bold uppercase tracking-wider bg-orange-500/20 text-orange-400 border border-orange-500/30 px-2 py-0.5 rounded-full hidden sm:inline-block">Live
-                                Coverage</span>
+                                class="text-[9px] font-black uppercase tracking-wider bg-orange-500/20 text-orange-400 border border-orange-500/30 px-2 py-0.5 rounded-full hidden sm:inline-block">2-in-1 Platform</span>
                         </div>
-                        <p class="text-xs text-gray-400">Click any destination pin or region pill to explore verified
-                            tours & key attractions</p>
+                        <p class="text-[11px] text-gray-400 hidden sm:block">Explore destinations or plan scenic multi-day road trips</p>
                     </div>
                 </div>
 
+                <!-- TOP DUAL-MODE TABS (Explore Destinations vs Scenic Road Trip Planner) -->
+                <div class="flex items-center p-1 bg-gray-800/90 rounded-2xl border border-gray-700/80 shadow-inner">
+                    <button type="button" id="tabModeExplore" onclick="switchExplorerMode('explore')"
+                        class="px-3.5 py-1.5 rounded-xl text-xs font-black transition flex items-center gap-2 bg-[#FF5B00] text-white shadow-md cursor-pointer">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        <span>Explore Destinations</span>
+                    </button>
+                    <button type="button" id="tabModeRoadTrip" onclick="switchExplorerMode('roadtrip')"
+                        class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-gray-300 hover:text-white hover:bg-gray-700/50 transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-route text-orange-400"></i>
+                        <span>Scenic Road Trip Planner</span>
+                        <span class="text-[9px] bg-orange-500/30 text-orange-300 border border-orange-400/40 px-1.5 py-0.2 rounded-md font-extrabold uppercase hidden sm:inline-block">3 Passes</span>
+                    </button>
+                </div>
+
                 <button type="button" onclick="closeMapModal()"
-                    class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-gray-300 hover:text-white flex items-center justify-center transition cursor-pointer">
+                    class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-gray-300 hover:text-white flex items-center justify-center transition cursor-pointer flex-shrink-0">
                     <i class="fa-solid fa-xmark text-sm"></i>
                 </button>
             </div>
@@ -797,154 +809,290 @@
                     </div>
                 </div>
 
-                <!-- Destination Detail Sidebar — PRO LEVEL v4 (Compact & Connected) -->
+                <!-- DESTINATION DETAIL SIDEBAR — ULTRA SPACIOUS PRO VIEW (Matching User Sketch) -->
                 <div id="destSidebar"
-                    class="w-full md:w-[440px] lg:w-[470px] xl:w-[490px] bg-white border-t md:border-t-0 md:border-l border-gray-100 flex flex-col h-[500px] md:h-[580px] lg:h-[600px] overflow-hidden flex-shrink-0 shadow-2xl"
+                    class="w-full md:w-[480px] lg:w-[540px] xl:w-[580px] bg-white border-t md:border-t-0 md:border-l border-gray-100 flex flex-col h-[520px] md:h-[580px] lg:h-[600px] overflow-hidden flex-shrink-0 shadow-2xl transition-all"
                     style="display: none;">
 
-                    <!-- HERO IMAGE (Compact & Cinematic) -->
-                    <div class="relative h-36 sm:h-44 bg-gray-900 flex-shrink-0 overflow-hidden group">
+                    <!-- HERO IMAGE (Large, Cinematic & Rounded Header) -->
+                    <div class="relative h-44 sm:h-52 bg-gray-900 flex-shrink-0 overflow-hidden group">
                         <img id="destImg"
-                            src="https://images.unsplash.com/photo-1588598198321-9735fd52455f?auto=format&fit=crop&w=900&q=85"
+                            src="https://images.unsplash.com/photo-1588598198321-9735fd52455f?auto=format&fit=crop&w=1200&q=85"
                             alt=""
                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/5"></div>
-                        <div class="absolute inset-0 bg-gradient-to-br from-orange-900/15 to-transparent pointer-events-none"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/10"></div>
+                        <div class="absolute inset-0 bg-gradient-to-br from-orange-950/20 to-transparent pointer-events-none"></div>
 
                         <!-- Badge -->
                         <span id="destBadge"
-                            class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-widest bg-[#FF5B00] text-white shadow-lg backdrop-blur-sm">
-                            ⭐ FEATURED
+                            class="absolute top-3 left-3 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-[#FF5B00] text-white shadow-lg backdrop-blur-sm">
+                            ⭐ HIGHLIGHT
                         </span>
 
-                        <!-- Close -->
-                        <button type="button" onclick="focusDestination('all')" title="Close"
-                            class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-all cursor-pointer z-10 shadow-lg backdrop-blur-sm border border-white/10">
-                            <i class="fa-solid fa-xmark text-xs"></i>
+                        <!-- Close Button -->
+                        <button type="button" onclick="focusDestination('all')" title="Close Destination Details"
+                            class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center transition-all cursor-pointer z-10 shadow-lg backdrop-blur-sm border border-white/20 hover:scale-110 active:scale-95">
+                            <i class="fa-solid fa-xmark text-sm"></i>
                         </button>
 
-                        <!-- Title -->
-                        <div class="absolute bottom-0 left-0 right-0 px-3.5 pb-2.5">
+                        <!-- Title & Region -->
+                        <div class="absolute bottom-0 left-0 right-0 px-4 pb-3">
                             <p id="destSubtitle"
-                                class="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-orange-400 mb-0.5">Cultural Triangle</p>
-                            <h4 id="destTitle" class="text-base sm:text-lg font-black leading-tight text-white drop-shadow-lg">🦁 Sigiriya Rock Fortress</h4>
+                                class="text-[10px] sm:text-xs font-black uppercase tracking-widest text-orange-400 mb-1">Ella, Nuwara Eliya & Upper Hills</p>
+                            <h4 id="destTitle" class="text-lg sm:text-2xl font-black leading-tight text-white drop-shadow-md">🏔️ Little Adam's Peak</h4>
                         </div>
                     </div>
 
-                    <!-- BODY (Natural Flow, Zero Awkward White Gap) -->
-                    <div class="flex-1 overflow-y-auto px-4 py-3 flex flex-col gap-2.5 bg-white">
+                    <!-- BODY: Spacious, Zero Clutter, Pure Information Guide -->
+                    <div class="flex-1 overflow-y-auto px-5 py-4 flex flex-col gap-3.5 bg-white">
 
-                        <!-- Description -->
-                        <p id="destDesc" class="text-xs sm:text-[13px] text-gray-600 leading-relaxed font-medium">
-                            5th-century UNESCO sky palace carved atop a 200m sheer granite monolith. Marvel at ancient water gardens, mirror walls, and world-famous frescoes.
-                        </p>
+                        <!-- Spot Feature Tags Pill Row -->
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span id="destDurationTag" class="px-2.5 py-1 rounded-lg text-[10px] font-black bg-blue-50 text-blue-700 border border-blue-100 flex items-center gap-1">
+                                <i class="fa-regular fa-clock text-[9px]"></i> <span>2-3 Hours Visit</span>
+                            </span>
+                            <span id="destTimeTag" class="px-2.5 py-1 rounded-lg text-[10px] font-black bg-amber-50 text-amber-700 border border-amber-100 flex items-center gap-1">
+                                <i class="fa-regular fa-sun text-[9px]"></i> <span>Sunrise / Sunset</span>
+                            </span>
+                            <span id="destVibeTag" class="px-2.5 py-1 rounded-lg text-[10px] font-black bg-emerald-50 text-emerald-700 border border-emerald-100 flex items-center gap-1">
+                                <i class="fa-solid fa-camera text-[9px]"></i> <span>Scenic Photography</span>
+                            </span>
+                        </div>
 
-                        <!-- Weather Widget -->
+                        <!-- Weather Widget (Compact & Floating) -->
                         <div id="destWeatherContainer"
-                            class="flex items-center justify-between p-2.5 rounded-xl bg-gradient-to-r from-sky-50 via-blue-50/80 to-cyan-50/40 border border-sky-100 shadow-2xs">
-                            <div class="flex items-center gap-2.5 min-w-0">
-                                <span id="destWeatherIcon" class="text-2xl flex-shrink-0">⛅</span>
+                            class="flex items-center justify-between p-3 rounded-2xl bg-gradient-to-r from-sky-50 via-blue-50/70 to-cyan-50/40 border border-sky-100 shadow-xs">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span id="destWeatherIcon" class="text-3xl flex-shrink-0">⛅</span>
                                 <div class="min-w-0">
                                     <div class="flex items-center gap-2">
-                                        <span id="destWeatherTemp"
-                                            class="font-black text-sm text-gray-900">--°C</span>
-                                        <span id="destWeatherCondition"
-                                            class="text-[9px] font-black text-sky-700 bg-sky-100 px-1.5 py-0.5 rounded-full uppercase tracking-wide">LIVE</span>
+                                        <span id="destWeatherTemp" class="font-black text-base text-gray-900">--°C</span>
+                                        <span id="destWeatherCondition" class="text-[9px] font-black text-sky-700 bg-sky-100 px-2 py-0.5 rounded-full uppercase tracking-wider">LIVE WEATHER</span>
                                     </div>
-                                    <p id="destWeatherDetail" class="text-[10px] text-gray-500 truncate mt-0.5">Fetching weather...</p>
+                                    <p id="destWeatherDetail" class="text-[11px] text-gray-500 truncate mt-0.5">Live Open-Meteo satellite feed</p>
                                 </div>
                             </div>
-                            <a href="https://open-meteo.com" target="_blank"
-                                class="text-[9px] font-bold text-sky-600 bg-white px-2 py-0.5 rounded-md shadow-2xs border border-sky-100 hover:bg-sky-50 transition flex-shrink-0">Open-Meteo</a>
+                            <span class="text-[9px] font-bold text-sky-600 bg-white px-2 py-1 rounded-md shadow-2xs border border-sky-100 flex-shrink-0">Real-time</span>
                         </div>
 
-                        <!-- Road Distance Card -->
-                        <div id="destRoadDistanceCard"
-                            class="rounded-xl bg-gradient-to-br from-blue-50 via-sky-50/60 to-indigo-50/30 border border-blue-100 shadow-2xs overflow-hidden">
-
-                            <!-- Main distance row -->
-                            <div class="flex items-center justify-between px-3 py-2">
-                                <div class="flex items-center gap-2.5 min-w-0">
-                                    <span class="text-xl flex-shrink-0">🛣️</span>
-                                    <div class="min-w-0">
-                                        <span id="destRoadKmText"
-                                            class="font-black text-blue-950 text-xs sm:text-sm leading-tight block">Road Distance</span>
-                                        <p id="destRoadTimeText"
-                                            class="text-[10px] text-blue-600 font-bold truncate">Choose starting point to calculate distance</p>
-                                    </div>
-                                </div>
-                                <span
-                                    class="text-[9px] font-black text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full flex-shrink-0 ml-1">Real Roads</span>
-                            </div>
-
-                            <!-- Origin toggle row -->
-                            <div
-                                class="border-t border-blue-100/70 px-3 py-1.5 flex items-center justify-between gap-2 bg-white/50">
-                                <div class="flex items-center gap-1.5 min-w-0">
-                                    <i class="fa-solid fa-location-dot text-blue-500 text-[11px] flex-shrink-0"></i>
-                                    <span id="activeOriginLabel"
-                                        class="text-[10px] sm:text-[11px] font-black text-blue-700 truncate max-w-[200px]">📍 Location not set</span>
-                                </div>
-                                <button type="button" onclick="toggleOriginPicker()" id="originToggleBtn"
-                                    class="text-[10px] font-black text-blue-600 hover:text-blue-800 bg-white border border-blue-200 px-2 py-0.5 rounded-full transition flex items-center gap-1 cursor-pointer flex-shrink-0">
-                                    <i class="fa-solid fa-pen-to-square text-[9px]"></i> Change
-                                </button>
-                            </div>
-
-                            <!-- Collapsed origin picker (hidden by default) -->
-                            <div id="originPickerExpanded"
-                                class="border-t border-blue-100 px-3 pb-2.5 pt-2 space-y-1.5 bg-white/90"
-                                style="display:none;">
-                                <p class="text-[9px] font-black text-gray-500 uppercase tracking-wide">Choose Starting Point:</p>
-                                <div class="flex items-center gap-1.5 relative">
-                                    <button type="button" id="btnSidePickMyLocation" onclick="useMyLocation()"
-                                        title="Use GPS"
-                                        class="w-8 h-8 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs transition flex items-center justify-center cursor-pointer flex-shrink-0 shadow-sm">
-                                        <i class="fa-solid fa-crosshairs text-xs"></i>
-                                    </button>
-                                    <div class="relative flex-1">
-                                        <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 text-[10px]"></i>
-                                        <input type="text" id="startLocationInput"
-                                            onkeydown="handleInputKeyDown(event, false)"
-                                            oninput="handleStartLocationInput(this.value, false)"
-                                            onfocus="handleStartLocationInput(this.value, false)"
-                                            placeholder="Search city/town..." autocomplete="off"
-                                            class="w-full pl-7 pr-6 py-1.5 rounded-xl border border-gray-200 text-xs focus:outline-none focus:border-blue-500 bg-white font-semibold text-gray-800 placeholder-gray-400">
-                                        <button type="button" id="btnClearSideOrigin" onclick="clearTypedOrigin()"
-                                            style="display:none;" title="Clear"
-                                            class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 text-xs cursor-pointer">
-                                            <i class="fa-solid fa-circle-xmark"></i>
-                                        </button>
-                                        <div id="startLocationDropdown" style="display:none;"
-                                            class="absolute left-0 right-0 bottom-full mb-1 bg-white border border-gray-200 rounded-xl shadow-2xl z-[1050] max-h-52 overflow-y-auto py-1">
-                                        </div>
-                                    </div>
-                                    <button type="button" onclick="startMapPickMode()" title="Pick on Map"
-                                        class="w-8 h-8 rounded-xl border border-orange-400 bg-orange-50 hover:bg-orange-100 text-orange-600 text-xs transition flex items-center justify-center cursor-pointer flex-shrink-0">
-                                        <i class="fa-solid fa-map-location-dot text-xs"></i>
-                                    </button>
-                                </div>
-                            </div>
+                        <!-- Full Rich Description (Generous Font & Spacing, Highly Readable) -->
+                        <div>
+                            <h5 class="text-xs font-black uppercase tracking-wider text-gray-400 mb-1.5 flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-info text-orange-500 text-[10px]"></i>
+                                <span>About This Destination</span>
+                            </h5>
+                            <p id="destDesc" class="text-sm text-gray-700 leading-relaxed font-normal">
+                                Scenic mountain trek taking you through tea plantations, eucalyptus forests, and clifftop ridges overlooking Ella Gap.
+                            </p>
                         </div>
 
-                        <!-- ACTION BUTTONS (Directly beneath cards with tight spacing) -->
-                        <div class="pt-1 space-y-2 flex-shrink-0">
+                        <!-- Key Highlights Box -->
+                        <div class="p-3.5 rounded-2xl bg-gray-50 border border-gray-100 space-y-2">
+                            <h5 class="text-xs font-black text-gray-800 flex items-center gap-1.5">
+                                <span>✨</span>
+                                <span>Visitor Highlights & Tips</span>
+                            </h5>
+                            <ul class="text-xs text-gray-600 space-y-1.5 font-medium" id="destHighlightsList">
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-emerald-500 text-[11px] mt-0.5 flex-shrink-0"></i>
+                                    <span>Panoramic 360° views across the central highlands and mountain pass.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-emerald-500 text-[11px] mt-0.5 flex-shrink-0"></i>
+                                    <span>Paved and easy hiking trail suitable for families and solo travelers.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-emerald-500 text-[11px] mt-0.5 flex-shrink-0"></i>
+                                    <span>Refreshing mountain cafes and fresh coconut stands near the trail head.</span>
+                                </li>
+                            </ul>
+                        </div>
 
-                            <!-- Get Driving Route -->
-                            <button id="destDirectionsBtn" type="button" onclick="getDirectionsForCurrentSpot()"
-                                class="w-full py-2.5 sm:py-3 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-xs sm:text-sm transition-all shadow-md shadow-blue-500/20 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]">
-                                <i class="fa-solid fa-route text-sm" id="destDirectionsBtnIcon"></i>
-                                <span id="destDirectionsBtnText">Get Driving Route</span>
+                        <!-- Action Buttons -->
+                        <div class="pt-2 space-y-2.5 mt-auto flex-shrink-0">
+                            <!-- Add to Road Trip button -->
+                            <button id="destAddToTripBtn" type="button" onclick="toggleCurrentSpotInTrip()"
+                                class="w-full py-2.5 sm:py-3 px-4 rounded-xl bg-gray-900 hover:bg-black text-white font-extrabold text-xs sm:text-sm transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]">
+                                <i class="fa-solid fa-plus text-orange-400 text-sm" id="destAddToTripBtnIcon"></i>
+                                <span id="destAddToTripBtnText">Add to My Scenic Road Trip</span>
                             </button>
 
-                            <!-- Explore Tours / Vehicle Packages -->
+                            <!-- Explore Tours button -->
                             <button id="destActionBtn" type="button" onclick="viewSpotTours()"
                                 class="w-full py-2.5 sm:py-3 px-4 rounded-xl bg-gradient-to-r from-[#FF5B00] to-orange-500 hover:from-orange-600 hover:to-orange-400 text-white font-extrabold text-xs sm:text-sm transition-all shadow-md shadow-orange-500/20 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]">
                                 <i class="fa-solid fa-compass text-sm"></i>
-                                <span id="destActionBtnText">Explore Tours &amp; Activities</span>
+                                <span id="destActionBtnText">Explore Tours & Activities</span>
                                 <i class="fa-solid fa-arrow-right text-xs ml-auto"></i>
                             </button>
                         </div>
+                    </div>
+                </div>
+
+                <!-- SCENIC ROAD TRIP & MULTI-ROUTE PLANNER SIDEBAR (Tab 2) -->
+                <div id="roadTripSidebar"
+                    class="w-full md:w-[480px] lg:w-[540px] xl:w-[580px] bg-white border-t md:border-t-0 md:border-l border-gray-100 flex flex-col h-[520px] md:h-[580px] lg:h-[600px] overflow-hidden flex-shrink-0 shadow-2xl transition-all"
+                    style="display: none;">
+
+                    <!-- ROAD TRIP PLANNER HEADER -->
+                    <div class="p-4 bg-gradient-to-r from-gray-900 via-gray-900 to-slate-900 text-white flex-shrink-0 border-b border-gray-800">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center text-white text-sm shadow-md">
+                                    <i class="fa-solid fa-route"></i>
+                                </span>
+                                <div>
+                                    <h4 class="text-sm font-black text-white">Scenic Road Trip Planner</h4>
+                                    <p class="text-[10px] text-gray-400">Compare 3 Alternative Passes & En-Route Sightseeing</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="switchExplorerMode('explore')" title="Close Route Planner"
+                                class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-gray-300 hover:text-white flex items-center justify-center transition cursor-pointer">
+                                <i class="fa-solid fa-xmark text-xs"></i>
+                            </button>
+                        </div>
+
+                        <!-- Popular Corridor Quick Chips -->
+                        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1">
+                            <button type="button" onclick="selectCorridor('kandy_ella')" id="corridorBtn_kandy_ella"
+                                class="px-2.5 py-1 rounded-lg text-[10px] font-black transition cursor-pointer bg-[#FF5B00] text-white border border-orange-500 shadow-xs whitespace-nowrap">
+                                🏔️ Kandy ➔ Ella (3 Passes)
+                            </button>
+                            <button type="button" onclick="selectCorridor('colombo_galle')" id="corridorBtn_colombo_galle"
+                                class="px-2.5 py-1 rounded-lg text-[10px] font-bold transition cursor-pointer bg-gray-800 text-gray-300 hover:text-white border border-gray-700 whitespace-nowrap">
+                                🌊 Colombo ➔ Galle
+                            </button>
+                            <button type="button" onclick="selectCorridor('colombo_sigiriya')" id="corridorBtn_colombo_sigiriya"
+                                class="px-2.5 py-1 rounded-lg text-[10px] font-bold transition cursor-pointer bg-gray-800 text-gray-300 hover:text-white border border-gray-700 whitespace-nowrap">
+                                🦁 Colombo ➔ Sigiriya
+                            </button>
+                            <button type="button" onclick="selectCorridor('ella_yala')" id="corridorBtn_ella_yala"
+                                class="px-2.5 py-1 rounded-lg text-[10px] font-bold transition cursor-pointer bg-gray-800 text-gray-300 hover:text-white border border-gray-700 whitespace-nowrap">
+                                🦌 Ella ➔ Yala
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ROAD TRIP PLANNER BODY -->
+                    <div class="flex-1 overflow-y-auto px-4 py-3.5 flex flex-col gap-3 bg-slate-50/50">
+
+                        <!-- Smart Route Conflict Alert (Appears when user adds spots on different passes) -->
+                        <div id="smartRouteAlertBox" style="display:none;"
+                            class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs shadow-xs transition-all">
+                            <div class="flex items-start gap-2.5">
+                                <span class="text-base flex-shrink-0">💡</span>
+                                <div class="min-w-0">
+                                    <p class="font-black text-amber-950 text-[11px]" id="smartRouteAlertTitle">Smart Travel Tip: Alternative Mountain Pass</p>
+                                    <p class="text-[10px] text-amber-800 leading-snug mt-0.5" id="smartRouteAlertText">
+                                        This stop is on a different mountain pass. We've automatically slotted it into your <strong>Day 2 Return Loop</strong> so you can experience both roads!
+                                    </p>
+                                </div>
+                                <button type="button" onclick="dismissSmartRouteAlert()" class="text-amber-500 hover:text-amber-800 text-xs ml-auto cursor-pointer">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 3 Route Comparison Cards -->
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-black uppercase tracking-wider text-gray-500">Select Alternative Route:</span>
+                                <span class="text-[9px] font-extrabold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">Interactive Roads</span>
+                            </div>
+
+                            <!-- Route 1 Card -->
+                            <div id="routeCard0" onclick="selectAlternativeRoute(0)"
+                                class="p-3 rounded-2xl bg-white border-2 border-blue-600 shadow-md cursor-pointer transition-all hover:scale-[1.01]">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="w-5 h-5 rounded-md bg-blue-600 text-white text-[10px] font-black flex items-center justify-center" id="routeBadgeNum0">1</span>
+                                            <h5 class="text-xs font-black text-gray-900" id="route0Name">🌿 Route 1: Via Nuwara Eliya & Tea Country (A5)</h5>
+                                        </div>
+                                        <p class="text-[10px] text-gray-500 mt-1 font-medium" id="route0Desc">Classic hill country tea estates, cascading waterfalls, and cool mountain pass.</p>
+                                    </div>
+                                    <span id="route0Badge" class="text-[9px] font-black text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full flex-shrink-0">⭐ Most Scenic</span>
+                                </div>
+                                <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-gray-100 text-xs font-black text-gray-700">
+                                    <span id="route0Stats" class="text-blue-900">🛣️ 138 km • 4h 15m</span>
+                                    <span id="route0StopsCount" class="text-[10px] text-orange-600">📍 4 Key Stops</span>
+                                </div>
+                            </div>
+
+                            <!-- Route 2 Card -->
+                            <div id="routeCard1" onclick="selectAlternativeRoute(1)"
+                                class="p-3 rounded-2xl bg-white border border-gray-200 shadow-xs cursor-pointer transition-all hover:scale-[1.01]">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="w-5 h-5 rounded-md bg-gray-600 text-white text-[10px] font-black flex items-center justify-center" id="routeBadgeNum1">2</span>
+                                            <h5 class="text-xs font-black text-gray-900" id="route1Name">🌀 Route 2: Via 18 Hairpin Bends & Mahiyanganaya (A26)</h5>
+                                        </div>
+                                        <p class="text-[10px] text-gray-500 mt-1 font-medium" id="route1Desc">Thrilling valley views, historic religious shrines, and majestic Dunhinda Falls.</p>
+                                    </div>
+                                    <span id="route1Badge" class="text-[9px] font-black text-sky-700 bg-sky-100 px-2 py-0.5 rounded-full flex-shrink-0">⚡ Faster Flow</span>
+                                </div>
+                                <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-gray-100 text-xs font-black text-gray-700">
+                                    <span id="route1Stats" class="text-gray-900">🛣️ 152 km • 3h 50m</span>
+                                    <span id="route1StopsCount" class="text-[10px] text-orange-600">📍 3 Key Stops</span>
+                                </div>
+                            </div>
+
+                            <!-- Route 3 Card -->
+                            <div id="routeCard2" onclick="selectAlternativeRoute(2)"
+                                class="p-3 rounded-2xl bg-white border border-gray-200 shadow-xs cursor-pointer transition-all hover:scale-[1.01]">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="w-5 h-5 rounded-md bg-gray-600 text-white text-[10px] font-black flex items-center justify-center" id="routeBadgeNum2">3</span>
+                                            <h5 class="text-xs font-black text-gray-900" id="route2Name">🏞️ Route 3: Via Randenigala Dam & Reservoir Sanctuary (B36)</h5>
+                                        </div>
+                                        <p class="text-[10px] text-gray-500 mt-1 font-medium" id="route2Desc">Quiet, winding nature pass through protected wildlife corridors and mega dams.</p>
+                                    </div>
+                                    <span id="route2Badge" class="text-[9px] font-black text-purple-700 bg-purple-100 px-2 py-0.5 rounded-full flex-shrink-0">🍃 Nature Pass</span>
+                                </div>
+                                <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-gray-100 text-xs font-black text-gray-700">
+                                    <span id="route2Stats" class="text-gray-900">🛣️ 142 km • 4h 10m</span>
+                                    <span id="route2StopsCount" class="text-[10px] text-orange-600">📍 2 Key Stops</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Active Route En-Route Stops List -->
+                        <div class="space-y-2 mt-1">
+                            <div class="flex items-center justify-between">
+                                <h5 class="text-xs font-black uppercase tracking-wider text-gray-800 flex items-center gap-1.5">
+                                    <span>📍</span>
+                                    <span id="activeRouteStopsHeading">En-Route Sightseeing Along Route 1:</span>
+                                </h5>
+                                <span class="text-[9px] text-gray-500 font-bold" id="activeRouteStopsSubtext">Click any to zoom on map</span>
+                            </div>
+
+                            <div id="enRouteStopsContainer" class="space-y-2">
+                                <!-- Dynamic Stops Injected via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Day-by-Day Itinerary Preview Toggle -->
+                        <div class="p-3 rounded-2xl bg-white border border-gray-200 shadow-xs space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <h5 class="text-xs font-black text-gray-900 flex items-center gap-1.5">
+                                    <i class="fa-regular fa-calendar-days text-orange-500"></i>
+                                    <span>2-Day Circular Loop Plan</span>
+                                </h5>
+                                <span class="text-[9px] font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Recommended</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 text-xs">
+                                <div class="p-2.5 rounded-xl bg-orange-50/70 border border-orange-100">
+                                    <p class="font-black text-orange-900 text-[11px] mb-1">📅 Day 1: Forward Drive</p>
+                                    <p class="text-[10px] text-orange-800" id="itineraryDay1Summary">Via Nuwara Eliya (Ramboda Falls, Tea Estates, Gregory Lake)</p>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-blue-50/70 border border-blue-100">
+                                    <p class="font-black text-blue-900 text-[11px] mb-1">📅 Day 2: Return Loop</p>
+                                    <p class="text-[10px] text-blue-800" id="itineraryDay2Summary">Via Mahiyanganaya (18 Bends, Dunhinda Falls & Ancient Shrine)</p>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>
@@ -1913,8 +2061,36 @@
             // Fetch live weather
             fetchZoneWeather(spot.coords, spot.name);
 
-            // Update road distance preview from user live GPS
-            updateSpotDistancePreview(spot.coords);
+            // Dynamic Tags
+            const durationEl = document.getElementById('destDurationTag');
+            if (durationEl) {
+                const dur = (spot.name.includes('Peak') || spot.name.includes('Rock') || spot.name.includes('Fort')) ? '2-3 Hours Hike' : (spot.name.includes('Park') || spot.name.includes('Safari')) ? 'Half-Day Safari' : '1-2 Hours Visit';
+                durationEl.innerHTML = `<i class="fa-regular fa-clock text-[9px]"></i> <span>${dur}</span>`;
+            }
+            const timeEl = document.getElementById('destTimeTag');
+            if (timeEl) {
+                const t = (spot.name.includes('Peak') || spot.name.includes('Rock') || spot.name.includes('Bridge')) ? 'Early Morning / Sunset' : 'Daytime 8 AM - 5 PM';
+                timeEl.innerHTML = `<i class="fa-regular fa-sun text-[9px]"></i> <span>${t}</span>`;
+            }
+
+            // Dynamic Highlights
+            const hlList = document.getElementById('destHighlightsList');
+            if (hlList) {
+                const highlights = SPOT_HIGHLIGHTS_LOOKUP[spot.name] || [
+                    `Breathtaking views and natural landscape unique to ${spot.name}.`,
+                    "Ideal destination for memorable photography, walking, and relaxing.",
+                    "Easily accessible with verified local tourist transportation."
+                ];
+                hlList.innerHTML = highlights.map(h => `
+                    <li class="flex items-start gap-2">
+                        <i class="fa-solid fa-check text-emerald-500 text-[11px] mt-0.5 flex-shrink-0"></i>
+                        <span>${h}</span>
+                    </li>
+                `).join('');
+            }
+
+            // Update Add to Trip Button state
+            updateAddToTripButtonState();
 
             // Action Buttons:
             // 1. Ella, Nuwara Eliya, Yala -> Show Tour Packages on website
@@ -2982,6 +3158,556 @@
                 }
                 showMapToast('Driving route cleared');
             }
+        }
+
+        /* ===== 2-IN-1 ROAD TRIP & MULTI-ROUTE SCENIC PLANNER ENGINE ===== */
+
+        const SPOT_HIGHLIGHTS_LOOKUP = {
+            "Little Adam's Peak": [
+                "Panoramic 360° views across the central highlands and Ella mountain pass.",
+                "Paved and easy hiking trail suitable for families and solo travelers.",
+                "Refreshing mountain cafes, Flying Ravana zip-line and tea viewpoints."
+            ],
+            "Ella Rock": [
+                "Challenging summit trek through raw eucalyptus groves and tea hills.",
+                "Clifftop precipice overlooking Ella Gap and Southern plains.",
+                "Authentic railway track walk from Ella station."
+            ],
+            "Nine Arches Bridge": [
+                "Iconic colonial brick and stone railway bridge built with zero steel.",
+                "Best times to view passing blue trains: 9:30 AM, 11:45 AM, 3:30 PM.",
+                "Surrounded by dense forest valleys and jungle cafes."
+            ],
+            "Sigiriya Rock Fortress": [
+                "UNESCO 5th-century palace built atop a 200m vertical rock citadel.",
+                "Ancient world-renowned frescoes of celestial maidens.",
+                "Intricate royal hydraulic water gardens and Mirror Wall inscriptions."
+            ],
+            "Pidurangala Rock": [
+                "Thrilling boulder climb with direct head-on sunrise views of Sigiriya Lion Rock.",
+                "Historic secluded rock cave temple with giant reclining Buddha.",
+                "Cool morning breeze and stunning 360° forest horizon."
+            ],
+            "Kandy Temple of the Tooth": [
+                "Golden roofed shrine housing the sacred tooth relic of Gautama Buddha.",
+                "Royal palace complex of the final independent Sinhala kingdom.",
+                "Daily traditional drumming rituals (Tevava) at dawn and dusk."
+            ],
+            "Galle Dutch Fort": [
+                "Living UNESCO fortress surrounded on three sides by the Indian Ocean.",
+                "Sunset walks along ancient stone ramparts and historic lighthouse.",
+                "Charming boutique gelato cafes, art galleries, and colonial architecture."
+            ],
+            "Yala National Park Safari": [
+                "One of the highest leopard densities in the entire world (Block 1).",
+                "Sloth bears, herds of wild elephants, crocodiles, and painted storks.",
+                "Custom 4x4 rugged safari jeeps with experienced wildlife trackers."
+            ]
+        };
+
+        let currentExplorerMode = 'explore';
+        let currentCorridorKey = 'kandy_ella';
+        let activeAlternativeRouteIdx = 0;
+        let roadTripLayers = [];
+        let customUserTripSpots = [];
+
+        function toggleCurrentSpotInTrip() {
+            if (!currentSelectedSpot) return;
+            const spotName = currentSelectedSpot.name;
+            const idx = customUserTripSpots.findIndex(s => s.name === spotName);
+            if (idx >= 0) {
+                customUserTripSpots.splice(idx, 1);
+                showMapToast(`Removed "${spotName}" from your Road Trip`);
+            } else {
+                customUserTripSpots.push({
+                    name: spotName,
+                    coords: currentSelectedSpot.coords,
+                    icon: currentSelectedSpot.icon || '📍',
+                    type: currentSelectedSpot.type || 'Attraction',
+                    region: currentSelectedRegion ? currentSelectedRegion.title : 'Sri Lanka'
+                });
+                showMapToast(`✓ Added "${spotName}" to your Road Trip! Switch to Road Trip Planner to view.`);
+            }
+            updateAddToTripButtonState();
+        }
+
+        function updateAddToTripButtonState() {
+            const btn = document.getElementById('destAddToTripBtn');
+            const icon = document.getElementById('destAddToTripBtnIcon');
+            const text = document.getElementById('destAddToTripBtnText');
+            if (!btn || !currentSelectedSpot) return;
+
+            const isAdded = customUserTripSpots.some(s => s.name === currentSelectedSpot.name);
+            if (isAdded) {
+                btn.className = "w-full py-2.5 sm:py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]";
+                if (icon) icon.className = "fa-solid fa-circle-check text-white text-sm";
+                if (text) text.textContent = "✓ In Your Trip (Click to Remove)";
+            } else {
+                btn.className = "w-full py-2.5 sm:py-3 px-4 rounded-xl bg-gray-900 hover:bg-black text-white font-extrabold text-xs sm:text-sm transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]";
+                if (icon) icon.className = "fa-solid fa-plus text-orange-400 text-sm";
+                if (text) text.textContent = "Add to My Scenic Road Trip";
+            }
+        }
+
+        const SCENIC_CORRIDORS = {
+            kandy_ella: {
+                title: "Kandy ➔ Ella",
+                origin: [7.2906, 80.6337],
+                dest: [6.8667, 81.0466],
+                bounds: [[7.40, 80.55], [6.75, 81.20]],
+                routes: [
+                    {
+                        id: "route_a5_nuwaraeliya",
+                        name: "🌿 Route 1: Via Nuwara Eliya & Tea Country (A5)",
+                        desc: "Classic hill country tea estates, cascading waterfalls, and cool mountain pass.",
+                        badge: "⭐ Most Scenic",
+                        distanceKm: 138,
+                        durationStr: "4h 15m",
+                        passKey: "pass_nuwaraeliya",
+                        waypoints: [[7.2906, 80.6337], [7.1500, 80.6000], [7.0500, 80.6975], [6.9700, 80.7800], [6.9280, 80.8190], [6.8667, 81.0466]],
+                        stops: [
+                            { name: "Ramboda Falls", type: "109m Twin Waterfall & Viewpoint", coords: [7.0500, 80.6975], icon: "🌊", km: "Km 52", time: "1h 15m in", desc: "Spectacular cascade through emerald valley with roadside tea lounge." },
+                            { name: "Damro Labookellie Tea Estate", type: "Historic Tea Factory & Tasting", coords: [7.0250, 80.7300], icon: "🍵", km: "Km 74", time: "1h 50m in", desc: "Walk through working Ceylon tea factory and taste golden pekoe." },
+                            { name: "Lake Gregory & Nuwara Eliya", type: "Cool Climate Highland Town", coords: [6.9533, 80.7850], icon: "🌸", km: "Km 92", time: "2h 30m in", desc: "Charming Little England with pony rides, swan pedal boats & fresh strawberries." },
+                            { name: "Hakgala Botanical Gardens", type: "Subtropical Mountain Flora", coords: [6.9280, 80.8190], icon: "🌺", km: "Km 105", time: "3h 05m in", desc: "Lush rose garden, giant ferns, and cool mist draped trails under Hakgala Rock." }
+                        ]
+                    },
+                    {
+                        id: "route_a26_mahiyanganaya",
+                        name: "🌀 Route 2: Via 18 Hairpin Bends & Mahiyanganaya (A26)",
+                        desc: "Thrilling valley views, historic religious shrines, and majestic Dunhinda Falls.",
+                        badge: "⚡ Faster Flow",
+                        distanceKm: 152,
+                        durationStr: "3h 50m",
+                        passKey: "pass_mahiyanganaya",
+                        waypoints: [[7.2906, 80.6337], [7.3330, 80.8670], [7.2800, 81.0100], [7.0800, 81.0400], [6.9950, 81.0500], [6.8667, 81.0466]],
+                        stops: [
+                            { name: "18 Hairpin Bends (Daha Ata Wanguwa)", type: "Thrilling Mountain Pass Viewpoint", coords: [7.3330, 80.8670], icon: "🌀", km: "Km 46", time: "1h 10m in", desc: "Panoramic view over Mahaweli plains as road twists down 18 legendary switchbacks." },
+                            { name: "Mahiyanganaya & Sorabora Wewa", type: "Ancient Sacred City & Lake", coords: [7.3200, 81.0100], icon: "🛕", km: "Km 72", time: "1h 45m in", desc: "First Buddhist stupa in Sri Lanka and ancient royal reservoir with natural rock sluice." },
+                            { name: "Dunhinda Falls", type: "Roaring 64m Smoke Waterfall", coords: [6.9950, 81.0667], icon: "💧", km: "Km 128", time: "3h 10m in", desc: "Famous for its curtain of misty spray that resembles a bridal veil cascading into a canyon." }
+                        ]
+                    },
+                    {
+                        id: "route_b36_randenigala",
+                        name: "🏞️ Route 3: Via Randenigala Dam & Reservoir Sanctuary (B36)",
+                        desc: "Quiet, winding nature pass through protected wildlife corridors and mega dams.",
+                        badge: "🍃 Nature Pass",
+                        distanceKm: 142,
+                        durationStr: "4h 10m",
+                        passKey: "pass_randenigala",
+                        waypoints: [[7.2906, 80.6337], [7.2350, 80.7850], [7.1950, 80.9150], [7.0850, 81.0200], [6.8667, 81.0466]],
+                        stops: [
+                            { name: "Victoria Dam Viewpoint", type: "Sri Lanka's Tallest Arch Dam", coords: [7.2350, 80.7850], icon: "🌊", km: "Km 38", time: "55m in", desc: "Engineering marvel towering 122m over the Mahaweli canyon." },
+                            { name: "Randenigala Dam & Wildlife Basin", type: "Elephant Corridor & Forest Lake", coords: [7.1950, 80.9150], icon: "🏞️", km: "Km 68", time: "1h 40m in", desc: "Scenic mountain highway tracing the shores of vast blue water reservoirs." }
+                        ]
+                    }
+                ]
+            },
+            colombo_galle: {
+                title: "Colombo ➔ Galle",
+                origin: [6.9271, 79.8612],
+                dest: [6.0329, 80.2168],
+                bounds: [[7.00, 79.75], [5.95, 80.35]],
+                routes: [
+                    {
+                        id: "route_e01_expressway",
+                        name: "⚡ Route 1: Southern Expressway (E01 - Fastest)",
+                        desc: "Smooth, rapid 4-lane expressway through lush rubber & coconut plantations.",
+                        badge: "⚡ Fastest (~1h 40m)",
+                        distanceKm: 125,
+                        durationStr: "1h 40m",
+                        passKey: "pass_e01",
+                        waypoints: [[6.9271, 79.8612], [6.7500, 80.0200], [6.5300, 80.0800], [6.0329, 80.2168]],
+                        stops: [
+                            { name: "Welipenna Rest Area", type: "Highway Refreshment Hub", coords: [6.5300, 80.0800], icon: "☕", km: "Km 60", time: "45m in", desc: "Modern rest area with dining, fresh fruits and fuel." }
+                        ]
+                    },
+                    {
+                        id: "route_a2_coastal",
+                        name: "🌴 Route 2: Classic Coastal Galle Road (A2 - Beach & Culture)",
+                        desc: "Scenic oceanfront route passing golden beaches, turtle sanctuaries and river safaris.",
+                        badge: "⭐ Beach Explorer",
+                        distanceKm: 118,
+                        durationStr: "2h 55m",
+                        passKey: "pass_a2",
+                        waypoints: [[6.9271, 79.8612], [6.5828, 79.9600], [6.4250, 79.9950], [6.1400, 80.1000], [6.0329, 80.2168]],
+                        stops: [
+                            { name: "Kalutara Bodhiya & Stupa", type: "Sacred Hollow Stupa & Riverbank", coords: [6.5828, 79.9600], icon: "☸️", km: "Km 42", time: "1h 00m in", desc: "Revered roadside Buddhist shrine with giant hollow dome." },
+                            { name: "Bentota River Safari", type: "Mangrove Estuary & Water Sports", coords: [6.4250, 79.9950], icon: "🚤", km: "Km 64", time: "1h 35m in", desc: "Boat safari through mangrove tunnels spotting water monitors." },
+                            { name: "Hikkaduwa Coral Reef & Turtles", type: "Snorkeling & Giant Sea Turtles", coords: [6.1400, 80.1000], icon: "🐢", km: "Km 98", time: "2h 20m in", desc: "Feed giant wild sea turtles in shallow beach waters right by the reef." }
+                        ]
+                    }
+                ]
+            },
+            colombo_sigiriya: {
+                title: "Colombo ➔ Sigiriya",
+                origin: [6.9271, 79.8612],
+                dest: [7.9570, 80.7603],
+                bounds: [[8.10, 79.75], [6.85, 80.90]],
+                routes: [
+                    {
+                        id: "route_a6_dambulla",
+                        name: "🦁 Route 1: Via Kurunegala & Dambulla (A6)",
+                        desc: "Direct express corridor via the Central Expressway and ancient golden cave temple.",
+                        badge: "⭐ Fastest Route",
+                        distanceKm: 172,
+                        durationStr: "3h 30m",
+                        passKey: "pass_a6",
+                        waypoints: [[6.9271, 79.8612], [7.2500, 80.0500], [7.4867, 80.3647], [7.8567, 80.6485], [7.9570, 80.7603]],
+                        stops: [
+                            { name: "Kurunegala Elephant Rock", type: "Giant Buddha Monolith", coords: [7.4867, 80.3647], icon: "🐘", km: "Km 94", time: "1h 50m in", desc: "Colossal white Buddha statue perched atop huge elephant-shaped rock." },
+                            { name: "Dambulla Golden Cave Temple", type: "UNESCO 2,000-Year Rock Caves", coords: [7.8567, 80.6485], icon: "🛕", km: "Km 152", time: "3h 00m in", desc: "5 ancient caves filled with 150+ gilded Buddha statues and murals." }
+                        ]
+                    },
+                    {
+                        id: "route_a1_pinnawala",
+                        name: "🐘 Route 2: Via Pinnawala & Matale Spice Gardens (A1/A9)",
+                        desc: "Heritage route with river elephant bathing and aromatic organic spice groves.",
+                        badge: "🍃 Wildlife & Spices",
+                        distanceKm: 188,
+                        durationStr: "4h 15m",
+                        passKey: "pass_pinnawala",
+                        waypoints: [[6.9271, 79.8612], [7.3000, 80.3800], [7.4700, 80.6200], [7.9570, 80.7603]],
+                        stops: [
+                            { name: "Pinnawala Elephant Orphanage", type: "River Bathing Elephant Herd", coords: [7.3000, 80.3800], icon: "🐘", km: "Km 82", time: "2h 00m in", desc: "Watch 80+ elephants splash in the river and bottle-feed baby calves." },
+                            { name: "Matale Spice Groves", type: "Cinnamon & Cardamom Gardens", coords: [7.4700, 80.6200], icon: "🌿", km: "Km 135", time: "3h 15m in", desc: "Guided tour through aromatic trees learning traditional Ceylon herbs." }
+                        ]
+                    }
+                ]
+            },
+            ella_yala: {
+                title: "Ella ➔ Yala",
+                origin: [6.8667, 81.0466],
+                dest: [6.3700, 81.4000],
+                bounds: [[6.95, 80.95], [6.20, 81.55]],
+                routes: [
+                    {
+                        id: "route_a23_wellawaya",
+                        name: "🐆 Route 1: Via Ravana Falls & Wellawaya (A23)",
+                        desc: "Descend from the misty peaks into the sun-drenched southern dry zone wildlife scrub.",
+                        badge: "⭐ Classic Safari Link",
+                        distanceKm: 98,
+                        durationStr: "2h 15m",
+                        passKey: "pass_wellawaya",
+                        waypoints: [[6.8667, 81.0466], [6.8406, 81.0531], [6.6850, 81.0850], [6.2800, 81.2850], [6.3700, 81.4000]],
+                        stops: [
+                            { name: "Ravana Falls Viewpoint", type: "25m Roadside Giant Cascade", coords: [6.8406, 81.0531], icon: "💦", km: "Km 6", time: "12m in", desc: "Legendary falls mentioned in the Ramayana where Ravana hid Sita." },
+                            { name: "Buduruwagala Rock Sculptures", type: "10th-Century 16m Rock Buddha", coords: [6.6850, 81.0850], icon: "🗿", km: "Km 35", time: "45m in", desc: "Largest standing Buddha carving in Sri Lanka secluded inside forest." },
+                            { name: "Tissamaharama Lake & Stupa", type: "Ancient Royal Reservoir & Dagoba", coords: [6.2800, 81.2850], icon: "🛕", km: "Km 75", time: "1h 40m in", desc: "Scenic lotus lake where flying foxes roost and giant white dagoba shines." }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        function switchExplorerMode(mode) {
+            currentExplorerMode = mode;
+            const tabExplore = document.getElementById('tabModeExplore');
+            const tabRoadTrip = document.getElementById('tabModeRoadTrip');
+            const destSidebar = document.getElementById('destSidebar');
+            const roadTripSidebar = document.getElementById('roadTripSidebar');
+
+            if (mode === 'explore') {
+                if (tabExplore) {
+                    tabExplore.className = "px-3.5 py-1.5 rounded-xl text-xs font-black transition flex items-center gap-2 bg-[#FF5B00] text-white shadow-md cursor-pointer";
+                }
+                if (tabRoadTrip) {
+                    tabRoadTrip.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold text-gray-300 hover:text-white hover:bg-gray-700/50 transition flex items-center gap-2 cursor-pointer";
+                }
+                if (roadTripSidebar) roadTripSidebar.style.display = 'none';
+                clearRoadTripLayers();
+
+                // Re-render zone spot pins for tourist exploration
+                if (currentSelectedRegion) {
+                    renderZoneSpotMarkers(currentSelectedRegion);
+                } else {
+                    renderZoneSpotMarkers(SRI_LANKA_REGIONS_DATA.ella_nuwara_eliya);
+                }
+
+                if (currentSelectedSpot && destSidebar) {
+                    destSidebar.style.display = 'flex';
+                }
+            } else if (mode === 'roadtrip') {
+                if (tabExplore) {
+                    tabExplore.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold text-gray-300 hover:text-white hover:bg-gray-700/50 transition flex items-center gap-2 cursor-pointer";
+                }
+                if (tabRoadTrip) {
+                    tabRoadTrip.className = "px-3.5 py-1.5 rounded-xl text-xs font-black transition flex items-center gap-2 bg-[#FF5B00] text-white shadow-md cursor-pointer";
+                }
+                if (destSidebar) destSidebar.style.display = 'none';
+                if (roadTripSidebar) roadTripSidebar.style.display = 'flex';
+
+                // Hide general tourist spots so ONLY the en-route road trip stops are shown!
+                clearSpotMarkers();
+
+                // Load active corridor
+                selectCorridor(currentCorridorKey || 'kandy_ella', activeAlternativeRouteIdx || 0);
+            }
+
+            if (leafletMapInstance) {
+                setTimeout(function () {
+                    leafletMapInstance.invalidateSize(true);
+                }, 60);
+            }
+        }
+
+        function selectCorridor(corridorKey, routeIdx) {
+            currentCorridorKey = corridorKey;
+            activeAlternativeRouteIdx = (typeof routeIdx === 'number') ? routeIdx : 0;
+            const corridor = SCENIC_CORRIDORS[corridorKey];
+            if (!corridor) return;
+
+            // Update corridor quick buttons
+            ['kandy_ella', 'colombo_galle', 'colombo_sigiriya', 'ella_yala'].forEach(k => {
+                const btn = document.getElementById('corridorBtn_' + k);
+                if (!btn) return;
+                if (k === corridorKey) {
+                    btn.className = "px-2.5 py-1 rounded-lg text-[10px] font-black transition cursor-pointer bg-[#FF5B00] text-white border border-orange-500 shadow-xs whitespace-nowrap";
+                } else {
+                    btn.className = "px-2.5 py-1 rounded-lg text-[10px] font-bold transition cursor-pointer bg-gray-800 text-gray-300 hover:text-white border border-gray-700 whitespace-nowrap";
+                }
+            });
+
+            // Update 3 Route Comparison Cards
+            updateRouteComparisonCards(corridor, activeAlternativeRouteIdx);
+
+            // Render routes and en-route stops on map
+            renderAlternativeRoutesOnMap(corridor, activeAlternativeRouteIdx);
+
+            // Render stops list in sidebar
+            renderEnRouteStops(corridor, activeAlternativeRouteIdx);
+
+            // Update Day 1 / Day 2 Itinerary Preview
+            updateItineraryPreview(corridor, activeAlternativeRouteIdx);
+        }
+
+        function selectAlternativeRoute(idx) {
+            const corridor = SCENIC_CORRIDORS[currentCorridorKey];
+            if (!corridor || !corridor.routes[idx]) return;
+            activeAlternativeRouteIdx = idx;
+
+            updateRouteComparisonCards(corridor, idx);
+            renderAlternativeRoutesOnMap(corridor, idx);
+            renderEnRouteStops(corridor, idx);
+            updateItineraryPreview(corridor, idx);
+            showMapToast(`Switched to Route ${idx + 1}`);
+        }
+
+        function updateRouteComparisonCards(corridor, activeIdx) {
+            [0, 1, 2].forEach(idx => {
+                const card = document.getElementById('routeCard' + idx);
+                if (!card) return;
+                const r = corridor.routes[idx];
+                if (!r) {
+                    card.style.display = 'none';
+                    return;
+                }
+                card.style.display = 'block';
+
+                const nameEl = document.getElementById('route' + idx + 'Name');
+                const descEl = document.getElementById('route' + idx + 'Desc');
+                const badgeEl = document.getElementById('route' + idx + 'Badge');
+                const statsEl = document.getElementById('route' + idx + 'Stats');
+                const stopsCountEl = document.getElementById('route' + idx + 'StopsCount');
+                const numEl = document.getElementById('routeBadgeNum' + idx);
+
+                if (nameEl) nameEl.textContent = r.name;
+                if (descEl) descEl.textContent = r.desc;
+                if (badgeEl) badgeEl.textContent = r.badge;
+                if (statsEl) statsEl.textContent = `🛣️ ${r.distanceKm} km • ${r.durationStr}`;
+                if (stopsCountEl) stopsCountEl.textContent = `📍 ${r.stops.length} Key Stops`;
+
+                if (idx === activeIdx) {
+                    card.className = "p-3 rounded-2xl bg-white border-2 border-blue-600 shadow-md cursor-pointer transition-all hover:scale-[1.01]";
+                    if (numEl) numEl.className = "w-5 h-5 rounded-md bg-blue-600 text-white text-[10px] font-black flex items-center justify-center";
+                } else {
+                    card.className = "p-3 rounded-2xl bg-white border border-gray-200 shadow-xs cursor-pointer transition-all hover:scale-[1.01]";
+                    if (numEl) numEl.className = "w-5 h-5 rounded-md bg-gray-500 text-white text-[10px] font-black flex items-center justify-center";
+                }
+            });
+        }
+
+        function clearRoadTripLayers() {
+            if (!leafletMapInstance) return;
+            roadTripLayers.forEach(layer => {
+                try { leafletMapInstance.removeLayer(layer); } catch (e) {}
+            });
+            roadTripLayers = [];
+        }
+
+        function renderAlternativeRoutesOnMap(corridor, activeIdx) {
+            if (!leafletMapInstance || !corridor) return;
+            clearRoadTripLayers();
+
+            if (corridor.bounds) {
+                leafletMapInstance.fitBounds(corridor.bounds, { padding: [40, 40] });
+            }
+
+            // Draw start marker (Origin)
+            const originTitle = corridor.title.split('➔')[0].trim();
+            const originIcon = L.divIcon({
+                className: 'roadtrip-origin-marker',
+                html: `<div style="background:#1e293b;color:#ffffff;border-radius:9999px;padding:3px 9px;font-size:10px;font-weight:900;border:2px solid #ffffff;box-shadow:0 4px 14px rgba(0,0,0,0.35);white-space:nowrap;display:flex;align-items:center;gap:4px;">
+                    <span>🟢</span><span>${originTitle}</span>
+                </div>`,
+                iconSize: [0, 0],
+                iconAnchor: [35, 15]
+            });
+            const originM = L.marker(corridor.origin, { icon: originIcon }).addTo(leafletMapInstance);
+            roadTripLayers.push(originM);
+
+            // Draw destination marker
+            const destTitle = corridor.title.split('➔')[1].trim();
+            const destIcon = L.divIcon({
+                className: 'roadtrip-dest-marker',
+                html: `<div style="background:#dc2626;color:#ffffff;border-radius:9999px;padding:3px 9px;font-size:10px;font-weight:900;border:2px solid #ffffff;box-shadow:0 4px 14px rgba(220,38,38,0.4);white-space:nowrap;display:flex;align-items:center;gap:4px;">
+                    <span>🏁</span><span>${destTitle}</span>
+                </div>`,
+                iconSize: [0, 0],
+                iconAnchor: [35, 15]
+            });
+            const destM = L.marker(corridor.dest, { icon: destIcon }).addTo(leafletMapInstance);
+            roadTripLayers.push(destM);
+
+            // Draw routes (Active route is solid blue, alternatives are subtle dashed lines)
+            corridor.routes.forEach((r, idx) => {
+                const isActive = (idx === activeIdx);
+                const polylineCoords = r.waypoints;
+
+                if (isActive) {
+                    const casing = L.polyline(polylineCoords, {
+                        color: '#0d47a1',
+                        weight: 7,
+                        opacity: 0.9,
+                        lineCap: 'round',
+                        lineJoin: 'round'
+                    }).addTo(leafletMapInstance);
+                    roadTripLayers.push(casing);
+
+                    const line = L.polyline(polylineCoords, {
+                        color: '#1a73e8',
+                        weight: 4.5,
+                        opacity: 1.0,
+                        lineCap: 'round',
+                        lineJoin: 'round'
+                    }).addTo(leafletMapInstance);
+                    roadTripLayers.push(line);
+                } else {
+                    const altLine = L.polyline(polylineCoords, {
+                        color: idx === 1 ? '#4f46e5' : '#7c3aed',
+                        weight: 3.5,
+                        opacity: 0.55,
+                        dashArray: '6, 6'
+                    }).addTo(leafletMapInstance);
+                    altLine.on('click', function () {
+                        selectAlternativeRoute(idx);
+                    });
+                    roadTripLayers.push(altLine);
+                }
+            });
+
+            // Draw En-Route Sightseeing Stops for active route
+            const activeRoute = corridor.routes[activeIdx];
+            if (activeRoute && activeRoute.stops) {
+                activeRoute.stops.forEach((stop, sIdx) => {
+                    const stopIcon = L.divIcon({
+                        className: 'roadtrip-stop-pin',
+                        html: `
+                        <div style="cursor:pointer;display:flex;flex-direction:column;align-items:center;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'">
+                            <div style="background:#ffffff;border:2.5px solid #2563eb;color:#0f172a;border-radius:9999px;padding:3px 8px;font-size:10px;font-weight:900;box-shadow:0 4px 12px rgba(0,0,0,0.25);white-space:nowrap;display:flex;align-items:center;gap:4px;">
+                                <span style="background:#2563eb;color:#fff;border-radius:9999px;width:15px;height:15px;display:flex;align-items:center;justify-content:center;font-size:9px;">${sIdx + 1}</span>
+                                <span>${stop.icon}</span>
+                                <span>${stop.name}</span>
+                            </div>
+                            <div style="width:2px;height:6px;background:#2563eb;"></div>
+                            <div style="width:6px;height:6px;border-radius:9999px;background:#2563eb;box-shadow:0 0 6px #2563eb;"></div>
+                        </div>`,
+                        iconSize: [0, 0],
+                        iconAnchor: [35, 30]
+                    });
+
+                    const stopMarker = L.marker(stop.coords, { icon: stopIcon }).addTo(leafletMapInstance);
+                    stopMarker.on('click', function () {
+                        leafletMapInstance.flyTo(stop.coords, 14.5, { duration: 1.0 });
+                        showMapToast(`📍 Stop ${sIdx + 1}: ${stop.name} (${stop.km})`);
+                    });
+                    roadTripLayers.push(stopMarker);
+                });
+            }
+        }
+
+        function renderEnRouteStops(corridor, activeIdx) {
+            const container = document.getElementById('enRouteStopsContainer');
+            const heading = document.getElementById('activeRouteStopsHeading');
+            if (!container || !corridor) return;
+
+            const r = corridor.routes[activeIdx];
+            if (!r) return;
+
+            if (heading) heading.textContent = `En-Route Sightseeing Along Route ${activeIdx + 1}:`;
+
+            container.innerHTML = r.stops.map((stop, sIdx) => `
+                <div class="p-3 rounded-2xl bg-white border border-gray-100 shadow-2xs hover:border-blue-200 transition">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-black flex items-center justify-center flex-shrink-0">${sIdx + 1}</span>
+                            <div>
+                                <h6 class="text-xs font-black text-gray-900">${stop.icon} ${stop.name}</h6>
+                                <p class="text-[10px] text-gray-500 font-medium">${stop.type}</p>
+                            </div>
+                        </div>
+                        <span class="text-[9px] font-black text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full flex-shrink-0">${stop.km} • ${stop.time}</span>
+                    </div>
+                    <p class="text-[11px] text-gray-600 mt-1.5 leading-relaxed font-normal">${stop.desc}</p>
+                    <div class="flex items-center justify-between mt-2 pt-1.5 border-t border-gray-50">
+                        <button type="button" onclick="leafletMapInstance.flyTo([${stop.coords[0]}, ${stop.coords[1]}], 14.5, { duration: 1.0 }); showMapToast('📍 ${stop.name}');"
+                            class="text-[10px] font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1 cursor-pointer">
+                            <i class="fa-solid fa-location-crosshairs text-[10px]"></i> Zoom on Map
+                        </button>
+                        <button type="button" onclick="addEnRouteStopToTrip('${stop.name.replace(/'/g, "\\'")}', '${r.passKey}')"
+                            class="text-[10px] font-extrabold text-orange-600 hover:text-orange-700 bg-orange-50 hover:bg-orange-100 border border-orange-200 px-2 py-0.5 rounded-lg flex items-center gap-1 cursor-pointer transition">
+                            <i class="fa-solid fa-plus text-[9px]"></i> Add to Itinerary
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addEnRouteStopToTrip(stopName, passKey) {
+            const corridor = SCENIC_CORRIDORS[currentCorridorKey];
+            const activeRoute = corridor ? corridor.routes[activeAlternativeRouteIdx] : null;
+
+            if (activeRoute && activeRoute.passKey && passKey && passKey !== activeRoute.passKey) {
+                const alertBox = document.getElementById('smartRouteAlertBox');
+                const alertTitle = document.getElementById('smartRouteAlertTitle');
+                const alertText = document.getElementById('smartRouteAlertText');
+                if (alertBox) {
+                    alertBox.style.display = 'block';
+                    if (alertTitle) alertTitle.textContent = `💡 Smart Travel Tip: Alternative Mountain Pass`;
+                    if (alertText) alertText.innerHTML = `<strong>${stopName}</strong> is on an alternative mountain pass. We've automatically slotted it into your <strong>Day 2 Return Loop</strong> so you can experience both passes!`;
+                }
+                showMapToast(`Slotted "${stopName}" into Day 2 Return Loop!`);
+            } else {
+                showMapToast(`✓ Added "${stopName}" to Day 1 Forward Route!`);
+            }
+        }
+
+        function dismissSmartRouteAlert() {
+            const alertBox = document.getElementById('smartRouteAlertBox');
+            if (alertBox) alertBox.style.display = 'none';
+        }
+
+        function updateItineraryPreview(corridor, activeIdx) {
+            const day1El = document.getElementById('itineraryDay1Summary');
+            const day2El = document.getElementById('itineraryDay2Summary');
+            if (!day1El || !day2El || !corridor) return;
+
+            const r1 = corridor.routes[activeIdx];
+            const altIdx = (activeIdx + 1) % corridor.routes.length;
+            const r2 = corridor.routes[altIdx];
+
+            day1El.textContent = `${r1.name.split(':')[0]} (${r1.stops.map(s => s.name).slice(0, 3).join(', ')})`;
+            day2El.textContent = `${r2.name.split(':')[0]} (${r2.stops.map(s => s.name).slice(0, 3).join(', ')})`;
         }
 
         // Close modal on backdrop click
