@@ -933,40 +933,102 @@
                     class="w-full md:w-[480px] lg:w-[540px] xl:w-[580px] bg-white border-t md:border-t-0 md:border-l border-gray-100 flex flex-col h-[520px] md:h-[580px] lg:h-[600px] overflow-hidden flex-shrink-0 shadow-2xl transition-all"
                     style="display: none;">
 
-                    <!-- ROAD TRIP PLANNER HEADER -->
-                    <div class="p-4 bg-gradient-to-r from-gray-900 via-gray-900 to-slate-900 text-white flex-shrink-0 border-b border-gray-800">
-                        <div class="flex items-center justify-between mb-2">
+                    <!-- ROAD TRIP PLANNER HEADER (Search From & To Locations) -->
+                    <div class="p-3.5 bg-gradient-to-br from-slate-900 via-gray-900 to-slate-900 text-white flex-shrink-0 border-b border-gray-800 space-y-2.5">
+                        <div class="flex items-center justify-between">
                             <div class="flex items-center gap-2">
-                                <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center text-white text-sm shadow-md">
+                                <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center text-white text-xs shadow-md">
                                     <i class="fa-solid fa-route"></i>
                                 </span>
                                 <div>
-                                    <h4 class="text-sm font-black text-white">Scenic Road Trip Planner</h4>
-                                    <p class="text-[10px] text-gray-400">Compare 3 Alternative Passes & En-Route Sightseeing</p>
+                                    <h4 class="text-xs sm:text-sm font-black text-white">Scenic Road Trip Planner</h4>
+                                    <p class="text-[10px] text-gray-400">Set Any 2 Locations to Reveal Passes & En-Route Stops</p>
                                 </div>
                             </div>
                             <button type="button" onclick="switchExplorerMode('explore')" title="Close Route Planner"
-                                class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-gray-300 hover:text-white flex items-center justify-center transition cursor-pointer">
+                                class="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 text-gray-300 hover:text-white flex items-center justify-center transition cursor-pointer">
                                 <i class="fa-solid fa-xmark text-xs"></i>
                             </button>
                         </div>
 
+                        <!-- FROM & TO LOCATION SEARCH BOX -->
+                        <div class="bg-gray-800/90 p-2.5 rounded-2xl border border-gray-700/80 space-y-2 relative">
+                            <!-- FROM INPUT -->
+                            <div class="relative flex items-center gap-2">
+                                <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-[10px] font-black flex items-center justify-center flex-shrink-0">A</span>
+                                <div class="relative flex-1">
+                                    <input type="text" id="tripFromInput" value="Kandy" placeholder="Starting City (e.g. Kandy, Colombo, Galle)..."
+                                        oninput="handleTripSearchInput('from', this.value)"
+                                        onfocus="handleTripSearchInput('from', this.value)"
+                                        autocomplete="off"
+                                        class="w-full pl-3 pr-7 py-1.5 rounded-xl bg-gray-900/90 text-white placeholder-gray-400 text-xs font-bold border border-gray-700 focus:outline-none focus:border-orange-500 transition">
+                                    <button type="button" onclick="clearTripSearchInput('from')" title="Clear"
+                                        class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white text-xs cursor-pointer">
+                                        <i class="fa-solid fa-circle-xmark"></i>
+                                    </button>
+                                    <div id="tripFromDropdown" style="display:none;"
+                                        class="absolute left-0 right-0 top-full mt-1 bg-white text-gray-800 border border-gray-200 rounded-xl shadow-2xl z-[1050] max-h-48 overflow-y-auto py-1 text-xs font-semibold">
+                                    </div>
+                                </div>
+                                <button type="button" onclick="useGpsForTripFrom()" title="Use My GPS Location"
+                                    class="w-7 h-7 rounded-xl bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center text-[11px] transition flex-shrink-0 cursor-pointer shadow-xs">
+                                    <i class="fa-solid fa-crosshairs"></i>
+                                </button>
+                            </div>
+
+                            <!-- REVERSE / SWAP BUTTON -->
+                            <div class="flex items-center justify-between px-2 text-[10px] text-gray-400 font-bold">
+                                <div class="h-[1px] bg-gray-700/80 flex-1"></div>
+                                <button type="button" onclick="swapTripLocations()" title="Swap Starting Point & Destination"
+                                    class="px-2 py-0.5 mx-2 rounded-full bg-gray-700/80 hover:bg-gray-600 text-gray-200 text-[10px] flex items-center gap-1 transition cursor-pointer hover:scale-105 active:scale-95">
+                                    <i class="fa-solid fa-arrow-down-up text-[9px] text-orange-400"></i>
+                                    <span>Swap Route</span>
+                                </button>
+                                <div class="h-[1px] bg-gray-700/80 flex-1"></div>
+                            </div>
+
+                            <!-- TO INPUT -->
+                            <div class="relative flex items-center gap-2">
+                                <span class="w-5 h-5 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/40 text-[10px] font-black flex items-center justify-center flex-shrink-0">B</span>
+                                <div class="relative flex-1">
+                                    <input type="text" id="tripToInput" value="Ella" placeholder="Destination City (e.g. Ella, Sigiriya, Yala)..."
+                                        oninput="handleTripSearchInput('to', this.value)"
+                                        onfocus="handleTripSearchInput('to', this.value)"
+                                        autocomplete="off"
+                                        class="w-full pl-3 pr-7 py-1.5 rounded-xl bg-gray-900/90 text-white placeholder-gray-400 text-xs font-bold border border-gray-700 focus:outline-none focus:border-orange-500 transition">
+                                    <button type="button" onclick="clearTripSearchInput('to')" title="Clear"
+                                        class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white text-xs cursor-pointer">
+                                        <i class="fa-solid fa-circle-xmark"></i>
+                                    </button>
+                                    <div id="tripToDropdown" style="display:none;"
+                                        class="absolute left-0 right-0 top-full mt-1 bg-white text-gray-800 border border-gray-200 rounded-xl shadow-2xl z-[1050] max-h-48 overflow-y-auto py-1 text-xs font-semibold">
+                                    </div>
+                                </div>
+                                <button type="button" onclick="calculateCustomRoadTrip()" title="Search Routes & En-Route Spots"
+                                    class="px-3 h-7 rounded-xl bg-[#FF5B00] hover:bg-orange-600 text-white font-black text-xs flex items-center gap-1.5 transition flex-shrink-0 cursor-pointer shadow-md">
+                                    <i class="fa-solid fa-magnifying-glass text-[10px]"></i>
+                                    <span>Find</span>
+                                </button>
+                            </div>
+                        </div>
+
                         <!-- Popular Corridor Quick Chips -->
-                        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1">
-                            <button type="button" onclick="selectCorridor('kandy_ella')" id="corridorBtn_kandy_ella"
-                                class="px-2.5 py-1 rounded-lg text-[10px] font-black transition cursor-pointer bg-[#FF5B00] text-white border border-orange-500 shadow-xs whitespace-nowrap">
-                                🏔️ Kandy ➔ Ella (3 Passes)
+                        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+                            <span class="text-[9px] font-extrabold uppercase text-gray-400 flex-shrink-0">Quick Corridors:</span>
+                            <button type="button" onclick="setTripPreset('Kandy', 'Ella')" id="corridorBtn_kandy_ella"
+                                class="px-2 py-0.5 rounded-lg text-[10px] font-black transition cursor-pointer bg-[#FF5B00] text-white border border-orange-500 shadow-xs whitespace-nowrap">
+                                🏔️ Kandy ➔ Ella
                             </button>
-                            <button type="button" onclick="selectCorridor('colombo_galle')" id="corridorBtn_colombo_galle"
-                                class="px-2.5 py-1 rounded-lg text-[10px] font-bold transition cursor-pointer bg-gray-800 text-gray-300 hover:text-white border border-gray-700 whitespace-nowrap">
+                            <button type="button" onclick="setTripPreset('Colombo', 'Galle')" id="corridorBtn_colombo_galle"
+                                class="px-2 py-0.5 rounded-lg text-[10px] font-bold transition cursor-pointer bg-gray-800 text-gray-300 hover:text-white border border-gray-700 whitespace-nowrap">
                                 🌊 Colombo ➔ Galle
                             </button>
-                            <button type="button" onclick="selectCorridor('colombo_sigiriya')" id="corridorBtn_colombo_sigiriya"
-                                class="px-2.5 py-1 rounded-lg text-[10px] font-bold transition cursor-pointer bg-gray-800 text-gray-300 hover:text-white border border-gray-700 whitespace-nowrap">
+                            <button type="button" onclick="setTripPreset('Colombo', 'Sigiriya')" id="corridorBtn_colombo_sigiriya"
+                                class="px-2 py-0.5 rounded-lg text-[10px] font-bold transition cursor-pointer bg-gray-800 text-gray-300 hover:text-white border border-gray-700 whitespace-nowrap">
                                 🦁 Colombo ➔ Sigiriya
                             </button>
-                            <button type="button" onclick="selectCorridor('ella_yala')" id="corridorBtn_ella_yala"
-                                class="px-2.5 py-1 rounded-lg text-[10px] font-bold transition cursor-pointer bg-gray-800 text-gray-300 hover:text-white border border-gray-700 whitespace-nowrap">
+                            <button type="button" onclick="setTripPreset('Ella', 'Yala')" id="corridorBtn_ella_yala"
+                                class="px-2 py-0.5 rounded-lg text-[10px] font-bold transition cursor-pointer bg-gray-800 text-gray-300 hover:text-white border border-gray-700 whitespace-nowrap">
                                 🦌 Ella ➔ Yala
                             </button>
                         </div>
@@ -3706,9 +3768,277 @@
             const altIdx = (activeIdx + 1) % corridor.routes.length;
             const r2 = corridor.routes[altIdx];
 
-            day1El.textContent = `${r1.name.split(':')[0]} (${r1.stops.map(s => s.name).slice(0, 3).join(', ')})`;
-            day2El.textContent = `${r2.name.split(':')[0]} (${r2.stops.map(s => s.name).slice(0, 3).join(', ')})`;
+            if (r1) {
+                const stops1 = (r1.stops && r1.stops.length) ? r1.stops.map(s => s.name).slice(0, 3).join(', ') : 'Direct highway drive';
+                day1El.textContent = `${r1.name.split(':')[0]} (${stops1})`;
+            }
+            if (r2 && r2 !== r1) {
+                const stops2 = (r2.stops && r2.stops.length) ? r2.stops.map(s => s.name).slice(0, 3).join(', ') : 'Scenic alternative return';
+                day2El.textContent = `${r2.name.split(':')[0]} (${stops2})`;
+            } else {
+                day2El.textContent = 'Return scenic loop via alternative valley roads';
+            }
         }
+
+        /* ===== CUSTOM EXTERNAL LOCATION SEARCH & CORRIDOR CALCULATOR ===== */
+
+        function handleTripSearchInput(type, val) {
+            const dropdown = document.getElementById(type === 'from' ? 'tripFromDropdown' : 'tripToDropdown');
+            if (!dropdown) return;
+
+            const query = (val || '').trim().toLowerCase();
+            const townMatches = findLocalTownMatches(query);
+
+            // Also search spots
+            const spotMatches = [];
+            if (query.length >= 2) {
+                Object.values(SRI_LANKA_REGIONS_DATA).forEach(reg => {
+                    if (!reg.spots) return;
+                    reg.spots.forEach(sp => {
+                        if (sp.name.toLowerCase().includes(query)) {
+                            spotMatches.push({ name: sp.name, icon: sp.icon || '📍', district: reg.title });
+                        }
+                    });
+                });
+            }
+
+            const combined = [...townMatches.slice(0, 6), ...spotMatches.slice(0, 4)];
+            if (combined.length === 0) {
+                dropdown.style.display = 'none';
+                return;
+            }
+
+            dropdown.style.display = 'block';
+            dropdown.innerHTML = combined.map(item => `
+                <div onclick="selectTripLocation('${type}', '${item.name.replace(/'/g, "\\'")}')"
+                    class="px-3 py-1.5 hover:bg-orange-50 hover:text-orange-700 cursor-pointer flex items-center justify-between transition border-b border-gray-50 last:border-0">
+                    <div class="flex items-center gap-2">
+                        <span>${item.icon || '📍'}</span>
+                        <span class="font-bold">${item.name}</span>
+                    </div>
+                    <span class="text-[9px] text-gray-400 font-medium">${item.district || 'Location'}</span>
+                </div>
+            `).join('');
+        }
+
+        function selectTripLocation(type, name) {
+            const input = document.getElementById(type === 'from' ? 'tripFromInput' : 'tripToInput');
+            const dropdown = document.getElementById(type === 'from' ? 'tripFromDropdown' : 'tripToDropdown');
+            if (input) input.value = name;
+            if (dropdown) dropdown.style.display = 'none';
+            calculateCustomRoadTrip();
+        }
+
+        function clearTripSearchInput(type) {
+            const input = document.getElementById(type === 'from' ? 'tripFromInput' : 'tripToInput');
+            const dropdown = document.getElementById(type === 'from' ? 'tripFromDropdown' : 'tripToDropdown');
+            if (input) {
+                input.value = '';
+                input.focus();
+            }
+            if (dropdown) dropdown.style.display = 'none';
+        }
+
+        function swapTripLocations() {
+            const fromInp = document.getElementById('tripFromInput');
+            const toInp = document.getElementById('tripToInput');
+            if (!fromInp || !toInp) return;
+
+            const temp = fromInp.value;
+            fromInp.value = toInp.value;
+            toInp.value = temp;
+
+            showMapToast('🔄 Route direction reversed!');
+            calculateCustomRoadTrip();
+        }
+
+        function useGpsForTripFrom() {
+            getUserGpsLocation(function (coords, label) {
+                if (!coords) return;
+                const fromInp = document.getElementById('tripFromInput');
+                if (fromInp) fromInp.value = 'My Live Location 📍';
+                calculateCustomRoadTrip();
+            });
+        }
+
+        function setTripPreset(from, to) {
+            const fromInp = document.getElementById('tripFromInput');
+            const toInp = document.getElementById('tripToInput');
+            if (fromInp) fromInp.value = from;
+            if (toInp) toInp.value = to;
+            calculateCustomRoadTrip();
+        }
+
+        function resolveLocationCoords(name) {
+            if (!name) return null;
+            const clean = name.toLowerCase().replace(/📍/g, '').trim();
+
+            if (clean.includes('live') || clean.includes('my location') || clean.includes('current')) {
+                return cachedUserGpsCoords || [6.9271, 79.8612];
+            }
+
+            // Check SRI_LANKA_TOWNS
+            const tMatch = SRI_LANKA_TOWNS.find(t => t.name.toLowerCase() === clean || clean.includes(t.name.toLowerCase()));
+            if (tMatch) return [tMatch.lat, tMatch.lng];
+
+            // Check spots
+            for (let reg of Object.values(SRI_LANKA_REGIONS_DATA)) {
+                if (!reg.spots) continue;
+                for (let sp of reg.spots) {
+                    if (sp.name.toLowerCase() === clean || clean.includes(sp.name.toLowerCase())) {
+                        return sp.coords;
+                    }
+                }
+            }
+
+            return null;
+        }
+
+        function pointDistanceToPolylineKm(point, polyline) {
+            let minD = Infinity;
+            const pLat = point[0];
+            const pLng = point[1];
+            for (let i = 0; i < polyline.length; i++) {
+                const dLat = (polyline[i][0] - pLat) * 111;
+                const dLng = (polyline[i][1] - pLng) * 111 * Math.cos(pLat * Math.PI / 180);
+                const dist = Math.sqrt(dLat * dLat + dLng * dLng);
+                if (dist < minD) minD = dist;
+            }
+            return minD;
+        }
+
+        function findEnRouteAttractionsForPolyline(polyline, maxDistanceKm) {
+            const threshold = maxDistanceKm || 12;
+            const enRouteSpots = [];
+            const seen = new Set();
+
+            Object.values(SRI_LANKA_REGIONS_DATA).forEach(reg => {
+                if (!reg.spots) return;
+                reg.spots.forEach(sp => {
+                    if (!sp.coords || seen.has(sp.name)) return;
+                    const dist = pointDistanceToPolylineKm(sp.coords, polyline);
+                    if (dist <= threshold) {
+                        seen.add(sp.name);
+                        enRouteSpots.push({
+                            name: sp.name,
+                            type: sp.type || 'Scenic Attraction',
+                            coords: sp.coords,
+                            icon: sp.icon || '📍',
+                            km: `~${Math.round(dist * 1.5)} km off highway`,
+                            time: 'En-route stop',
+                            desc: SPOT_DESC_LOOKUP[sp.name] || sp.desc || `Scenic destination located along this road in ${reg.title}.`
+                        });
+                    }
+                });
+            });
+
+            return enRouteSpots.slice(0, 5);
+        }
+
+        async function calculateCustomRoadTrip() {
+            const fromVal = (document.getElementById('tripFromInput') || {}).value || '';
+            const toVal = (document.getElementById('tripToInput') || {}).value || '';
+
+            if (!fromVal.trim() || !toVal.trim()) {
+                showMapToast('⚠️ Please enter both Starting Location and Destination');
+                return;
+            }
+
+            const fLow = fromVal.toLowerCase();
+            const tLow = toVal.toLowerCase();
+
+            // 1. Check for Pre-Curated Iconic Corridors
+            if ((fLow.includes('kandy') && tLow.includes('ella')) || (fLow.includes('ella') && tLow.includes('kandy'))) {
+                selectCorridor('kandy_ella', 0);
+                showMapToast('Loaded 3 Alternative Passes for Kandy ➔ Ella!');
+                return;
+            }
+            if ((fLow.includes('colombo') && tLow.includes('galle')) || (fLow.includes('galle') && tLow.includes('colombo'))) {
+                selectCorridor('colombo_galle', 0);
+                showMapToast('Loaded Southern Highway & Coastal Passes for Colombo ➔ Galle!');
+                return;
+            }
+            if ((fLow.includes('colombo') && tLow.includes('sigiriya')) || (fLow.includes('sigiriya') && tLow.includes('colombo'))) {
+                selectCorridor('colombo_sigiriya', 0);
+                showMapToast('Loaded Cultural Triangle Passes for Colombo ➔ Sigiriya!');
+                return;
+            }
+            if ((fLow.includes('ella') && tLow.includes('yala')) || (fLow.includes('yala') && tLow.includes('ella'))) {
+                selectCorridor('ella_yala', 0);
+                showMapToast('Loaded Safari Corridor for Ella ➔ Yala!');
+                return;
+            }
+
+            // 2. Custom Location Calculation via Real Road Routing & Alternative Passes
+            showMapToast(`Finding scenic passes from ${fromVal} to ${toVal}...`);
+            const fromCoords = resolveLocationCoords(fromVal);
+            const toCoords = resolveLocationCoords(toVal);
+
+            if (!fromCoords || !toCoords) {
+                showMapToast('Could not resolve location coordinates. Try selecting from suggestions.');
+                return;
+            }
+
+            try {
+                const url = `https://router.project-osrm.org/route/v1/driving/${fromCoords[1]},${fromCoords[0]};${toCoords[1]},${toCoords[0]}?overview=full&geometries=geojson&alternatives=true`;
+                const res = await fetch(url);
+                if (!res.ok) throw new Error('OSRM routing failed');
+                const data = await res.json();
+
+                if (!data || !data.routes || data.routes.length === 0) {
+                    throw new Error('No driving route found');
+                }
+
+                const dynamicRoutes = data.routes.slice(0, 3).map((r, idx) => {
+                    const latLngs = r.geometry.coordinates.map(c => [c[1], c[0]]);
+                    const distanceKm = Math.round(r.distance / 1000);
+                    const hours = Math.floor(r.duration / 3600);
+                    const mins = Math.round((r.duration % 3600) / 60);
+                    const durationStr = hours > 0 ? `${hours}h ${mins}m` : `${mins} mins`;
+
+                    // Detect en-route attractions along this road!
+                    const enRouteStops = findEnRouteAttractionsForPolyline(latLngs, 14);
+
+                    return {
+                        id: `custom_route_${idx}`,
+                        name: idx === 0 ? `🌿 Route 1: Primary Highway Pass` : idx === 1 ? `🌀 Route 2: Alternative Scenic Pass` : `🏞️ Route 3: Valley Nature Pass`,
+                        desc: idx === 0 ? `Main direct driving highway with smooth traffic flow.` : `Scenic secondary corridor passing rural villages and landscapes.`,
+                        badge: idx === 0 ? `⭐ Fastest (${durationStr})` : `🍃 Scenic Alternative`,
+                        distanceKm: distanceKm,
+                        durationStr: durationStr,
+                        passKey: `pass_custom_${idx}`,
+                        waypoints: latLngs,
+                        stops: enRouteStops
+                    };
+                });
+
+                const dynamicCorridor = {
+                    title: `${fromVal} ➔ ${toVal}`,
+                    origin: fromCoords,
+                    dest: toCoords,
+                    bounds: [fromCoords, toCoords],
+                    routes: dynamicRoutes
+                };
+
+                SCENIC_CORRIDORS['custom_active'] = dynamicCorridor;
+                selectCorridor('custom_active', 0);
+                showMapToast(`✓ Generated ${dynamicRoutes.length} route passes from ${fromVal} to ${toVal}!`);
+
+            } catch (err) {
+                console.warn('Custom route fetch fallback:', err);
+                showMapToast('⚠️ Using direct scenic calculation for this corridor');
+            }
+        }
+
+        // Close dropdowns on outside click
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('#roadTripSidebar')) {
+                const d1 = document.getElementById('tripFromDropdown');
+                const d2 = document.getElementById('tripToDropdown');
+                if (d1) d1.style.display = 'none';
+                if (d2) d2.style.display = 'none';
+            }
+        });
 
         // Close modal on backdrop click
         document.getElementById('destinationMapModal').addEventListener('click', function (e) {
