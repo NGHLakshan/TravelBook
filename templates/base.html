@@ -960,6 +960,7 @@
                                     <input type="text" id="tripFromInput" value="Kandy" placeholder="Starting City (e.g. Kandy, Colombo, Galle)..."
                                         oninput="handleTripSearchInput('from', this.value)"
                                         onfocus="handleTripSearchInput('from', this.value)"
+                                        onkeydown="if(event.key==='Enter') calculateCustomRoadTrip()"
                                         autocomplete="off"
                                         class="w-full pl-3 pr-7 py-1.5 rounded-xl bg-gray-900/90 text-white placeholder-gray-400 text-xs font-bold border border-gray-700 focus:outline-none focus:border-orange-500 transition">
                                     <button type="button" onclick="clearTripSearchInput('from')" title="Clear"
@@ -994,6 +995,7 @@
                                     <input type="text" id="tripToInput" value="Ella" placeholder="Destination City (e.g. Ella, Sigiriya, Yala)..."
                                         oninput="handleTripSearchInput('to', this.value)"
                                         onfocus="handleTripSearchInput('to', this.value)"
+                                        onkeydown="if(event.key==='Enter') calculateCustomRoadTrip()"
                                         autocomplete="off"
                                         class="w-full pl-3 pr-7 py-1.5 rounded-xl bg-gray-900/90 text-white placeholder-gray-400 text-xs font-bold border border-gray-700 focus:outline-none focus:border-orange-500 transition">
                                     <button type="button" onclick="clearTripSearchInput('to')" title="Clear"
@@ -1004,7 +1006,7 @@
                                         class="absolute left-0 right-0 top-full mt-1 bg-white text-gray-800 border border-gray-200 rounded-xl shadow-2xl z-[1050] max-h-48 overflow-y-auto py-1 text-xs font-semibold">
                                     </div>
                                 </div>
-                                <button type="button" onclick="calculateCustomRoadTrip()" title="Search Routes & En-Route Spots"
+                                <button type="button" id="btnFindCustomTrip" onclick="calculateCustomRoadTrip()" title="Search Routes & En-Route Spots"
                                     class="px-3 h-7 rounded-xl bg-[#FF5B00] hover:bg-orange-600 text-white font-black text-xs flex items-center gap-1.5 transition flex-shrink-0 cursor-pointer shadow-md">
                                     <i class="fa-solid fa-magnifying-glass text-[10px]"></i>
                                     <span>Find</span>
@@ -3601,7 +3603,10 @@
             if (!leafletMapInstance || !corridor) return;
             clearRoadTripLayers();
 
-            if (corridor.bounds) {
+            if (corridor.routes && corridor.routes[activeIdx] && corridor.routes[activeIdx].waypoints && corridor.routes[activeIdx].waypoints.length > 0) {
+                const polyBounds = L.latLngBounds(corridor.routes[activeIdx].waypoints);
+                leafletMapInstance.fitBounds(polyBounds, { padding: [45, 45] });
+            } else if (corridor.bounds) {
                 leafletMapInstance.fitBounds(corridor.bounds, { padding: [40, 40] });
             }
 
@@ -3869,7 +3874,7 @@
             calculateCustomRoadTrip();
         }
 
-        function resolveLocationCoords(name) {
+        async function resolveLocationCoords(name) {
             if (!name) return null;
             const clean = name.toLowerCase().replace(/📍/g, '').trim();
 
@@ -3878,17 +3883,31 @@
             }
 
             // Check SRI_LANKA_TOWNS
-            const tMatch = SRI_LANKA_TOWNS.find(t => t.name.toLowerCase() === clean || clean.includes(t.name.toLowerCase()));
+            const tMatch = SRI_LANKA_TOWNS.find(t => t.name.toLowerCase() === clean || clean.includes(t.name.toLowerCase()) || t.name.toLowerCase().includes(clean));
             if (tMatch) return [tMatch.lat, tMatch.lng];
 
             // Check spots
             for (let reg of Object.values(SRI_LANKA_REGIONS_DATA)) {
                 if (!reg.spots) continue;
                 for (let sp of reg.spots) {
-                    if (sp.name.toLowerCase() === clean || clean.includes(sp.name.toLowerCase())) {
+                    if (sp.name.toLowerCase() === clean || clean.includes(sp.name.toLowerCase()) || sp.name.toLowerCase().includes(clean)) {
                         return sp.coords;
                     }
                 }
+            }
+
+            // Fallback: Nominatim OpenStreetMap Geocoding for Sri Lanka
+            try {
+                const geoUrl = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(clean + ', Sri Lanka')}&format=json&limit=1`;
+                const gRes = await fetch(geoUrl);
+                if (gRes.ok) {
+                    const gData = await gRes.json();
+                    if (gData && gData.length > 0) {
+                        return [parseFloat(gData[0].lat), parseFloat(gData[0].lon)];
+                    }
+                }
+            } catch (e) {
+                console.warn('Geocoding fallback failed:', e);
             }
 
             return null;
@@ -3908,29 +3927,36 @@
         }
 
         function findEnRouteAttractionsForPolyline(polyline, maxDistanceKm) {
-            const threshold = maxDistanceKm || 12;
+            let threshold = maxDistanceKm || 14;
             const enRouteSpots = [];
             const seen = new Set();
 
-            Object.values(SRI_LANKA_REGIONS_DATA).forEach(reg => {
-                if (!reg.spots) return;
-                reg.spots.forEach(sp => {
-                    if (!sp.coords || seen.has(sp.name)) return;
-                    const dist = pointDistanceToPolylineKm(sp.coords, polyline);
-                    if (dist <= threshold) {
-                        seen.add(sp.name);
-                        enRouteSpots.push({
-                            name: sp.name,
-                            type: sp.type || 'Scenic Attraction',
-                            coords: sp.coords,
-                            icon: sp.icon || '📍',
-                            km: `~${Math.round(dist * 1.5)} km off highway`,
-                            time: 'En-route stop',
-                            desc: SPOT_DESC_LOOKUP[sp.name] || sp.desc || `Scenic destination located along this road in ${reg.title}.`
-                        });
-                    }
+            function scan(distLimit) {
+                Object.values(SRI_LANKA_REGIONS_DATA).forEach(reg => {
+                    if (!reg.spots) return;
+                    reg.spots.forEach(sp => {
+                        if (!sp.coords || seen.has(sp.name)) return;
+                        const dist = pointDistanceToPolylineKm(sp.coords, polyline);
+                        if (dist <= distLimit) {
+                            seen.add(sp.name);
+                            enRouteSpots.push({
+                                name: sp.name,
+                                type: sp.type || 'Scenic Attraction',
+                                coords: sp.coords,
+                                icon: sp.icon || '📍',
+                                km: `~${Math.round(dist * 1.5)} km off highway`,
+                                time: 'En-route stop',
+                                desc: SPOT_DESC_LOOKUP[sp.name] || sp.desc || `Scenic destination located along this road in ${reg.title}.`
+                            });
+                        }
+                    });
                 });
-            });
+            }
+
+            scan(threshold);
+            if (enRouteSpots.length === 0) {
+                scan(28); // Expand radius if route is in rural/low-density areas
+            }
 
             return enRouteSpots.slice(0, 5);
         }
@@ -3944,42 +3970,48 @@
                 return;
             }
 
-            const fLow = fromVal.toLowerCase();
-            const tLow = toVal.toLowerCase();
-
-            // 1. Check for Pre-Curated Iconic Corridors
-            if ((fLow.includes('kandy') && tLow.includes('ella')) || (fLow.includes('ella') && tLow.includes('kandy'))) {
-                selectCorridor('kandy_ella', 0);
-                showMapToast('Loaded 3 Alternative Passes for Kandy ➔ Ella!');
-                return;
-            }
-            if ((fLow.includes('colombo') && tLow.includes('galle')) || (fLow.includes('galle') && tLow.includes('colombo'))) {
-                selectCorridor('colombo_galle', 0);
-                showMapToast('Loaded Southern Highway & Coastal Passes for Colombo ➔ Galle!');
-                return;
-            }
-            if ((fLow.includes('colombo') && tLow.includes('sigiriya')) || (fLow.includes('sigiriya') && tLow.includes('colombo'))) {
-                selectCorridor('colombo_sigiriya', 0);
-                showMapToast('Loaded Cultural Triangle Passes for Colombo ➔ Sigiriya!');
-                return;
-            }
-            if ((fLow.includes('ella') && tLow.includes('yala')) || (fLow.includes('yala') && tLow.includes('ella'))) {
-                selectCorridor('ella_yala', 0);
-                showMapToast('Loaded Safari Corridor for Ella ➔ Yala!');
-                return;
-            }
-
-            // 2. Custom Location Calculation via Real Road Routing & Alternative Passes
-            showMapToast(`Finding scenic passes from ${fromVal} to ${toVal}...`);
-            const fromCoords = resolveLocationCoords(fromVal);
-            const toCoords = resolveLocationCoords(toVal);
-
-            if (!fromCoords || !toCoords) {
-                showMapToast('Could not resolve location coordinates. Try selecting from suggestions.');
-                return;
+            const findBtn = document.getElementById('btnFindCustomTrip');
+            if (findBtn) {
+                findBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-[10px]"></i><span>Finding...</span>';
+                findBtn.disabled = true;
             }
 
             try {
+                const fLow = fromVal.toLowerCase();
+                const tLow = toVal.toLowerCase();
+
+                // 1. Check for Pre-Curated Iconic Corridors
+                if ((fLow.includes('kandy') && tLow.includes('ella')) || (fLow.includes('ella') && tLow.includes('kandy'))) {
+                    selectCorridor('kandy_ella', 0);
+                    showMapToast('Loaded 3 Alternative Passes for Kandy ➔ Ella!');
+                    return;
+                }
+                if ((fLow.includes('colombo') && tLow.includes('galle')) || (fLow.includes('galle') && tLow.includes('colombo'))) {
+                    selectCorridor('colombo_galle', 0);
+                    showMapToast('Loaded Southern Highway & Coastal Passes for Colombo ➔ Galle!');
+                    return;
+                }
+                if ((fLow.includes('colombo') && tLow.includes('sigiriya')) || (fLow.includes('sigiriya') && tLow.includes('colombo'))) {
+                    selectCorridor('colombo_sigiriya', 0);
+                    showMapToast('Loaded Cultural Triangle Passes for Colombo ➔ Sigiriya!');
+                    return;
+                }
+                if ((fLow.includes('ella') && tLow.includes('yala')) || (fLow.includes('yala') && tLow.includes('ella'))) {
+                    selectCorridor('ella_yala', 0);
+                    showMapToast('Loaded Safari Corridor for Ella ➔ Yala!');
+                    return;
+                }
+
+                // 2. Custom Location Calculation via Real Road Routing & Alternative Passes
+                showMapToast(`Finding scenic passes from ${fromVal} to ${toVal}...`);
+                const fromCoords = await resolveLocationCoords(fromVal);
+                const toCoords = await resolveLocationCoords(toVal);
+
+                if (!fromCoords || !toCoords) {
+                    showMapToast('Could not resolve coordinates. Try selecting from suggestions or standard town names.');
+                    return;
+                }
+
                 const url = `https://router.project-osrm.org/route/v1/driving/${fromCoords[1]},${fromCoords[0]};${toCoords[1]},${toCoords[0]}?overview=full&geometries=geojson&alternatives=true`;
                 const res = await fetch(url);
                 if (!res.ok) throw new Error('OSRM routing failed');
@@ -3999,9 +4031,11 @@
                     // Detect en-route attractions along this road!
                     const enRouteStops = findEnRouteAttractionsForPolyline(latLngs, 14);
 
+                    const roadSummary = (r.legs && r.legs[0] && r.legs[0].summary && r.legs[0].summary.trim()) ? `Via ${r.legs[0].summary}` : (idx === 0 ? 'Primary Highway Pass' : idx === 1 ? 'Alternative Scenic Pass' : 'Valley Nature Pass');
+
                     return {
                         id: `custom_route_${idx}`,
-                        name: idx === 0 ? `🌿 Route 1: Primary Highway Pass` : idx === 1 ? `🌀 Route 2: Alternative Scenic Pass` : `🏞️ Route 3: Valley Nature Pass`,
+                        name: idx === 0 ? `🌿 Route 1: ${roadSummary}` : idx === 1 ? `🌀 Route 2: ${roadSummary}` : `🏞️ Route 3: ${roadSummary}`,
                         desc: idx === 0 ? `Main direct driving highway with smooth traffic flow.` : `Scenic secondary corridor passing rural villages and landscapes.`,
                         badge: idx === 0 ? `⭐ Fastest (${durationStr})` : `🍃 Scenic Alternative`,
                         distanceKm: distanceKm,
@@ -4026,7 +4060,12 @@
 
             } catch (err) {
                 console.warn('Custom route fetch fallback:', err);
-                showMapToast('⚠️ Using direct scenic calculation for this corridor');
+                showMapToast('⚠️ Could not fetch road passes for this pair. Check network or town names.');
+            } finally {
+                if (findBtn) {
+                    findBtn.innerHTML = '<i class="fa-solid fa-magnifying-glass text-[10px]"></i><span>Find</span>';
+                    findBtn.disabled = false;
+                }
             }
         }
 
