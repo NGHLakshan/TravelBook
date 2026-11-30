@@ -1013,27 +1013,6 @@
                                 </button>
                             </div>
                         </div>
-
-                        <!-- Popular Corridor Quick Chips -->
-                        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
-                            <span class="text-[9px] font-extrabold uppercase text-gray-400 flex-shrink-0">Quick Corridors:</span>
-                            <button type="button" onclick="setTripPreset('Kandy', 'Ella')" id="corridorBtn_kandy_ella"
-                                class="px-2 py-0.5 rounded-lg text-[10px] font-black transition cursor-pointer bg-[#FF5B00] text-white border border-orange-500 shadow-xs whitespace-nowrap">
-                                🏔️ Kandy ➔ Ella
-                            </button>
-                            <button type="button" onclick="setTripPreset('Colombo', 'Galle')" id="corridorBtn_colombo_galle"
-                                class="px-2 py-0.5 rounded-lg text-[10px] font-bold transition cursor-pointer bg-gray-800 text-gray-300 hover:text-white border border-gray-700 whitespace-nowrap">
-                                🌊 Colombo ➔ Galle
-                            </button>
-                            <button type="button" onclick="setTripPreset('Colombo', 'Sigiriya')" id="corridorBtn_colombo_sigiriya"
-                                class="px-2 py-0.5 rounded-lg text-[10px] font-bold transition cursor-pointer bg-gray-800 text-gray-300 hover:text-white border border-gray-700 whitespace-nowrap">
-                                🦁 Colombo ➔ Sigiriya
-                            </button>
-                            <button type="button" onclick="setTripPreset('Ella', 'Yala')" id="corridorBtn_ella_yala"
-                                class="px-2 py-0.5 rounded-lg text-[10px] font-bold transition cursor-pointer bg-gray-800 text-gray-300 hover:text-white border border-gray-700 whitespace-nowrap">
-                                🦌 Ella ➔ Yala
-                            </button>
-                        </div>
                     </div>
 
                     <!-- ROAD TRIP PLANNER BODY -->
@@ -3567,18 +3546,7 @@
             const corridor = SCENIC_CORRIDORS[corridorKey];
             if (!corridor) return;
 
-            // Update corridor quick buttons
-            ['kandy_ella', 'colombo_galle', 'colombo_sigiriya', 'ella_yala'].forEach(k => {
-                const btn = document.getElementById('corridorBtn_' + k);
-                if (!btn) return;
-                if (k === corridorKey) {
-                    btn.className = "px-2.5 py-1 rounded-lg text-[10px] font-black transition cursor-pointer bg-[#FF5B00] text-white border border-orange-500 shadow-xs whitespace-nowrap";
-                } else {
-                    btn.className = "px-2.5 py-1 rounded-lg text-[10px] font-bold transition cursor-pointer bg-gray-800 text-gray-300 hover:text-white border border-gray-700 whitespace-nowrap";
-                }
-            });
-
-            // Update 3 Route Comparison Cards
+            // Update Route Comparison Cards
             updateRouteComparisonCards(corridor, activeAlternativeRouteIdx);
 
             // Render routes and en-route stops on map
@@ -3930,14 +3898,6 @@
                 if (fromInp) fromInp.value = 'My Live Location 📍';
                 calculateCustomRoadTrip();
             });
-        }
-
-        function setTripPreset(from, to) {
-            const fromInp = document.getElementById('tripFromInput');
-            const toInp = document.getElementById('tripToInput');
-            if (fromInp) fromInp.value = from;
-            if (toInp) toInp.value = to;
-            calculateCustomRoadTrip();
         }
 
         async function resolveLocationCoords(name) {
