@@ -1059,8 +1059,8 @@
                         <!-- 3 Route Comparison Cards -->
                         <div class="space-y-2">
                             <div class="flex items-center justify-between">
-                                <span class="text-[10px] font-black uppercase tracking-wider text-gray-500">Select Alternative Route:</span>
-                                <span class="text-[9px] font-extrabold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">Interactive Roads</span>
+                                <span class="text-[10px] font-black uppercase tracking-wider text-gray-500" id="routeSectionTitle">Select Alternative Route:</span>
+                                <span class="text-[9px] font-extrabold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full" id="routeCountBadge">Interactive Roads</span>
                             </div>
 
                             <!-- Route 1 Card -->
@@ -1248,7 +1248,10 @@
                     { name: "Gadaladeniya Temple", type: "South Indian Rock Architecture", coords: [7.2580, 80.5560], icon: "🛕" },
                     { name: "Knuckles Mountain Range", type: "Cloud Forest Trekking", coords: [7.4667, 80.7833], icon: "⛰️" },
                     { name: "Adam’s Peak (Sri Pada)", type: "Sacred Sunrise Pilgrimage", coords: [6.8096, 80.4994], icon: "🌄" },
-                    { name: "Mahiyanganaya Sorabora Lake", type: "Ancient Water Reservoir", coords: [7.3200, 81.0250], icon: "⛵" }
+                    { name: "Mahiyanganaya Sorabora Lake", type: "Ancient Water Reservoir", coords: [7.3200, 81.0250], icon: "⛵" },
+                    { name: "Kadugannawa Rock Tunnel & Dawson Tower", type: "Historic Gateway Pass", coords: [7.2550, 80.5250], icon: "🛣️" },
+                    { name: "Devon Falls", type: "Dramatic 97m Tiered Waterfall", coords: [6.9530, 80.6270], icon: "💦" },
+                    { name: "Kitulgala White Water Rafting", type: "River Rapids & Rainforest Adventure", coords: [6.9890, 80.4130], icon: "🚣" }
                 ]
             },
             ella_nuwara_eliya: {
@@ -1274,7 +1277,19 @@
                     { name: "Gregory Lake", type: "Boating & Waterfront Cafe", coords: [6.9536, 80.7786], icon: "🚣" },
                     { name: "St. Clair’s Falls", type: "Little Niagara of Lanka", coords: [6.9500, 80.6333], icon: "💦" },
                     { name: "Horton Plains National Park", type: "Plateau Cloud Forest", coords: [6.8028, 80.8053], icon: "🦌" },
-                    { name: "World’s End", type: "870m Sheer Cliff Precipice", coords: [6.7867, 80.7933], icon: "🌄" }
+                    { name: "World’s End", type: "870m Sheer Cliff Precipice", coords: [6.7867, 80.7933], icon: "🌄" },
+                    { name: "Bambarakanda Falls", type: "Sri Lanka's Tallest Waterfall (263m)", coords: [6.7725, 80.8322], icon: "🌊" },
+                    { name: "Surathura Falls", type: "Roadside Mountain Cascade", coords: [6.7450, 80.8350], icon: "💦" },
+                    { name: "Beragala Gap & Viewpoint", type: "Panoramic Southern Plains Lookout", coords: [6.7580, 80.9250], icon: "🔭" },
+                    { name: "Lanka Ella Falls", type: "Natural Rock Pool Waterfall", coords: [6.7790, 80.8250], icon: "🏊" },
+                    { name: "Adisham Monastery & St. Benedict's", type: "Historic English Country Home", coords: [6.7645, 80.9385], icon: "🏰" },
+                    { name: "Lipton's Seat", type: "Highland Tea Panorama", coords: [6.7800, 81.0150], icon: "🫖" },
+                    { name: "Baker's Bend Nonpareil Estate", type: "Horseshoe Mountain Pass Curve", coords: [6.7500, 80.7800], icon: "🌀" },
+                    { name: "Diyaluma Falls", type: "220m Cascades & Natural Pools", coords: [6.7330, 81.0315], icon: "💦" },
+                    { name: "Buduruwagala Rock Sculptures", type: "10th-Century Colossal Carvings", coords: [6.6850, 81.0850], icon: "🗿" },
+                    { name: "Bopath Ella", type: "Heart-Shaped Waterfall", coords: [6.7900, 80.3700], icon: "💦" },
+                    { name: "Batadombalena Prehistoric Cave", type: "Ancient Balangoda Man Site", coords: [6.7750, 80.4050], icon: "🏺" },
+                    { name: "Kirindi Ella Falls", type: "116m Cascade & Forest Pool", coords: [6.6350, 80.5750], icon: "💧" }
                 ]
             },
             colombo_west: {
@@ -1897,7 +1912,19 @@
             "Arugam Bay Beaches": "World-renowned surfing paradise and relaxed coastal enclave with golden beaches, point breaks, and lagoon safari tours.",
             "Sinharaja Forest Reserve": "Last viable virgin tropical rainforest in Sri Lanka, home to over 95% of the island's endemic birds, rare orchids, and waterfalls.",
             "Udawalawe National Park": "Vast open savannah grasslands guaranteed to showcase large herds of wild Asian elephants and the Elephant Transit Home.",
-            "Jaffna Dutch Fort": "Historic pentagonal stone fortress overlooking the Jaffna lagoon, showcasing 400 years of Portuguese, Dutch, and British history."
+            "Jaffna Dutch Fort": "Historic pentagonal stone fortress overlooking the Jaffna lagoon, showcasing 400 years of Portuguese, Dutch, and British history.",
+            "Bambarakanda Falls": "Sri Lanka's tallest waterfall plunging 263 meters straight down a vertical mountain amphitheater right off the A4 highway pass.",
+            "Surathura Falls": "Picturesque roadside mountain waterfall tumbling right beside the scenic drive between Beragala and Haldummulla.",
+            "Beragala Gap & Viewpoint": "Spectacular cliffside mountain viewpoint looking out over the vast southern plains, Udawalawe basin, and Hambantota coastline.",
+            "Lanka Ella Falls": "Hidden tear-drop shaped waterfall forming a secluded natural swimming pool above Bambarakanda.",
+            "Adisham Monastery & St. Benedict's": "Peaceful 1931 stone English country monastery and orchards tucked into the misty forest sanctuaries of Haputale.",
+            "Lipton's Seat": "Historic viewpoint where tea pioneer Sir Thomas Lipton surveyed his vast tea empire across 7 provinces.",
+            "Baker's Bend Nonpareil Estate": "Legendary horseshoe hairpin turn on the cliffside pass rising from Balangoda towards the Horton Plains plateau.",
+            "Diyaluma Falls": "Sri Lanka's second highest waterfall featuring famous multi-tier natural infinity pools carved into the cliff edge at Koslanda.",
+            "Bopath Ella": "Unique heart-leaf shaped cascade tumbling into a wide forest basin in Kuruwita.",
+            "Kadugannawa Rock Tunnel & Dawson Tower": "Historic engineering marvel built in 1820 where the highway tunnels straight through solid granite at the entrance to Kandy.",
+            "Devon Falls": "Majestic 97m tiered cascade named after an English coffee planter, framed by lush tea estates along the Hatton-Nuwara Eliya highway.",
+            "Kitulgala White Water Rafting": "Thrilling grade 2-4 river rafting rapids on the Kelani River, famous film location of 'The Bridge on the River Kwai'."
         };
 
         let currentSelectedSpot = null;
@@ -2567,13 +2594,32 @@
             const trimmed = (query || '').trim().toLowerCase();
             if (!trimmed) return SRI_LANKA_TOWNS.slice(0, 8);
             const normQuery = normalizePlaceName(trimmed);
-            return SRI_LANKA_TOWNS.filter(function (t) {
+            const matches = SRI_LANKA_TOWNS.filter(function (t) {
                 const nameLow = t.name.toLowerCase();
                 const distLow = (t.district || '').toLowerCase();
                 return nameLow.includes(trimmed) ||
                     distLow.includes(trimmed) ||
                     (normQuery.length >= 2 && normalizePlaceName(t.name).includes(normQuery));
             });
+
+            // Prioritize Exact match > Starts-With > Word boundary > Length
+            matches.sort(function (a, b) {
+                const aLow = a.name.toLowerCase();
+                const bLow = b.name.toLowerCase();
+                const aExact = (aLow === trimmed);
+                const bExact = (bLow === trimmed);
+                if (aExact && !bExact) return -1;
+                if (!aExact && bExact) return 1;
+
+                const aStarts = aLow.startsWith(trimmed);
+                const bStarts = bLow.startsWith(trimmed);
+                if (aStarts && !bStarts) return -1;
+                if (!aStarts && bStarts) return 1;
+
+                return aLow.length - bLow.length;
+            });
+
+            return matches;
         }
 
         function handleStartLocationInput(query, isCard) {
@@ -3558,6 +3604,25 @@
         }
 
         function updateRouteComparisonCards(corridor, activeIdx) {
+            const totalRoutes = (corridor.routes && corridor.routes.length) ? corridor.routes.length : 1;
+            const titleEl = document.getElementById('routeSectionTitle');
+            const badgeEl = document.getElementById('routeCountBadge');
+
+            if (titleEl) {
+                if (totalRoutes === 1) {
+                    titleEl.textContent = 'Direct Highway Pass (1 Route):';
+                } else {
+                    titleEl.textContent = `Select Alternative Pass (${totalRoutes} Routes):`;
+                }
+            }
+            if (badgeEl) {
+                if (totalRoutes === 1) {
+                    badgeEl.textContent = 'Direct Road Pass';
+                } else {
+                    badgeEl.textContent = `${totalRoutes} Passes Available`;
+                }
+            }
+
             [0, 1, 2].forEach(idx => {
                 const card = document.getElementById('routeCard' + idx);
                 if (!card) return;
@@ -3579,7 +3644,7 @@
                 if (descEl) descEl.textContent = r.desc;
                 if (badgeEl) badgeEl.textContent = r.badge;
                 if (statsEl) statsEl.textContent = `🛣️ ${r.distanceKm} km • ${r.durationStr}`;
-                if (stopsCountEl) stopsCountEl.textContent = `📍 ${r.stops.length} Key Stops`;
+                if (stopsCountEl) stopsCountEl.textContent = `📍 ${r.stops ? r.stops.length : 0} En-Route Stops`;
 
                 if (idx === activeIdx) {
                     card.className = "p-3 rounded-2xl bg-white border-2 border-blue-600 shadow-md cursor-pointer transition-all hover:scale-[1.01]";
@@ -3770,18 +3835,19 @@
             if (!day1El || !day2El || !corridor) return;
 
             const r1 = corridor.routes[activeIdx];
-            const altIdx = (activeIdx + 1) % corridor.routes.length;
+            const hasMultipleRoutes = corridor.routes.length > 1;
+            const altIdx = hasMultipleRoutes ? (activeIdx + 1) % corridor.routes.length : activeIdx;
             const r2 = corridor.routes[altIdx];
 
             if (r1) {
                 const stops1 = (r1.stops && r1.stops.length) ? r1.stops.map(s => s.name).slice(0, 3).join(', ') : 'Direct highway drive';
                 day1El.textContent = `${r1.name.split(':')[0]} (${stops1})`;
             }
-            if (r2 && r2 !== r1) {
+            if (hasMultipleRoutes && r2 && r2 !== r1) {
                 const stops2 = (r2.stops && r2.stops.length) ? r2.stops.map(s => s.name).slice(0, 3).join(', ') : 'Scenic alternative return';
                 day2El.textContent = `${r2.name.split(':')[0]} (${stops2})`;
             } else {
-                day2El.textContent = 'Return scenic loop via alternative valley roads';
+                day2El.textContent = 'Return scenic drive with stops at remaining roadside viewpoints & tea stops';
             }
         }
 
@@ -3882,21 +3948,40 @@
                 return cachedUserGpsCoords || [6.9271, 79.8612];
             }
 
-            // Check SRI_LANKA_TOWNS
-            const tMatch = SRI_LANKA_TOWNS.find(t => t.name.toLowerCase() === clean || clean.includes(t.name.toLowerCase()) || t.name.toLowerCase().includes(clean));
+            // 1. EXACT match in SRI_LANKA_TOWNS (Prevents "balangoda" matching "ambalangoda")
+            let tMatch = SRI_LANKA_TOWNS.find(t => t.name.toLowerCase() === clean);
             if (tMatch) return [tMatch.lat, tMatch.lng];
 
-            // Check spots
+            // 2. EXACT match in spots
             for (let reg of Object.values(SRI_LANKA_REGIONS_DATA)) {
                 if (!reg.spots) continue;
                 for (let sp of reg.spots) {
-                    if (sp.name.toLowerCase() === clean || clean.includes(sp.name.toLowerCase()) || sp.name.toLowerCase().includes(clean)) {
+                    if (sp.name.toLowerCase() === clean) {
                         return sp.coords;
                     }
                 }
             }
 
-            // Fallback: Nominatim OpenStreetMap Geocoding for Sri Lanka
+            // 3. Prefix match in SRI_LANKA_TOWNS (e.g. "kandy" matches "Kandy")
+            tMatch = SRI_LANKA_TOWNS.find(t => t.name.toLowerCase().startsWith(clean));
+            if (tMatch) return [tMatch.lat, tMatch.lng];
+
+            // 4. Prefix match in spots
+            for (let reg of Object.values(SRI_LANKA_REGIONS_DATA)) {
+                if (!reg.spots) continue;
+                for (let sp of reg.spots) {
+                    if (sp.name.toLowerCase().startsWith(clean)) {
+                        return sp.coords;
+                    }
+                }
+            }
+
+            // 5. Word boundary match
+            const regex = new RegExp(`(^|\\s)${clean}($|\\s)`);
+            tMatch = SRI_LANKA_TOWNS.find(t => regex.test(t.name.toLowerCase()));
+            if (tMatch) return [tMatch.lat, tMatch.lng];
+
+            // 6. Fallback: Nominatim OpenStreetMap Geocoding for Sri Lanka
             try {
                 const geoUrl = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(clean + ', Sri Lanka')}&format=json&limit=1`;
                 const gRes = await fetch(geoUrl);
@@ -3913,52 +3998,57 @@
             return null;
         }
 
-        function pointDistanceToPolylineKm(point, polyline) {
+        function pointDistanceAndIndexToPolyline(point, polyline) {
             let minD = Infinity;
+            let bestIdx = 0;
             const pLat = point[0];
             const pLng = point[1];
             for (let i = 0; i < polyline.length; i++) {
                 const dLat = (polyline[i][0] - pLat) * 111;
                 const dLng = (polyline[i][1] - pLng) * 111 * Math.cos(pLat * Math.PI / 180);
                 const dist = Math.sqrt(dLat * dLat + dLng * dLng);
-                if (dist < minD) minD = dist;
+                if (dist < minD) {
+                    minD = dist;
+                    bestIdx = i;
+                }
             }
-            return minD;
+            return { dist: minD, idx: bestIdx };
         }
 
-        function findEnRouteAttractionsForPolyline(polyline, maxDistanceKm) {
-            let threshold = maxDistanceKm || 14;
+        function findEnRouteAttractionsForPolyline(polyline, maxDistanceKm, totalRouteKm) {
+            const threshold = maxDistanceKm || 5.5; // Strict corridor: only spots genuinely within 5.5 km of the road!
             const enRouteSpots = [];
             const seen = new Set();
+            const polyLen = polyline.length;
 
-            function scan(distLimit) {
-                Object.values(SRI_LANKA_REGIONS_DATA).forEach(reg => {
-                    if (!reg.spots) return;
-                    reg.spots.forEach(sp => {
-                        if (!sp.coords || seen.has(sp.name)) return;
-                        const dist = pointDistanceToPolylineKm(sp.coords, polyline);
-                        if (dist <= distLimit) {
-                            seen.add(sp.name);
-                            enRouteSpots.push({
-                                name: sp.name,
-                                type: sp.type || 'Scenic Attraction',
-                                coords: sp.coords,
-                                icon: sp.icon || '📍',
-                                km: `~${Math.round(dist * 1.5)} km off highway`,
-                                time: 'En-route stop',
-                                desc: SPOT_DESC_LOOKUP[sp.name] || sp.desc || `Scenic destination located along this road in ${reg.title}.`
-                            });
-                        }
-                    });
+            Object.values(SRI_LANKA_REGIONS_DATA).forEach(reg => {
+                if (!reg.spots) return;
+                reg.spots.forEach(sp => {
+                    if (!sp.coords || seen.has(sp.name)) return;
+                    const res = pointDistanceAndIndexToPolyline(sp.coords, polyline);
+                    if (res.dist <= threshold) {
+                        seen.add(sp.name);
+                        const progressFrac = polyLen > 1 ? (res.idx / polyLen) : 0;
+                        const kmMark = totalRouteKm ? Math.round(totalRouteKm * progressFrac) : Math.round(res.idx * 0.1);
+                        enRouteSpots.push({
+                            name: sp.name,
+                            type: sp.type || 'Scenic Attraction',
+                            coords: sp.coords,
+                            icon: sp.icon || '📍',
+                            polyIdx: res.idx,
+                            distOffRoad: Math.round(res.dist * 10) / 10,
+                            km: `Km ${kmMark} (~${Math.round(res.dist * 10) / 10} km off road)`,
+                            time: 'En-route stop',
+                            desc: SPOT_DESC_LOOKUP[sp.name] || sp.desc || `Scenic destination located along this road in ${reg.title}.`
+                        });
+                    }
                 });
-            }
+            });
 
-            scan(threshold);
-            if (enRouteSpots.length === 0) {
-                scan(28); // Expand radius if route is in rural/low-density areas
-            }
+            // Sort en-route attractions strictly in driving sequence (origin to destination)
+            enRouteSpots.sort((a, b) => a.polyIdx - b.polyIdx);
 
-            return enRouteSpots.slice(0, 5);
+            return enRouteSpots.slice(0, 6);
         }
 
         async function calculateCustomRoadTrip() {
@@ -4021,6 +4111,7 @@
                     throw new Error('No driving route found');
                 }
 
+                const totalRoutesFound = data.routes.length;
                 const dynamicRoutes = data.routes.slice(0, 3).map((r, idx) => {
                     const latLngs = r.geometry.coordinates.map(c => [c[1], c[0]]);
                     const distanceKm = Math.round(r.distance / 1000);
@@ -4028,16 +4119,21 @@
                     const mins = Math.round((r.duration % 3600) / 60);
                     const durationStr = hours > 0 ? `${hours}h ${mins}m` : `${mins} mins`;
 
-                    // Detect en-route attractions along this road!
-                    const enRouteStops = findEnRouteAttractionsForPolyline(latLngs, 14);
+                    // Detect en-route attractions strictly along this road (5.5 km threshold)
+                    const enRouteStops = findEnRouteAttractionsForPolyline(latLngs, 5.5, distanceKm);
 
-                    const roadSummary = (r.legs && r.legs[0] && r.legs[0].summary && r.legs[0].summary.trim()) ? `Via ${r.legs[0].summary}` : (idx === 0 ? 'Primary Highway Pass' : idx === 1 ? 'Alternative Scenic Pass' : 'Valley Nature Pass');
+                    const roadSummary = (r.legs && r.legs[0] && r.legs[0].summary && r.legs[0].summary.trim()) ? `Via ${r.legs[0].summary}` : (idx === 0 ? 'Primary Driving Highway' : idx === 1 ? 'Alternative Scenic Pass' : 'Valley Nature Pass');
+
+                    let badgeText = `⭐ Direct Route (${durationStr})`;
+                    if (totalRoutesFound > 1) {
+                        badgeText = (idx === 0) ? `⚡ Fastest (${durationStr})` : (idx === 1 ? `🍃 Scenic Pass (${durationStr})` : `🏞️ Nature Route (${durationStr})`);
+                    }
 
                     return {
                         id: `custom_route_${idx}`,
-                        name: idx === 0 ? `🌿 Route 1: ${roadSummary}` : idx === 1 ? `🌀 Route 2: ${roadSummary}` : `🏞️ Route 3: ${roadSummary}`,
-                        desc: idx === 0 ? `Main direct driving highway with smooth traffic flow.` : `Scenic secondary corridor passing rural villages and landscapes.`,
-                        badge: idx === 0 ? `⭐ Fastest (${durationStr})` : `🍃 Scenic Alternative`,
+                        name: (totalRoutesFound === 1) ? `🌿 ${roadSummary}` : `Route ${idx + 1}: ${roadSummary}`,
+                        desc: (idx === 0) ? `Main highway corridor with smooth driving flow.` : `Scenic secondary mountain pass passing rural villages and nature.`,
+                        badge: badgeText,
                         distanceKm: distanceKm,
                         durationStr: durationStr,
                         passKey: `pass_custom_${idx}`,
@@ -4056,7 +4152,12 @@
 
                 SCENIC_CORRIDORS['custom_active'] = dynamicCorridor;
                 selectCorridor('custom_active', 0);
-                showMapToast(`✓ Generated ${dynamicRoutes.length} route passes from ${fromVal} to ${toVal}!`);
+
+                if (totalRoutesFound === 1) {
+                    showMapToast(`✓ Loaded direct route (${dynamicRoutes[0].distanceKm} km) with en-route attractions!`);
+                } else {
+                    showMapToast(`✓ Generated ${dynamicRoutes.length} route passes from ${fromVal} to ${toVal}!`);
+                }
 
             } catch (err) {
                 console.warn('Custom route fetch fallback:', err);
