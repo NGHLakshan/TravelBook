@@ -886,7 +886,7 @@
                             <div class="relative flex items-center gap-2">
                                 <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-[10px] font-black flex items-center justify-center flex-shrink-0">A</span>
                                 <div class="relative flex-1">
-                                    <input type="text" id="tripFromInput" value="Kandy" placeholder="Starting City (e.g. Kandy, Colombo, Galle)..."
+                                    <input type="text" id="tripFromInput" value="" placeholder="Starting City (e.g. Kandy, Colombo, Galle)..."
                                         oninput="handleTripSearchInput('from', this.value)"
                                         onfocus="handleTripSearchInput('from', this.value)"
                                         onkeydown="if(event.key==='Enter') calculateCustomRoadTrip()"
@@ -921,7 +921,7 @@
                             <div class="relative flex items-center gap-2">
                                 <span class="w-5 h-5 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/40 text-[10px] font-black flex items-center justify-center flex-shrink-0">B</span>
                                 <div class="relative flex-1">
-                                    <input type="text" id="tripToInput" value="Ella" placeholder="Destination City (e.g. Ella, Sigiriya, Yala)..."
+                                    <input type="text" id="tripToInput" value="" placeholder="Destination City (e.g. Ella, Sigiriya, Yala)..."
                                         oninput="handleTripSearchInput('to', this.value)"
                                         onfocus="handleTripSearchInput('to', this.value)"
                                         onkeydown="if(event.key==='Enter') calculateCustomRoadTrip()"
@@ -946,6 +946,21 @@
 
                     <!-- ROAD TRIP PLANNER BODY -->
                     <div class="flex-1 overflow-y-auto px-4 py-3.5 flex flex-col gap-3 bg-slate-50/50">
+
+                        <!-- Empty / Initial State Prompt (Shown before user searches 2 locations) -->
+                        <div id="roadTripEmptyState"
+                            class="flex-1 flex flex-col items-center justify-center text-center px-5 py-8 my-auto">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-100 to-amber-50 border border-orange-200/80 flex items-center justify-center text-orange-500 text-2xl shadow-sm mb-3.5">
+                                <i class="fa-solid fa-route"></i>
+                            </div>
+                            <h5 class="text-sm font-black text-gray-900 mb-1.5">Enter Your Start &amp; Destination</h5>
+                            <p class="text-xs text-gray-500 leading-relaxed max-w-xs">
+                                Type any two locations across Sri Lanka above (<strong>A</strong> &amp; <strong>B</strong>) and click <strong>Find</strong> to discover real driving routes and attractions strictly along your road.
+                            </p>
+                        </div>
+
+                        <!-- Results Wrapper (Hidden until user enters locations & finds route) -->
+                        <div id="roadTripResultsContainer" style="display:none;" class="flex flex-col gap-3">
 
                         <!-- Smart Route Conflict Alert (Appears when user adds spots on different passes) -->
                         <div id="smartRouteAlertBox" style="display:none;"
@@ -1064,6 +1079,8 @@
                                 </div>
                             </div>
                         </div>
+
+                        </div><!-- /#roadTripResultsContainer -->
 
                     </div>
                 </div>
@@ -3287,7 +3304,7 @@
         };
 
         let currentExplorerMode = 'explore';
-        let currentCorridorKey = 'kandy_ella';
+        let currentCorridorKey = null;
         let activeAlternativeRouteIdx = 0;
         let roadTripLayers = [];
         let customUserTripSpots = [];
@@ -3524,8 +3541,22 @@
                 // Hide general tourist spots so ONLY the en-route road trip stops are shown!
                 clearSpotMarkers();
 
-                // Load active corridor
-                selectCorridor(currentCorridorKey || 'kandy_ella', activeAlternativeRouteIdx || 0);
+                const emptyState = document.getElementById('roadTripEmptyState');
+                const resultsBox = document.getElementById('roadTripResultsContainer');
+
+                if (currentCorridorKey && SCENIC_CORRIDORS[currentCorridorKey]) {
+                    selectCorridor(currentCorridorKey, activeAlternativeRouteIdx || 0);
+                } else {
+                    clearRoadTripLayers();
+                    if (emptyState) emptyState.style.display = 'flex';
+                    if (resultsBox) resultsBox.style.display = 'none';
+                    if (leafletMapInstance) {
+                        setTimeout(function () {
+                            leafletMapInstance.invalidateSize(true);
+                            lockFullIslandMinZoom(true);
+                        }, 60);
+                    }
+                }
             }
 
             if (leafletMapInstance) {
@@ -3541,6 +3572,11 @@
             activeAlternativeRouteIdx = (typeof routeIdx === 'number') ? routeIdx : 0;
             const corridor = SCENIC_CORRIDORS[corridorKey];
             if (!corridor) return;
+
+            const emptyState = document.getElementById('roadTripEmptyState');
+            const resultsBox = document.getElementById('roadTripResultsContainer');
+            if (emptyState) emptyState.style.display = 'none';
+            if (resultsBox) resultsBox.style.display = 'flex';
 
             // Update Route Comparison Cards
             updateRouteComparisonCards(corridor, activeAlternativeRouteIdx);
@@ -3857,21 +3893,42 @@
         }
 
         function selectTripLocation(type, name) {
-            const input = document.getElementById(type === 'from' ? 'tripFromInput' : 'tripToInput');
+            const fromInp = document.getElementById('tripFromInput');
+            const toInp = document.getElementById('tripToInput');
+            const input = type === 'from' ? fromInp : toInp;
+            const otherInput = type === 'from' ? toInp : fromInp;
             const dropdown = document.getElementById(type === 'from' ? 'tripFromDropdown' : 'tripToDropdown');
             if (input) input.value = name;
             if (dropdown) dropdown.style.display = 'none';
-            calculateCustomRoadTrip();
+
+            if (fromInp && toInp && fromInp.value.trim() && toInp.value.trim()) {
+                calculateCustomRoadTrip();
+            } else if (otherInput) {
+                otherInput.focus();
+            }
         }
 
         function clearTripSearchInput(type) {
-            const input = document.getElementById(type === 'from' ? 'tripFromInput' : 'tripToInput');
+            const fromInp = document.getElementById('tripFromInput');
+            const toInp = document.getElementById('tripToInput');
+            const input = type === 'from' ? fromInp : toInp;
             const dropdown = document.getElementById(type === 'from' ? 'tripFromDropdown' : 'tripToDropdown');
             if (input) {
                 input.value = '';
                 input.focus();
             }
             if (dropdown) dropdown.style.display = 'none';
+
+            // Reset map & results when user clears route inputs
+            if ((!fromInp || !fromInp.value.trim()) && (!toInp || !toInp.value.trim())) {
+                currentCorridorKey = null;
+                clearRoadTripLayers();
+                const emptyState = document.getElementById('roadTripEmptyState');
+                const resultsBox = document.getElementById('roadTripResultsContainer');
+                if (emptyState) emptyState.style.display = 'flex';
+                if (resultsBox) resultsBox.style.display = 'none';
+                if (leafletMapInstance) lockFullIslandMinZoom(true);
+            }
         }
 
         function swapTripLocations() {
@@ -3891,8 +3948,14 @@
             getUserGpsLocation(function (coords, label) {
                 if (!coords) return;
                 const fromInp = document.getElementById('tripFromInput');
+                const toInp = document.getElementById('tripToInput');
                 if (fromInp) fromInp.value = 'My Live Location 📍';
-                calculateCustomRoadTrip();
+                if (toInp && toInp.value.trim()) {
+                    calculateCustomRoadTrip();
+                } else if (toInp) {
+                    toInp.focus();
+                    showMapToast('📍 Live GPS location set as Start! Now enter your Destination.');
+                }
             });
         }
 
