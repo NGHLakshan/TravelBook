@@ -1547,7 +1547,7 @@
                     initSriLankaMap();
                 } else {
                     leafletMapInstance.invalidateSize(true);
-                    leafletMapInstance.fitBounds(SRI_LANKA_BOUNDS, { padding: [15, 15] });
+                    lockFullIslandMinZoom(true);
                     updateZoomLevelClass();
                 }
             }, 100);
@@ -1555,6 +1555,7 @@
             setTimeout(function () {
                 if (leafletMapInstance) {
                     leafletMapInstance.invalidateSize(true);
+                    lockFullIslandMinZoom(false);
                     updateZoomLevelClass();
                 }
             }, 350);
@@ -1603,6 +1604,19 @@
 
         function zoomOutMap() {
             if (leafletMapInstance) leafletMapInstance.zoomOut(1);
+        }
+
+        function lockFullIslandMinZoom(shouldFit) {
+            if (!leafletMapInstance) return;
+            leafletMapInstance.setMinZoom(6.0);
+            const idealMinZoom = leafletMapInstance.getBoundsZoom(SRI_LANKA_BOUNDS, false, L.point(30, 30));
+            const lockedMin = Math.max(6.5, Math.floor(idealMinZoom * 10) / 10);
+            leafletMapInstance.setMinZoom(lockedMin);
+            if (shouldFit) {
+                leafletMapInstance.fitBounds(SRI_LANKA_BOUNDS, { padding: [15, 15] });
+            } else if (leafletMapInstance.getZoom() < lockedMin) {
+                leafletMapInstance.setZoom(lockedMin);
+            }
         }
 
         function initSriLankaMap() {
@@ -1716,8 +1730,8 @@
             // Render compact 3D Game-Style Landmark Badges
             renderGameLandmarks();
 
-            // Fit tightly to Sri Lanka island shape
-            leafletMapInstance.fitBounds(SRI_LANKA_BOUNDS, { padding: [15, 15] });
+            // Fit tightly to Sri Lanka island shape and lock max zoom-out to full island frame
+            lockFullIslandMinZoom(true);
 
             // Start in All-Island clean view
             showAllSriLankaOverview();
@@ -1726,10 +1740,18 @@
             setTimeout(function () {
                 if (leafletMapInstance) {
                     leafletMapInstance.invalidateSize(true);
-                    leafletMapInstance.fitBounds(SRI_LANKA_BOUNDS, { padding: [15, 15] });
+                    lockFullIslandMinZoom(true);
                     updateZoomLevelClass();
                 }
             }, 250);
+
+            window.addEventListener('resize', function () {
+                const modal = document.getElementById('destinationMapModal');
+                if (leafletMapInstance && modal && modal.style.display !== 'none') {
+                    leafletMapInstance.invalidateSize(true);
+                    lockFullIslandMinZoom(false);
+                }
+            });
 
             // Double-check: force compact labels hidden after all animations settle
             setTimeout(function () { updateZoomLevelClass(); }, 600);
@@ -2023,11 +2045,6 @@
             // Hide sidebar in overview mode so map gets 100% full width
             const sidebar = document.getElementById('destSidebar');
             if (sidebar) sidebar.style.display = 'none';
-            if (leafletMapInstance) {
-                setTimeout(function () {
-                    leafletMapInstance.invalidateSize(true);
-                }, 60);
-            }
 
             // Clear weather widget & active route on island overview
             const wBox = document.getElementById('destWeatherContainer');
@@ -2045,7 +2062,7 @@
             if (leafletMapInstance) {
                 setTimeout(function () {
                     leafletMapInstance.invalidateSize(true);
-                    leafletMapInstance.fitBounds(SRI_LANKA_BOUNDS, { padding: [15, 15] });
+                    lockFullIslandMinZoom(true);
                 }, 60);
             }
         }
@@ -3514,6 +3531,7 @@
             if (leafletMapInstance) {
                 setTimeout(function () {
                     leafletMapInstance.invalidateSize(true);
+                    lockFullIslandMinZoom(false);
                 }, 60);
             }
         }
