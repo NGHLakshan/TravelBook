@@ -575,17 +575,16 @@
                 </div>
 
                 <!-- TOP DUAL-MODE TABS (Explore Destinations vs Scenic Road Trip Planner) -->
-                <div class="flex items-center p-1 bg-gray-800/90 rounded-2xl border border-gray-700/80 shadow-inner">
+                <div class="flex items-center gap-2 p-1.5 bg-gray-800 rounded-2xl border border-gray-600/80 shadow-xl">
                     <button type="button" id="tabModeExplore" onclick="switchExplorerMode('explore')"
-                        class="px-3.5 py-1.5 rounded-xl text-xs font-black transition flex items-center gap-2 bg-[#FF5B00] text-white shadow-md cursor-pointer">
-                        <i class="fa-solid fa-map-location-dot"></i>
+                        class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center gap-2 bg-gradient-to-r from-[#FF5B00] to-amber-500 text-white shadow-lg shadow-orange-500/30 ring-2 ring-orange-300/60 cursor-pointer">
+                        <i class="fa-solid fa-map-location-dot text-sm"></i>
                         <span>Explore Destinations</span>
                     </button>
                     <button type="button" id="tabModeRoadTrip" onclick="switchExplorerMode('roadtrip')"
-                        class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-gray-300 hover:text-white hover:bg-gray-700/50 transition flex items-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-route text-orange-400"></i>
+                        class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 hover:border-orange-400/70 shadow-md cursor-pointer">
+                        <i class="fa-solid fa-route text-sm"></i>
                         <span>Scenic Road Trip Planner</span>
-                        <span class="text-[9px] bg-orange-500/30 text-orange-300 border border-orange-400/40 px-1.5 py-0.2 rounded-md font-extrabold uppercase hidden sm:inline-block">3 Passes</span>
                     </button>
                 </div>
 
@@ -3431,12 +3430,15 @@
             const destSidebar = document.getElementById('destSidebar');
             const roadTripSidebar = document.getElementById('roadTripSidebar');
 
+            const activeTabClass = "px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center gap-2 bg-gradient-to-r from-[#FF5B00] to-amber-500 text-white shadow-lg shadow-orange-500/30 ring-2 ring-orange-300/60 cursor-pointer";
+            const inactiveTabClass = "px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 hover:border-orange-400/70 shadow-md cursor-pointer";
+
             if (mode === 'explore') {
                 if (tabExplore) {
-                    tabExplore.className = "px-3.5 py-1.5 rounded-xl text-xs font-black transition flex items-center gap-2 bg-[#FF5B00] text-white shadow-md cursor-pointer";
+                    tabExplore.className = activeTabClass;
                 }
                 if (tabRoadTrip) {
-                    tabRoadTrip.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold text-gray-300 hover:text-white hover:bg-gray-700/50 transition flex items-center gap-2 cursor-pointer";
+                    tabRoadTrip.className = inactiveTabClass;
                 }
                 if (roadTripSidebar) roadTripSidebar.style.display = 'none';
                 clearRoadTripLayers();
@@ -3453,10 +3455,10 @@
                 }
             } else if (mode === 'roadtrip') {
                 if (tabExplore) {
-                    tabExplore.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold text-gray-300 hover:text-white hover:bg-gray-700/50 transition flex items-center gap-2 cursor-pointer";
+                    tabExplore.className = inactiveTabClass;
                 }
                 if (tabRoadTrip) {
-                    tabRoadTrip.className = "px-3.5 py-1.5 rounded-xl text-xs font-black transition flex items-center gap-2 bg-[#FF5B00] text-white shadow-md cursor-pointer";
+                    tabRoadTrip.className = activeTabClass;
                 }
                 if (destSidebar) destSidebar.style.display = 'none';
                 if (roadTripSidebar) roadTripSidebar.style.display = 'flex';
