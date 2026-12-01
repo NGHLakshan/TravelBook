@@ -1672,6 +1672,47 @@
             // Initialize default vibrant Esri Topo layer (100% working, zero blocks)
             switchMapTheme('osm');
 
+            // Hide adjacent mainland (South India) seamlessly under matching Indian Ocean water
+            const oceanMaskPane = leafletMapInstance.createPane('oceanMaskPane');
+            oceanMaskPane.style.zIndex = 250;
+            oceanMaskPane.style.pointerEvents = 'none';
+            oceanMaskPane.style.filter = 'blur(10px)';
+
+            const oceanMaskRenderer = L.svg({ pane: 'oceanMaskPane', padding: 0.5 });
+            const indiaOceanMaskCoords = [
+                [22.0, 68.0],
+                [22.0, 88.0],
+                [10.08, 88.0],
+                [10.08, 79.90],
+                [9.92, 79.74],
+                [9.65, 79.58],
+                [9.35, 79.56],
+                [9.12, 79.56],
+                [8.75, 79.35],
+                [8.15, 78.60],
+                [7.75, 77.70],
+                [4.50, 77.70],
+                [4.50, 68.0]
+            ];
+            const indiaOceanMask = L.polygon(indiaOceanMaskCoords, {
+                pane: 'oceanMaskPane',
+                renderer: oceanMaskRenderer,
+                stroke: false,
+                fill: true,
+                fillColor: '#c9eefe',
+                fillOpacity: 1,
+                interactive: false
+            }).addTo(leafletMapInstance);
+
+            function syncOceanMaskColor() {
+                if (!leafletMapInstance || !indiaOceanMask) return;
+                const z = leafletMapInstance.getZoom();
+                const col = (z >= 7.9) ? '#c2edfe' : (z >= 7.2) ? '#c9eefe' : '#d4f3ff';
+                indiaOceanMask.setStyle({ fillColor: col });
+            }
+            leafletMapInstance.on('zoomend', syncOceanMaskColor);
+            syncOceanMaskColor();
+
             // Render compact 3D Game-Style Landmark Badges
             renderGameLandmarks();
 
