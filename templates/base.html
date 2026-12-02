@@ -1476,7 +1476,41 @@
             { name: "Vavuniya", icon: "🚂", lat: 8.7514, lng: 80.4971, district: "Northern Province" },
             { name: "Mannar", icon: "🌴", lat: 8.9806, lng: 79.9042, district: "Northern Province" },
             { name: "Kilinochchi", icon: "🌿", lat: 9.3961, lng: 80.3982, district: "Northern Province" },
-            { name: "Mullaitivu", icon: "🌊", lat: 9.2671, lng: 80.8142, district: "Northern Province" }
+            { name: "Mullaitivu", icon: "🌊", lat: 9.2671, lng: 80.8142, district: "Northern Province" },
+            { name: "Demodara", icon: "🚂", lat: 6.8995, lng: 81.0570, district: "Badulla (Nine Arch / Loop)" },
+            { name: "Nanu Oya", icon: "🚂", lat: 6.9403, lng: 80.7422, district: "Nuwara Eliya" },
+            { name: "Pattipola", icon: "⛰️", lat: 6.8511, lng: 80.8294, district: "Highest Railway Station" },
+            { name: "Ohiya", icon: "🌲", lat: 6.8189, lng: 80.8442, district: "Horton Plains Gateway" },
+            { name: "Idalgashinna", icon: "🌫️", lat: 6.7836, lng: 80.8961, district: "Badulla Ridge" },
+            { name: "Beragala", icon: "🔭", lat: 6.7595, lng: 80.9165, district: "Haputale Pass" },
+            { name: "Haldummulla", icon: "💦", lat: 6.7655, lng: 80.8842, district: "Badulla" },
+            { name: "Koslanda", icon: "🌊", lat: 6.7375, lng: 81.0211, district: "Diyaluma Pass" },
+            { name: "Kalupahana", icon: "💦", lat: 6.7544, lng: 80.8380, district: "Bambarakanda Junction" },
+            { name: "Passara", icon: "🌿", lat: 6.9436, lng: 81.1489, district: "Badulla" },
+            { name: "Madulsima", icon: "⛰️", lat: 7.0394, lng: 81.1864, district: "Mini World's End" },
+            { name: "Mahiyanganaya", icon: "🛕", lat: 7.3333, lng: 81.0000, district: "18 Bends / Sorabora" },
+            { name: "Bibile", icon: "🌿", lat: 7.1631, lng: 81.2244, district: "Monaragala" },
+            { name: "Buttala", icon: "🦌", lat: 6.7533, lng: 81.2414, district: "Monaragala" },
+            { name: "Kitulgala", icon: "🚣", lat: 6.9892, lng: 80.4178, district: "Kegalle (Rafting)" },
+            { name: "Ramboda", icon: "💦", lat: 7.0558, lng: 80.6967, district: "Nuwara Eliya" },
+            { name: "Talawakele", icon: "🫖", lat: 6.9372, lng: 80.6581, district: "Nuwara Eliya" },
+            { name: "Maskeliya", icon: "⛰️", lat: 6.8358, lng: 80.5731, district: "Nuwara Eliya" },
+            { name: "Nallathanniya", icon: "🌄", lat: 6.8247, lng: 80.5214, district: "Adam's Peak Base" },
+            { name: "Ambewela", icon: "🐄", lat: 6.8856, lng: 80.7931, district: "New Zealand Farm" },
+            { name: "Deniyaya", icon: "🌳", lat: 6.3422, lng: 80.5617, district: "Sinharaja South" },
+            { name: "Kalawana", icon: "🌳", lat: 6.5333, lng: 80.4000, district: "Sinharaja North" },
+            { name: "Pelmadulla", icon: "💎", lat: 6.6253, lng: 80.5425, district: "Ratnapura" },
+            { name: "Kuruwita", icon: "💦", lat: 6.7744, lng: 80.3694, district: "Bopath Ella" },
+            { name: "Mawanella", icon: "🌶️", lat: 7.2528, lng: 80.4461, district: "Kegalle" },
+            { name: "Kadugannawa", icon: "🛣️", lat: 7.2547, lng: 80.5244, district: "Kandy Pass" },
+            { name: "Mihintale", icon: "⛰️", lat: 8.3506, lng: 80.5036, district: "Anuradhapura" },
+            { name: "Kekirawa", icon: "🏛️", lat: 8.0394, lng: 80.5975, district: "Anuradhapura" },
+            { name: "Medawachchiya", icon: "🌿", lat: 8.5414, lng: 80.4936, district: "Anuradhapura" },
+            { name: "Kantale", icon: "🌊", lat: 8.3667, lng: 81.0000, district: "Trincomalee" },
+            { name: "Dickwella", icon: "🏄", lat: 5.9667, lng: 80.6950, district: "Hiriketiya / Matara" },
+            { name: "Dondra", icon: "🗼", lat: 5.9239, lng: 80.5906, district: "Matara" },
+            { name: "Pottuvil", icon: "🏄‍♂️", lat: 6.8742, lng: 81.8256, district: "Arugam Bay" },
+            { name: "Meemure", icon: "⛰️", lat: 7.4342, lng: 80.8447, district: "Knuckles Village" }
         ];
 
         const ROUTE_ORIGIN_HUBS = {
@@ -3742,17 +3776,41 @@
             const activeRoute = corridor.routes[activeIdx];
             if (activeRoute && activeRoute.stops) {
                 activeRoute.stops.forEach((stop, sIdx) => {
+                    const isDetour = (typeof stop.distOffRoad === 'number' && stop.distOffRoad > 0.6 && stop.turnOffCoords);
+                    if (isDetour) {
+                        const detourLine = L.polyline([stop.turnOffCoords, stop.coords], {
+                            color: '#f97316',
+                            weight: 2.5,
+                            opacity: 0.85,
+                            dashArray: '4, 5'
+                        }).addTo(leafletMapInstance);
+                        roadTripLayers.push(detourLine);
+
+                        const junctionDot = L.circleMarker(stop.turnOffCoords, {
+                            radius: 4,
+                            color: '#ffffff',
+                            weight: 1.5,
+                            fillColor: '#f97316',
+                            fillOpacity: 1
+                        }).addTo(leafletMapInstance);
+                        roadTripLayers.push(junctionDot);
+                    }
+
+                    const badgeColor = isDetour ? '#ea580c' : '#2563eb';
+                    const detourTag = isDetour ? `<span style="background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;border-radius:9999px;padding:0 5px;font-size:8px;font-weight:900;">+${stop.distOffRoad.toFixed(1)} km</span>` : '';
+
                     const stopIcon = L.divIcon({
                         className: 'roadtrip-stop-pin',
                         html: `
                         <div style="cursor:pointer;display:flex;flex-direction:column;align-items:center;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'">
-                            <div style="background:#ffffff;border:2.5px solid #2563eb;color:#0f172a;border-radius:9999px;padding:3px 8px;font-size:10px;font-weight:900;box-shadow:0 4px 12px rgba(0,0,0,0.25);white-space:nowrap;display:flex;align-items:center;gap:4px;">
-                                <span style="background:#2563eb;color:#fff;border-radius:9999px;width:15px;height:15px;display:flex;align-items:center;justify-content:center;font-size:9px;">${sIdx + 1}</span>
+                            <div style="background:#ffffff;border:2.5px solid ${badgeColor};color:#0f172a;border-radius:9999px;padding:3px 8px;font-size:10px;font-weight:900;box-shadow:0 4px 12px rgba(0,0,0,0.25);white-space:nowrap;display:flex;align-items:center;gap:4px;">
+                                <span style="background:${badgeColor};color:#fff;border-radius:9999px;width:15px;height:15px;display:flex;align-items:center;justify-content:center;font-size:9px;">${sIdx + 1}</span>
                                 <span>${stop.icon}</span>
                                 <span>${stop.name}</span>
+                                ${detourTag}
                             </div>
-                            <div style="width:2px;height:6px;background:#2563eb;"></div>
-                            <div style="width:6px;height:6px;border-radius:9999px;background:#2563eb;box-shadow:0 0 6px #2563eb;"></div>
+                            <div style="width:2px;height:6px;background:${badgeColor};"></div>
+                            <div style="width:6px;height:6px;border-radius:9999px;background:${badgeColor};box-shadow:0 0 6px ${badgeColor};"></div>
                         </div>`,
                         iconSize: [0, 0],
                         iconAnchor: [35, 30]
@@ -3761,7 +3819,7 @@
                     const stopMarker = L.marker(stop.coords, { icon: stopIcon }).addTo(leafletMapInstance);
                     stopMarker.on('click', function () {
                         leafletMapInstance.flyTo(stop.coords, 14.5, { duration: 1.0 });
-                        showMapToast(`📍 Stop ${sIdx + 1}: ${stop.name} (${stop.km})`);
+                        showMapToast(`📍 Stop ${sIdx + 1}: ${stop.name} (${stop.turnOffBadge || stop.km})`);
                     });
                     roadTripLayers.push(stopMarker);
                 });
@@ -3776,33 +3834,53 @@
             const r = corridor.routes[activeIdx];
             if (!r) return;
 
-            if (heading) heading.textContent = `En-Route Sightseeing Along Route ${activeIdx + 1}:`;
+            if (heading) heading.textContent = `Attractions Along Route ${activeIdx + 1} (${r.stops.length}):`;
 
-            container.innerHTML = r.stops.map((stop, sIdx) => `
+            if (!r.stops || r.stops.length === 0) {
+                container.innerHTML = `<div class="p-4 rounded-2xl bg-white border border-gray-100 text-center text-xs text-gray-500 font-medium">No major tourist stops detected directly along this highway stretch.</div>`;
+                return;
+            }
+
+            container.innerHTML = r.stops.map((stop, sIdx) => {
+                const safeName = (stop.name || '').replace(/'/g, "\\'");
+                const safePassKey = (r.passKey || '').replace(/'/g, "\\'");
+                const isDetour = (typeof stop.distOffRoad === 'number' && stop.distOffRoad > 0.6);
+                const distanceBadge = stop.turnOffBadge
+                    ? stop.turnOffBadge
+                    : `${stop.km}${stop.time ? ' • ' + stop.time : ''}`;
+                const badgeStyle = isDetour
+                    ? 'text-orange-700 bg-orange-50 border border-orange-200'
+                    : 'text-emerald-700 bg-emerald-50 border border-emerald-200';
+                const imgHtml = stop.thumb
+                    ? `<img src="${stop.thumb}" alt="${safeName}" class="w-11 h-11 rounded-xl object-cover flex-shrink-0 border border-gray-100 shadow-2xs">`
+                    : '';
+
+                return `
                 <div class="p-3 rounded-2xl bg-white border border-gray-100 shadow-2xs hover:border-blue-200 transition">
                     <div class="flex items-start justify-between gap-2">
-                        <div class="flex items-center gap-2">
-                            <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-black flex items-center justify-center flex-shrink-0">${sIdx + 1}</span>
-                            <div>
-                                <h6 class="text-xs font-black text-gray-900">${stop.icon} ${stop.name}</h6>
-                                <p class="text-[10px] text-gray-500 font-medium">${stop.type}</p>
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-6 h-6 rounded-full ${isDetour ? 'bg-orange-50 text-orange-700 border-orange-200' : 'bg-blue-50 text-blue-700 border-blue-200'} border text-xs font-black flex items-center justify-center flex-shrink-0">${sIdx + 1}</span>
+                            ${imgHtml}
+                            <div class="min-w-0">
+                                <h6 class="text-xs font-black text-gray-900 truncate">${stop.icon} ${stop.name}</h6>
+                                <p class="text-[10px] text-gray-500 font-medium truncate">${stop.type}</p>
                             </div>
                         </div>
-                        <span class="text-[9px] font-black text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full flex-shrink-0">${stop.km} • ${stop.time}</span>
+                        <span class="text-[9px] font-black ${badgeStyle} px-2 py-0.5 rounded-full flex-shrink-0 whitespace-nowrap">${distanceBadge}</span>
                     </div>
                     <p class="text-[11px] text-gray-600 mt-1.5 leading-relaxed font-normal">${stop.desc}</p>
                     <div class="flex items-center justify-between mt-2 pt-1.5 border-t border-gray-50">
-                        <button type="button" onclick="leafletMapInstance.flyTo([${stop.coords[0]}, ${stop.coords[1]}], 14.5, { duration: 1.0 }); showMapToast('📍 ${stop.name}');"
+                        <button type="button" onclick="leafletMapInstance.flyTo([${stop.coords[0]}, ${stop.coords[1]}], 14.5, { duration: 1.0 }); showMapToast('📍 ${safeName}');"
                             class="text-[10px] font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1 cursor-pointer">
                             <i class="fa-solid fa-location-crosshairs text-[10px]"></i> Zoom on Map
                         </button>
-                        <button type="button" onclick="addEnRouteStopToTrip('${stop.name.replace(/'/g, "\\'")}', '${r.passKey}')"
+                        <button type="button" onclick="addEnRouteStopToTrip('${safeName}', '${safePassKey}')"
                             class="text-[10px] font-extrabold text-orange-600 hover:text-orange-700 bg-orange-50 hover:bg-orange-100 border border-orange-200 px-2 py-0.5 rounded-lg flex items-center gap-1 cursor-pointer transition">
                             <i class="fa-solid fa-plus text-[9px]"></i> Add to Itinerary
                         </button>
                     </div>
-                </div>
-            `).join('');
+                </div>`;
+            }).join('');
         }
 
         function addEnRouteStopToTrip(stopName, passKey) {
@@ -3852,53 +3930,141 @@
         }
 
         /* ===== CUSTOM EXTERNAL LOCATION SEARCH & CORRIDOR CALCULATOR ===== */
+        let tripPhotonDebounce = { from: null, to: null };
 
-        function handleTripSearchInput(type, val) {
+        function renderTripDropdownItems(type, items) {
             const dropdown = document.getElementById(type === 'from' ? 'tripFromDropdown' : 'tripToDropdown');
             if (!dropdown) return;
-
-            const query = (val || '').trim().toLowerCase();
-            const townMatches = findLocalTownMatches(query);
-
-            // Also search spots
-            const spotMatches = [];
-            if (query.length >= 2) {
-                Object.values(SRI_LANKA_REGIONS_DATA).forEach(reg => {
-                    if (!reg.spots) return;
-                    reg.spots.forEach(sp => {
-                        if (sp.name.toLowerCase().includes(query)) {
-                            spotMatches.push({ name: sp.name, icon: sp.icon || '📍', district: reg.title });
-                        }
-                    });
-                });
-            }
-
-            const combined = [...townMatches.slice(0, 6), ...spotMatches.slice(0, 4)];
-            if (combined.length === 0) {
+            if (!items || items.length === 0) {
                 dropdown.style.display = 'none';
                 return;
             }
 
             dropdown.style.display = 'block';
-            dropdown.innerHTML = combined.map(item => `
-                <div onclick="selectTripLocation('${type}', '${item.name.replace(/'/g, "\\'")}')"
+            dropdown.innerHTML = items.map(item => {
+                const safeName = (item.name || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+                const latArg = (typeof item.lat === 'number') ? item.lat : 'null';
+                const lngArg = (typeof item.lng === 'number') ? item.lng : 'null';
+                const badge = item.isLive
+                    ? `<span class="text-[9px] text-orange-600 bg-orange-50 px-1.5 py-0.5 rounded font-bold">${item.district || 'Sri Lanka'}</span>`
+                    : `<span class="text-[9px] text-gray-400 font-medium">${item.district || 'Location'}</span>`;
+                return `
+                <div onclick="selectTripLocation('${type}', '${safeName}', ${latArg}, ${lngArg})"
                     class="px-3 py-1.5 hover:bg-orange-50 hover:text-orange-700 cursor-pointer flex items-center justify-between transition border-b border-gray-50 last:border-0">
-                    <div class="flex items-center gap-2">
-                        <span>${item.icon || '📍'}</span>
-                        <span class="font-bold">${item.name}</span>
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="flex-shrink-0">${item.icon || '📍'}</span>
+                        <span class="font-bold truncate">${item.name}</span>
                     </div>
-                    <span class="text-[9px] text-gray-400 font-medium">${item.district || 'Location'}</span>
-                </div>
-            `).join('');
+                    ${badge}
+                </div>`;
+            }).join('');
         }
 
-        function selectTripLocation(type, name) {
+        function handleTripSearchInput(type, val) {
+            const input = document.getElementById(type === 'from' ? 'tripFromInput' : 'tripToInput');
+            if (input && document.activeElement === input) {
+                delete input.dataset.lat;
+                delete input.dataset.lng;
+            }
+
+            const query = (val || '').trim().toLowerCase();
+            const normQ = normalizePlaceName(query);
+            const townMatches = findLocalTownMatches(query).map(t => ({
+                name: t.name,
+                icon: t.icon || '📍',
+                district: t.district,
+                lat: t.lat,
+                lng: t.lng
+            }));
+
+            // Also search curated spots (exact + normalized)
+            const spotMatches = [];
+            if (query.length >= 2) {
+                Object.values(SRI_LANKA_REGIONS_DATA).forEach(reg => {
+                    if (!reg.spots) return;
+                    reg.spots.forEach(sp => {
+                        const spLow = sp.name.toLowerCase();
+                        if (spLow.includes(query) || (normQ.length >= 3 && normalizePlaceName(sp.name).includes(normQ))) {
+                            spotMatches.push({
+                                name: sp.name,
+                                icon: sp.icon || '📍',
+                                district: reg.title.replace(/^[^\s]+\s*/, ''),
+                                lat: sp.coords ? sp.coords[0] : null,
+                                lng: sp.coords ? sp.coords[1] : null
+                            });
+                        }
+                    });
+                });
+            }
+
+            const localCombined = [...townMatches.slice(0, 6), ...spotMatches.slice(0, 4)];
+            renderTripDropdownItems(type, localCombined);
+
+            // Live Sri Lanka Village/Town Autocomplete via Photon API (handles spelling like "haputhale" & tiny villages)
+            if (tripPhotonDebounce[type]) clearTimeout(tripPhotonDebounce[type]);
+            if (query.length >= 3) {
+                tripPhotonDebounce[type] = setTimeout(async function () {
+                    try {
+                        const pUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(val.trim())}&lat=7.87&lon=80.70&limit=8`;
+                        const pRes = await fetch(pUrl);
+                        if (!pRes.ok) return;
+                        const pData = await pRes.json();
+                        const currentVal = ((document.getElementById(type === 'from' ? 'tripFromInput' : 'tripToInput') || {}).value || '').trim().toLowerCase();
+                        if (currentVal !== query) return;
+
+                        const seenNames = new Set(localCombined.map(i => normalizePlaceName(i.name)));
+                        const liveItems = [];
+
+                        (pData.features || []).forEach(f => {
+                            const props = f.properties || {};
+                            if (props.countrycode !== 'LK' || !props.name) return;
+                            const normN = normalizePlaceName(props.name);
+                            if (seenNames.has(normN)) return;
+                            seenNames.add(normN);
+
+                            const coords = (f.geometry && f.geometry.coordinates) ? f.geometry.coordinates : null;
+                            if (!coords || coords.length < 2) return;
+
+                            const osmVal = (props.osm_value || '').toLowerCase();
+                            const icon = osmVal.includes('station') ? '🚂' : osmVal.includes('water') ? '💦' : osmVal.includes('temple') ? '🛕' : '📍';
+                            const sub = props.county || props.state || props.city || 'Sri Lanka';
+
+                            liveItems.push({
+                                name: props.name,
+                                icon: icon,
+                                district: sub,
+                                lat: coords[1],
+                                lng: coords[0],
+                                isLive: true
+                            });
+                        });
+
+                        if (liveItems.length > 0) {
+                            renderTripDropdownItems(type, [...localCombined.slice(0, 5), ...liveItems.slice(0, 5)]);
+                        }
+                    } catch (e) {
+                        // Silent fallback to local suggestions
+                    }
+                }, 260);
+            }
+        }
+
+        function selectTripLocation(type, name, lat, lng) {
             const fromInp = document.getElementById('tripFromInput');
             const toInp = document.getElementById('tripToInput');
             const input = type === 'from' ? fromInp : toInp;
             const otherInput = type === 'from' ? toInp : fromInp;
             const dropdown = document.getElementById(type === 'from' ? 'tripFromDropdown' : 'tripToDropdown');
-            if (input) input.value = name;
+            if (input) {
+                input.value = name;
+                if (typeof lat === 'number' && typeof lng === 'number') {
+                    input.dataset.lat = lat;
+                    input.dataset.lng = lng;
+                } else {
+                    delete input.dataset.lat;
+                    delete input.dataset.lng;
+                }
+            }
             if (dropdown) dropdown.style.display = 'none';
 
             if (fromInp && toInp && fromInp.value.trim() && toInp.value.trim()) {
@@ -3915,6 +4081,8 @@
             const dropdown = document.getElementById(type === 'from' ? 'tripFromDropdown' : 'tripToDropdown');
             if (input) {
                 input.value = '';
+                delete input.dataset.lat;
+                delete input.dataset.lng;
                 input.focus();
             }
             if (dropdown) dropdown.style.display = 'none';
@@ -3936,12 +4104,22 @@
             const toInp = document.getElementById('tripToInput');
             if (!fromInp || !toInp) return;
 
-            const temp = fromInp.value;
-            fromInp.value = toInp.value;
-            toInp.value = temp;
+            const tempVal = fromInp.value;
+            const tempLat = fromInp.dataset.lat || '';
+            const tempLng = fromInp.dataset.lng || '';
 
-            showMapToast('🔄 Route direction reversed!');
-            calculateCustomRoadTrip();
+            fromInp.value = toInp.value;
+            if (toInp.dataset.lat) fromInp.dataset.lat = toInp.dataset.lat; else delete fromInp.dataset.lat;
+            if (toInp.dataset.lng) fromInp.dataset.lng = toInp.dataset.lng; else delete fromInp.dataset.lng;
+
+            toInp.value = tempVal;
+            if (tempLat) toInp.dataset.lat = tempLat; else delete toInp.dataset.lat;
+            if (tempLng) toInp.dataset.lng = tempLng; else delete toInp.dataset.lng;
+
+            if (fromInp.value.trim() && toInp.value.trim()) {
+                showMapToast('🔄 Route direction reversed!');
+                calculateCustomRoadTrip();
+            }
         }
 
         function useGpsForTripFrom() {
@@ -3949,7 +4127,11 @@
                 if (!coords) return;
                 const fromInp = document.getElementById('tripFromInput');
                 const toInp = document.getElementById('tripToInput');
-                if (fromInp) fromInp.value = 'My Live Location 📍';
+                if (fromInp) {
+                    fromInp.value = 'My Live Location 📍';
+                    fromInp.dataset.lat = coords[0];
+                    fromInp.dataset.lng = coords[1];
+                }
                 if (toInp && toInp.value.trim()) {
                     calculateCustomRoadTrip();
                 } else if (toInp) {
@@ -3959,15 +4141,24 @@
             });
         }
 
-        async function resolveLocationCoords(name) {
+        async function resolveLocationCoords(name, inputEl) {
             if (!name) return null;
+
+            // 0. If picked directly from Photon/Local dropdown with exact coords
+            if (inputEl && inputEl.dataset && inputEl.dataset.lat && inputEl.dataset.lng) {
+                const dLat = parseFloat(inputEl.dataset.lat);
+                const dLng = parseFloat(inputEl.dataset.lng);
+                if (!isNaN(dLat) && !isNaN(dLng)) return [dLat, dLng];
+            }
+
             const clean = name.toLowerCase().replace(/📍/g, '').trim();
+            const normClean = normalizePlaceName(clean);
 
             if (clean.includes('live') || clean.includes('my location') || clean.includes('current')) {
                 return cachedUserGpsCoords || [6.9271, 79.8612];
             }
 
-            // 1. EXACT match in SRI_LANKA_TOWNS (Prevents "balangoda" matching "ambalangoda")
+            // 1. EXACT match in SRI_LANKA_TOWNS
             let tMatch = SRI_LANKA_TOWNS.find(t => t.name.toLowerCase() === clean);
             if (tMatch) return [tMatch.lat, tMatch.lng];
 
@@ -3975,34 +4166,60 @@
             for (let reg of Object.values(SRI_LANKA_REGIONS_DATA)) {
                 if (!reg.spots) continue;
                 for (let sp of reg.spots) {
-                    if (sp.name.toLowerCase() === clean) {
-                        return sp.coords;
+                    if (sp.name.toLowerCase() === clean) return sp.coords;
+                }
+            }
+
+            // 3. Phonetic Normalized EXACT match (handles "haputhale" -> "Haputale", "katharagama" -> "Kataragama")
+            if (normClean.length >= 3) {
+                tMatch = SRI_LANKA_TOWNS.find(t => normalizePlaceName(t.name) === normClean);
+                if (tMatch) return [tMatch.lat, tMatch.lng];
+
+                for (let reg of Object.values(SRI_LANKA_REGIONS_DATA)) {
+                    if (!reg.spots) continue;
+                    for (let sp of reg.spots) {
+                        if (normalizePlaceName(sp.name) === normClean) return sp.coords;
                     }
                 }
             }
 
-            // 3. Prefix match in SRI_LANKA_TOWNS (e.g. "kandy" matches "Kandy")
-            tMatch = SRI_LANKA_TOWNS.find(t => t.name.toLowerCase().startsWith(clean));
+            // 4. Prefix & normalized prefix match in SRI_LANKA_TOWNS
+            tMatch = SRI_LANKA_TOWNS.find(t => t.name.toLowerCase().startsWith(clean) || (normClean.length >= 4 && normalizePlaceName(t.name).startsWith(normClean)));
             if (tMatch) return [tMatch.lat, tMatch.lng];
 
-            // 4. Prefix match in spots
+            // 5. Prefix match in spots
             for (let reg of Object.values(SRI_LANKA_REGIONS_DATA)) {
                 if (!reg.spots) continue;
                 for (let sp of reg.spots) {
-                    if (sp.name.toLowerCase().startsWith(clean)) {
-                        return sp.coords;
-                    }
+                    if (sp.name.toLowerCase().startsWith(clean)) return sp.coords;
                 }
             }
 
-            // 5. Word boundary match
-            const regex = new RegExp(`(^|\\s)${clean}($|\\s)`);
+            // 6. Word boundary match
+            const regex = new RegExp(`(^|\\s)${clean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|\\s)`);
             tMatch = SRI_LANKA_TOWNS.find(t => regex.test(t.name.toLowerCase()));
             if (tMatch) return [tMatch.lat, tMatch.lng];
 
-            // 6. Fallback: Nominatim OpenStreetMap Geocoding for Sri Lanka
+            // 7. Photon Fuzzy Geocoding (Sri Lanka, prioritizes populated towns/stations over tanks/canals)
             try {
-                const geoUrl = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(clean + ', Sri Lanka')}&format=json&limit=1`;
+                const pUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(name.trim())}&lat=7.87&lon=80.70&limit=8`;
+                const pRes = await fetch(pUrl);
+                if (pRes.ok) {
+                    const pData = await pRes.json();
+                    const lkFeatures = (pData.features || []).filter(f => f.properties && f.properties.countrycode === 'LK' && f.geometry && f.geometry.coordinates);
+                    if (lkFeatures.length > 0) {
+                        const priorityVals = ['city', 'town', 'village', 'hamlet', 'suburb', 'station', 'attraction', 'viewpoint'];
+                        const best = lkFeatures.find(f => priorityVals.includes((f.properties.osm_value || '').toLowerCase())) || lkFeatures[0];
+                        return [best.geometry.coordinates[1], best.geometry.coordinates[0]];
+                    }
+                }
+            } catch (e) {
+                console.warn('Photon geocoding fallback failed:', e);
+            }
+
+            // 8. Final fallback: Nominatim OpenStreetMap Geocoding restricted to Sri Lanka (lk)
+            try {
+                const geoUrl = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(clean)}&countrycodes=lk&format=json&limit=1`;
                 const gRes = await fetch(geoUrl);
                 if (gRes.ok) {
                     const gData = await gRes.json();
@@ -4011,10 +4228,16 @@
                     }
                 }
             } catch (e) {
-                console.warn('Geocoding fallback failed:', e);
+                console.warn('Nominatim geocoding fallback failed:', e);
             }
 
             return null;
+        }
+
+        function haversineKm(c1, c2) {
+            const dLat = (c2[0] - c1[0]) * 111;
+            const dLng = (c2[1] - c1[1]) * 111 * Math.cos(((c1[0] + c2[0]) / 2) * Math.PI / 180);
+            return Math.sqrt(dLat * dLat + dLng * dLng);
         }
 
         function pointDistanceAndIndexToPolyline(point, polyline) {
@@ -4022,9 +4245,10 @@
             let bestIdx = 0;
             const pLat = point[0];
             const pLng = point[1];
+            const cosLat = Math.cos(pLat * Math.PI / 180);
             for (let i = 0; i < polyline.length; i++) {
                 const dLat = (polyline[i][0] - pLat) * 111;
-                const dLng = (polyline[i][1] - pLng) * 111 * Math.cos(pLat * Math.PI / 180);
+                const dLng = (polyline[i][1] - pLng) * 111 * cosLat;
                 const dist = Math.sqrt(dLat * dLat + dLng * dLng);
                 if (dist < minD) {
                     minD = dist;
@@ -4034,45 +4258,264 @@
             return { dist: minD, idx: bestIdx };
         }
 
-        function findEnRouteAttractionsForPolyline(polyline, maxDistanceKm, totalRouteKm) {
-            const threshold = maxDistanceKm || 5.5; // Strict corridor: only spots genuinely within 5.5 km of the road!
-            const enRouteSpots = [];
-            const seen = new Set();
-            const polyLen = polyline.length;
+        function isForwardAlongCorridor(pt, poly, bestIdx, distKm) {
+            if (!poly || poly.length < 4) return true;
+            // Reject places snapping to index 0 (Start) that lie BEHIND the starting travel vector
+            if (bestIdx <= 1) {
+                const s = poly[0];
+                const nxt = poly[Math.min(10, poly.length - 1)];
+                const vRoute = [nxt[0] - s[0], nxt[1] - s[1]];
+                const vPt = [pt[0] - s[0], pt[1] - s[1]];
+                const dot = vRoute[0] * vPt[0] + vRoute[1] * vPt[1];
+                if (dot < 0 && distKm > 1.8) return false;
+            }
+            // Reject places snapping to the final point (End) that lie BEYOND the destination vector
+            if (bestIdx >= poly.length - 2) {
+                const e = poly[poly.length - 1];
+                const prv = poly[Math.max(0, poly.length - 11)];
+                const vRoute = [e[0] - prv[0], e[1] - prv[1]];
+                const vPt = [pt[0] - e[0], pt[1] - e[1]];
+                const dot = vRoute[0] * vPt[0] + vRoute[1] * vPt[1];
+                if (dot > 0 && distKm > 1.8) return false;
+            }
+            return true;
+        }
 
-            Object.values(SRI_LANKA_REGIONS_DATA).forEach(reg => {
-                if (!reg.spots) return;
-                reg.spots.forEach(sp => {
-                    if (!sp.coords || seen.has(sp.name)) return;
-                    const res = pointDistanceAndIndexToPolyline(sp.coords, polyline);
-                    if (res.dist <= threshold) {
-                        seen.add(sp.name);
-                        const progressFrac = polyLen > 1 ? (res.idx / polyLen) : 0;
-                        const kmMark = totalRouteKm ? Math.round(totalRouteKm * progressFrac) : Math.round(res.idx * 0.1);
-                        enRouteSpots.push({
-                            name: sp.name,
-                            type: sp.type || 'Scenic Attraction',
-                            coords: sp.coords,
-                            icon: sp.icon || '📍',
-                            polyIdx: res.idx,
-                            distOffRoad: Math.round(res.dist * 10) / 10,
-                            km: `Km ${kmMark} (~${Math.round(res.dist * 10) / 10} km off road)`,
-                            time: 'En-route stop',
-                            desc: SPOT_DESC_LOOKUP[sp.name] || sp.desc || `Scenic destination located along this road in ${reg.title}.`
-                        });
-                    }
+        function classifyAttractionIcon(text) {
+            const t = (text || '').toLowerCase();
+            if (t.includes('waterfall') || t.includes('falls') || t.includes(' cascade')) return '💦';
+            if (t.includes('temple') || t.includes('vihara') || t.includes('devalaya') || t.includes('kovil') || t.includes('stupa') || t.includes('dagoba')) return '🛕';
+            if (t.includes('church') || t.includes('cathedral') || t.includes('monastery')) return '⛪';
+            if (t.includes('mosque')) return '🕌';
+            if (t.includes('bridge') || t.includes('arch') || t.includes('viaduct')) return '🌉';
+            if (t.includes('railway') || t.includes('train') || t.includes('station')) return '🚂';
+            if (t.includes('beach') || t.includes('bay') || t.includes('coral') || t.includes('lighthouse')) return '🏖️';
+            if (t.includes('national park') || t.includes('safari') || t.includes('wildlife') || t.includes('sanctuary')) return '🐘';
+            if (t.includes('tea') || t.includes('estate')) return '🫖';
+            if (t.includes('fort') || t.includes('palace') || t.includes('ruins') || t.includes('archaeological')) return '🏰';
+            if (t.includes('lake') || t.includes('reservoir') || t.includes('dam') || t.includes('tank')) return '🌊';
+            if (t.includes('viewpoint') || t.includes('lookout') || t.includes('peak') || t.includes('rock') || t.includes('mountain') || t.includes('gap')) return '⛰️';
+            if (t.includes('garden') || t.includes('forest') || t.includes('botanical')) return '🌳';
+            if (t.includes('cave')) return '🪨';
+            if (t.includes('museum')) return '🏛️';
+            return '📍';
+        }
+
+        const WIKI_BLOCK_KEYWORDS = [
+            'road in', 'highway', 'expressway', 'a1 road', 'a2 road', 'a3 road', 'a4 road', 'a5 road',
+            'a6 road', 'a9 road', 'a16 road', 'a23 road', 'a26 road', 'b36', 'route ',
+            'school', 'college', 'vidyalaya', 'vidyalayam', 'madhya maha', 'university', 'academy',
+            'crash', 'accident', 'landslide', 'bombing', 'massacre', 'attack', 'murder', 'riot',
+            'hospital', 'clinic', 'medical', 'electoral', 'constituency', 'polling',
+            'secretariat', 'pradeshiya', 'municipality', 'urban council', 'prison',
+            'newspaper', 'radio', 'television', 'stadium', 'ground', 'slaf ', 'air base',
+            'army camp', 'census', 'postal code', 'area code', 'bank of ceylon', 'company'
+        ];
+
+        const WIKI_ALLOW_KEYWORDS = [
+            'waterfall', 'falls', 'temple', 'vihara', 'devalaya', 'kovil', 'church', 'mosque',
+            'monastery', 'bridge', 'arch', 'viaduct', 'viewpoint', 'lookout', 'peak', 'rock',
+            'mountain', 'hill', 'gap', 'pass', 'tea estate', 'tea factory', 'botanical', 'garden',
+            'national park', 'forest', 'sanctuary', 'reserve', 'lake', 'reservoir', 'dam',
+            'fort', 'palace', 'ruins', 'archaeological', 'cave', 'museum', 'lighthouse',
+            'beach', 'bay', 'island', 'bungalow', 'country house', 'heritage', 'stupa', 'dagoba',
+            'loop', 'railway station'
+        ];
+
+        async function fetchWikipediaAttractionsAlongRoute(polyline, totalRouteKm) {
+            if (!polyline || polyline.length === 0) return [];
+            const numSamples = totalRouteKm < 45 ? 3 : totalRouteKm < 120 ? 4 : 6;
+            const samplePts = [];
+            for (let s = 0; s < numSamples; s++) {
+                const frac = 0.08 + (0.84 * (s / Math.max(1, numSamples - 1)));
+                const idx = Math.min(polyline.length - 1, Math.floor(frac * (polyline.length - 1)));
+                samplePts.push(polyline[idx]);
+            }
+
+            const pageMap = new Map();
+            await Promise.all(samplePts.map(async (pt) => {
+                try {
+                    const url = `https://en.wikipedia.org/w/api.php?action=query&generator=geosearch&ggscoord=${pt[0]}|${pt[1]}&ggsradius=9000&ggslimit=22&prop=description|pageimages|coordinates&piprop=thumbnail&pithumbsize=300&format=json&origin=*`;
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 5000);
+                    const res = await fetch(url, { signal: controller.signal });
+                    clearTimeout(timer);
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    const pages = (data && data.query && data.query.pages) ? Object.values(data.query.pages) : [];
+                    pages.forEach(p => {
+                        if (p && p.pageid && !pageMap.has(p.pageid)) {
+                            pageMap.set(p.pageid, p);
+                        }
+                    });
+                } catch (e) {
+                    // Continue gracefully if one sample times out
+                }
+            }));
+
+            const filtered = [];
+            pageMap.forEach(p => {
+                const title = (p.title || '').trim();
+                const desc = (p.description || '').trim();
+                const coordsArr = p.coordinates;
+                if (!title || !coordsArr || !coordsArr[0]) return;
+                const pt = [coordsArr[0].lat, coordsArr[0].lon];
+                const combinedLower = (title + ' ' + desc).toLowerCase();
+
+                if (WIKI_BLOCK_KEYWORDS.some(bk => combinedLower.includes(bk))) return;
+                if (!WIKI_ALLOW_KEYWORDS.some(ak => combinedLower.includes(ak))) return;
+
+                filtered.push({
+                    name: title.replace(/, Sri Lanka$/i, ''),
+                    type: desc || 'Tourist Attraction',
+                    coords: pt,
+                    icon: classifyAttractionIcon(combinedLower),
+                    thumb: (p.thumbnail && p.thumbnail.source) ? p.thumbnail.source : null,
+                    desc: desc ? `${desc}. Accessible en-route — turn off from the main highway to explore.` : 'Scenic Sri Lankan landmark discovered along this driving route.',
+                    source: 'wikipedia'
                 });
             });
 
-            // Sort en-route attractions strictly in driving sequence (origin to destination)
-            enRouteSpots.sort((a, b) => a.polyIdx - b.polyIdx);
+            return filtered;
+        }
 
-            return enRouteSpots.slice(0, 6);
+        async function fetchOverpassScenicQuick(polyline) {
+            if (!polyline || polyline.length < 2) return [];
+            let minLat = 90, maxLat = -90, minLng = 180, maxLng = -180;
+            for (let i = 0; i < polyline.length; i += Math.max(1, Math.floor(polyline.length / 40))) {
+                const p = polyline[i];
+                if (p[0] < minLat) minLat = p[0];
+                if (p[0] > maxLat) maxLat = p[0];
+                if (p[1] < minLng) minLng = p[1];
+                if (p[1] > maxLng) maxLng = p[1];
+            }
+            const pad = 0.08; // ~9km box padding
+            const bbox = `${(minLat - pad).toFixed(4)},${(minLng - pad).toFixed(4)},${(maxLat + pad).toFixed(4)},${(maxLng + pad).toFixed(4)}`;
+            const q = `[out:json][timeout:4];(node["waterway"="waterfall"]["name"](${bbox});node["tourism"="viewpoint"]["name"](${bbox}););out 25;`;
+            try {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 3500);
+                const res = await fetch(`https://overpass-api.de/api/interpreter?data=${encodeURIComponent(q)}`, { signal: controller.signal });
+                clearTimeout(timer);
+                if (!res.ok) return [];
+                const data = await res.json();
+                return (data.elements || []).map(el => {
+                    const tags = el.tags || {};
+                    const name = tags['name:en'] || tags.name;
+                    if (!name) return null;
+                    const isWaterfall = (tags.waterway === 'waterfall');
+                    return {
+                        name: name,
+                        type: isWaterfall ? 'Waterfall Cascade' : 'Scenic Viewpoint',
+                        coords: [el.lat, el.lon],
+                        icon: isWaterfall ? '💦' : '🔭',
+                        desc: isWaterfall ? 'Natural waterfall located off this route corridor.' : 'Panoramic roadside viewpoint along your journey.',
+                        source: 'overpass'
+                    };
+                }).filter(Boolean);
+            } catch (e) {
+                return [];
+            }
+        }
+
+        async function discoverAllAttractionsForRoute(polyline, totalRouteKm, fromVal, toVal) {
+            const MAX_DETOUR_KM = 12.0; // Include roadside stops + turn-off destinations up to 12 km inside from the route
+            const polyLen = polyline.length;
+            const normFrom = normalizePlaceName(fromVal || '');
+            const normTo = normalizePlaceName(toVal || '');
+
+            function evaluateCandidate(cand, maxDistKm) {
+                if (!cand || !cand.coords) return null;
+                const normCand = normalizePlaceName(cand.name);
+                // Exclude bare Start/End town markers themselves if right on the endpoint
+                if ((normCand === normFrom || normCand === normTo) &&
+                    (haversineKm(cand.coords, polyline[0]) < 1.2 || haversineKm(cand.coords, polyline[polyLen - 1]) < 1.2)) {
+                    return null;
+                }
+
+                const res = pointDistanceAndIndexToPolyline(cand.coords, polyline);
+                if (res.dist > maxDistKm) return null;
+                if (!isForwardAlongCorridor(cand.coords, polyline, res.idx, res.dist)) return null;
+
+                const progressFrac = polyLen > 1 ? (res.idx / (polyLen - 1)) : 0;
+                const kmMark = totalRouteKm ? Math.round(totalRouteKm * progressFrac) : Math.round(res.idx * 0.1);
+                const distRounded = Math.round(res.dist * 10) / 10;
+                const isOnMainRoad = distRounded <= 0.6;
+                const turnOffBadge = isOnMainRoad
+                    ? `🛣️ On Route (Km ${kmMark})`
+                    : `↪️ +${distRounded.toFixed(1)} km inside (Km ${kmMark})`;
+
+                return {
+                    ...cand,
+                    polyIdx: res.idx,
+                    turnOffCoords: polyline[res.idx],
+                    distOffRoad: distRounded,
+                    kmAlongRoute: kmMark,
+                    turnOffBadge: turnOffBadge,
+                    km: `Km ${kmMark}`,
+                    time: isOnMainRoad ? 'Main Road' : `+${distRounded.toFixed(1)} km turn-off`
+                };
+            }
+
+            // 1. Collect Curated Spots along this forward route
+            const collected = [];
+            Object.values(SRI_LANKA_REGIONS_DATA).forEach(reg => {
+                if (!reg.spots) return;
+                reg.spots.forEach(sp => {
+                    const item = evaluateCandidate({
+                        name: sp.name,
+                        type: sp.type || 'Scenic Attraction',
+                        coords: sp.coords,
+                        icon: sp.icon || '📍',
+                        thumb: SPOT_IMAGE_LOOKUP[sp.name] || null,
+                        desc: SPOT_DESC_LOOKUP[sp.name] || sp.desc || `Scenic destination along this route in ${reg.title.replace(/^[^\s]+\s*/, '')}.`,
+                        source: 'curated'
+                    }, MAX_DETOUR_KM);
+                    if (item) collected.push(item);
+                });
+            });
+
+            // 2. Fetch Live Filtered Wikipedia + Fast Overpass Waterfalls/Viewpoints in parallel
+            const [wikiList, overpassList] = await Promise.all([
+                fetchWikipediaAttractionsAlongRoute(polyline, totalRouteKm),
+                fetchOverpassScenicQuick(polyline)
+            ]);
+
+            function mergeLiveItem(liveCand, limitKm) {
+                const evaluated = evaluateCandidate(liveCand, limitKm);
+                if (!evaluated) return;
+
+                const normNew = normalizePlaceName(evaluated.name);
+                // Deduplicate against existing stops within 1.2 km or matching name
+                const duplicate = collected.find(ex => {
+                    const normEx = normalizePlaceName(ex.name);
+                    if (normEx === normNew || (normNew.length > 5 && (normEx.includes(normNew) || normNew.includes(normEx)))) return true;
+                    if (haversineKm(ex.coords, evaluated.coords) < 1.2) return true;
+                    return false;
+                });
+
+                if (duplicate) {
+                    if (!duplicate.thumb && evaluated.thumb) duplicate.thumb = evaluated.thumb;
+                    return;
+                }
+                collected.push(evaluated);
+            }
+
+            wikiList.forEach(w => mergeLiveItem(w, MAX_DETOUR_KM));
+            overpassList.forEach(o => mergeLiveItem(o, 8.0));
+
+            // Sort strictly in forward driving order from Start -> End
+            collected.sort((a, b) => a.polyIdx - b.polyIdx);
+
+            const maxStops = totalRouteKm > 150 ? 15 : 12;
+            return collected.slice(0, maxStops);
         }
 
         async function calculateCustomRoadTrip() {
-            const fromVal = (document.getElementById('tripFromInput') || {}).value || '';
-            const toVal = (document.getElementById('tripToInput') || {}).value || '';
+            const fromInp = document.getElementById('tripFromInput');
+            const toInp = document.getElementById('tripToInput');
+            const fromVal = (fromInp || {}).value || '';
+            const toVal = (toInp || {}).value || '';
 
             if (!fromVal.trim() || !toVal.trim()) {
                 showMapToast('⚠️ Please enter both Starting Location and Destination');
@@ -4089,35 +4532,37 @@
                 const fLow = fromVal.toLowerCase();
                 const tLow = toVal.toLowerCase();
 
-                // 1. Check for Pre-Curated Iconic Corridors
-                if ((fLow.includes('kandy') && tLow.includes('ella')) || (fLow.includes('ella') && tLow.includes('kandy'))) {
+                // 1. Check for Pre-Curated Iconic Corridors (Exact Forward Direction)
+                if (fLow.includes('kandy') && tLow.includes('ella')) {
                     selectCorridor('kandy_ella', 0);
                     showMapToast('Loaded 3 Alternative Passes for Kandy ➔ Ella!');
                     return;
                 }
-                if ((fLow.includes('colombo') && tLow.includes('galle')) || (fLow.includes('galle') && tLow.includes('colombo'))) {
+                if (fLow.includes('colombo') && tLow.includes('galle')) {
                     selectCorridor('colombo_galle', 0);
                     showMapToast('Loaded Southern Highway & Coastal Passes for Colombo ➔ Galle!');
                     return;
                 }
-                if ((fLow.includes('colombo') && tLow.includes('sigiriya')) || (fLow.includes('sigiriya') && tLow.includes('colombo'))) {
+                if (fLow.includes('colombo') && tLow.includes('sigiriya')) {
                     selectCorridor('colombo_sigiriya', 0);
                     showMapToast('Loaded Cultural Triangle Passes for Colombo ➔ Sigiriya!');
                     return;
                 }
-                if ((fLow.includes('ella') && tLow.includes('yala')) || (fLow.includes('yala') && tLow.includes('ella'))) {
+                if (fLow.includes('ella') && tLow.includes('yala')) {
                     selectCorridor('ella_yala', 0);
                     showMapToast('Loaded Safari Corridor for Ella ➔ Yala!');
                     return;
                 }
 
-                // 2. Custom Location Calculation via Real Road Routing & Alternative Passes
-                showMapToast(`Finding scenic passes from ${fromVal} to ${toVal}...`);
-                const fromCoords = await resolveLocationCoords(fromVal);
-                const toCoords = await resolveLocationCoords(toVal);
+                // 2. Real Road Routing + Live En-Route & Side-Detour Attractions Discovery
+                showMapToast(`🔍 Finding route & places from ${fromVal} to ${toVal}...`);
+                const [fromCoords, toCoords] = await Promise.all([
+                    resolveLocationCoords(fromVal, fromInp),
+                    resolveLocationCoords(toVal, toInp)
+                ]);
 
                 if (!fromCoords || !toCoords) {
-                    showMapToast('Could not resolve coordinates. Try selecting from suggestions or standard town names.');
+                    showMapToast('⚠️ Could not find one of the locations. Please pick from the suggestions.');
                     return;
                 }
 
@@ -4131,17 +4576,21 @@
                 }
 
                 const totalRoutesFound = data.routes.length;
-                const dynamicRoutes = data.routes.slice(0, 3).map((r, idx) => {
+                const rawRoutes = data.routes.slice(0, 3);
+
+                // Discover all en-route & side-detour attractions for each discovered route in parallel
+                const dynamicRoutes = await Promise.all(rawRoutes.map(async (r, idx) => {
                     const latLngs = r.geometry.coordinates.map(c => [c[1], c[0]]);
-                    const distanceKm = Math.round(r.distance / 1000);
+                    const distanceKm = Math.max(1, Math.round(r.distance / 1000));
                     const hours = Math.floor(r.duration / 3600);
                     const mins = Math.round((r.duration % 3600) / 60);
                     const durationStr = hours > 0 ? `${hours}h ${mins}m` : `${mins} mins`;
 
-                    // Detect en-route attractions strictly along this road (5.5 km threshold)
-                    const enRouteStops = findEnRouteAttractionsForPolyline(latLngs, 5.5, distanceKm);
+                    const enRouteStops = await discoverAllAttractionsForRoute(latLngs, distanceKm, fromVal, toVal);
 
-                    const roadSummary = (r.legs && r.legs[0] && r.legs[0].summary && r.legs[0].summary.trim()) ? `Via ${r.legs[0].summary}` : (idx === 0 ? 'Primary Driving Highway' : idx === 1 ? 'Alternative Scenic Pass' : 'Valley Nature Pass');
+                    const roadSummary = (r.legs && r.legs[0] && r.legs[0].summary && r.legs[0].summary.trim())
+                        ? `Via ${r.legs[0].summary}`
+                        : (idx === 0 ? 'Primary Driving Highway' : idx === 1 ? 'Alternative Scenic Pass' : 'Valley Nature Pass');
 
                     let badgeText = `⭐ Direct Route (${durationStr})`;
                     if (totalRoutesFound > 1) {
@@ -4151,7 +4600,7 @@
                     return {
                         id: `custom_route_${idx}`,
                         name: (totalRoutesFound === 1) ? `🌿 ${roadSummary}` : `Route ${idx + 1}: ${roadSummary}`,
-                        desc: (idx === 0) ? `Main highway corridor with smooth driving flow.` : `Scenic secondary mountain pass passing rural villages and nature.`,
+                        desc: (idx === 0) ? `Includes roadside landmarks & turn-off attractions along your drive.` : `Alternative scenic corridor with unique stops along the way.`,
                         badge: badgeText,
                         distanceKm: distanceKm,
                         durationStr: durationStr,
@@ -4159,7 +4608,7 @@
                         waypoints: latLngs,
                         stops: enRouteStops
                     };
-                });
+                }));
 
                 const dynamicCorridor = {
                     title: `${fromVal} ➔ ${toVal}`,
@@ -4172,10 +4621,11 @@
                 SCENIC_CORRIDORS['custom_active'] = dynamicCorridor;
                 selectCorridor('custom_active', 0);
 
+                const totalStopsShown = dynamicRoutes[0] ? dynamicRoutes[0].stops.length : 0;
                 if (totalRoutesFound === 1) {
-                    showMapToast(`✓ Loaded direct route (${dynamicRoutes[0].distanceKm} km) with en-route attractions!`);
+                    showMapToast(`✓ Found route (${dynamicRoutes[0].distanceKm} km) with ${totalStopsShown} attractions along the way!`);
                 } else {
-                    showMapToast(`✓ Generated ${dynamicRoutes.length} route passes from ${fromVal} to ${toVal}!`);
+                    showMapToast(`✓ Found ${dynamicRoutes.length} routes from ${fromVal} to ${toVal}!`);
                 }
 
             } catch (err) {
