@@ -163,6 +163,22 @@
             transition: transform 0.2s ease, background 0.2s ease;
         }
 
+        /* ROAD TRIP STOP PINS — Compact numbered dots when zoomed out, full pill on hover or zoom-in */
+        .zoom-compact .roadtrip-stop-pin .rt-pin-text {
+            display: none !important;
+        }
+        .zoom-compact .roadtrip-stop-pin .rt-pin-pill {
+            padding: 2px !important;
+        }
+        .roadtrip-stop-pin:hover .rt-pin-text,
+        .zoom-detailed .roadtrip-stop-pin .rt-pin-text {
+            display: inline-flex !important;
+        }
+        .roadtrip-stop-pin:hover .rt-pin-pill,
+        .zoom-detailed .roadtrip-stop-pin .rt-pin-pill {
+            padding: 3px 8px !important;
+        }
+
         /* HOVER INTERACTIVITY (Even when zoomed out): Orb scales & name pops up in bright orange */
         .game-badge-wrapper:hover .game-pin-label {
             display: inline-block !important;
@@ -3803,17 +3819,19 @@
                         className: 'roadtrip-stop-pin',
                         html: `
                         <div style="cursor:pointer;display:flex;flex-direction:column;align-items:center;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'">
-                            <div style="background:#ffffff;border:2.5px solid ${badgeColor};color:#0f172a;border-radius:9999px;padding:3px 8px;font-size:10px;font-weight:900;box-shadow:0 4px 12px rgba(0,0,0,0.25);white-space:nowrap;display:flex;align-items:center;gap:4px;">
-                                <span style="background:${badgeColor};color:#fff;border-radius:9999px;width:15px;height:15px;display:flex;align-items:center;justify-content:center;font-size:9px;">${sIdx + 1}</span>
-                                <span>${stop.icon}</span>
-                                <span>${stop.name}</span>
-                                ${detourTag}
+                            <div class="rt-pin-pill" style="background:#ffffff;border:2.5px solid ${badgeColor};color:#0f172a;border-radius:9999px;padding:3px 8px;font-size:10px;font-weight:900;box-shadow:0 4px 12px rgba(0,0,0,0.25);white-space:nowrap;display:flex;align-items:center;gap:4px;">
+                                <span style="background:${badgeColor};color:#fff;border-radius:9999px;width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0;">${sIdx + 1}</span>
+                                <span class="rt-pin-text" style="align-items:center;gap:4px;">
+                                    <span>${stop.icon}</span>
+                                    <span>${stop.name}</span>
+                                    ${detourTag}
+                                </span>
                             </div>
-                            <div style="width:2px;height:6px;background:${badgeColor};"></div>
-                            <div style="width:6px;height:6px;border-radius:9999px;background:${badgeColor};box-shadow:0 0 6px ${badgeColor};"></div>
+                            <div style="width:2px;height:5px;background:${badgeColor};"></div>
+                            <div style="width:5px;height:5px;border-radius:9999px;background:${badgeColor};box-shadow:0 0 6px ${badgeColor};"></div>
                         </div>`,
                         iconSize: [0, 0],
-                        iconAnchor: [35, 30]
+                        iconAnchor: [11, 28]
                     });
 
                     const stopMarker = L.marker(stop.coords, { icon: stopIcon }).addTo(leafletMapInstance);
@@ -4259,24 +4277,36 @@
         }
 
         function isForwardAlongCorridor(pt, poly, bestIdx, distKm) {
-            if (!poly || poly.length < 4) return true;
-            // Reject places snapping to index 0 (Start) that lie BEHIND the starting travel vector
-            if (bestIdx <= 1) {
+            if (!poly || poly.length < 6) return true;
+            const len = poly.length;
+
+            // 1. Strict Start & End cap exclusion:
+            // If closest point on the route is literally the Start vertex or End vertex (>0.8 km away),
+            // the spot is off the ends (behind Start or beyond End), NOT a turn-off along the drive!
+            const startCap = Math.min(4, Math.floor(len * 0.02));
+            const endCap = Math.max(len - 5, Math.ceil(len * 0.98));
+            if ((bestIdx <= startCap || bestIdx >= endCap) && distKm > 0.8) {
+                return false;
+            }
+
+            // 2. Macro direction check near Start (first 8% of route) & End (last 8% of route)
+            const earlyZone = Math.max(6, Math.floor(len * 0.06));
+            if (bestIdx <= earlyZone) {
                 const s = poly[0];
-                const nxt = poly[Math.min(10, poly.length - 1)];
+                const nxt = poly[Math.min(Math.max(15, Math.floor(len * 0.08)), len - 1)];
                 const vRoute = [nxt[0] - s[0], nxt[1] - s[1]];
                 const vPt = [pt[0] - s[0], pt[1] - s[1]];
                 const dot = vRoute[0] * vPt[0] + vRoute[1] * vPt[1];
-                if (dot < 0 && distKm > 1.8) return false;
+                if (dot <= 0 && distKm > 0.8) return false;
             }
-            // Reject places snapping to the final point (End) that lie BEYOND the destination vector
-            if (bestIdx >= poly.length - 2) {
-                const e = poly[poly.length - 1];
-                const prv = poly[Math.max(0, poly.length - 11)];
+            const lateZone = Math.min(len - 7, Math.ceil(len * 0.94));
+            if (bestIdx >= lateZone) {
+                const e = poly[len - 1];
+                const prv = poly[Math.max(0, Math.floor(len * 0.92))];
                 const vRoute = [e[0] - prv[0], e[1] - prv[1]];
                 const vPt = [pt[0] - e[0], pt[1] - e[1]];
                 const dot = vRoute[0] * vPt[0] + vRoute[1] * vPt[1];
-                if (dot > 0 && distKm > 1.8) return false;
+                if (dot >= 0 && distKm > 0.8) return false;
             }
             return true;
         }
@@ -4508,7 +4538,39 @@
             collected.sort((a, b) => a.polyIdx - b.polyIdx);
 
             const maxStops = totalRouteKm > 150 ? 15 : 12;
-            return collected.slice(0, maxStops);
+            const candidates = collected.slice(0, maxStops + 4);
+
+            // 3. Enrich turn-off detours with REAL OSRM driving road distance & travel time
+            await Promise.all(candidates.map(async (stop) => {
+                if (!stop.turnOffCoords || stop.distOffRoad <= 0.4) return;
+                try {
+                    const dUrl = `https://router.project-osrm.org/route/v1/driving/${stop.turnOffCoords[1]},${stop.turnOffCoords[0]};${stop.coords[1]},${stop.coords[0]}?overview=false`;
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 3000);
+                    const dRes = await fetch(dUrl, { signal: controller.signal });
+                    clearTimeout(timer);
+                    if (!dRes.ok) return;
+                    const dData = await dRes.json();
+                    if (dData && dData.routes && dData.routes[0]) {
+                        const roadKm = Math.round((dData.routes[0].distance / 1000) * 10) / 10;
+                        const roadMins = Math.max(1, Math.round(dData.routes[0].duration / 60));
+                        stop.distOffRoad = roadKm;
+                        if (roadKm <= 0.6) {
+                            stop.turnOffBadge = `🛣️ On Route (Km ${stop.kmAlongRoute})`;
+                            stop.time = 'Main Road';
+                        } else {
+                            stop.turnOffBadge = `↪️ +${roadKm.toFixed(1)} km drive (${roadMins}m) • Km ${stop.kmAlongRoute}`;
+                            stop.time = `${roadMins} min turn-off`;
+                        }
+                    }
+                } catch (e) {
+                    // Keep straight-line estimate if OSRM times out
+                }
+            }));
+
+            // Filter out impractical cliff/mountain-blocked detours whose actual road drive exceeds 18 km
+            const finalStops = candidates.filter(s => s.distOffRoad <= 18.0);
+            return finalStops.slice(0, maxStops);
         }
 
         async function calculateCustomRoadTrip() {
