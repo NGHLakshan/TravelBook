@@ -4569,14 +4569,41 @@
                     if (!dRes.ok) return;
                     const dData = await dRes.json();
                     if (dData && dData.routes && dData.routes[0]) {
-                        const roadKm = Math.round((dData.routes[0].distance / 1000) * 10) / 10;
-                        const roadMins = Math.max(1, Math.round(dData.routes[0].duration / 60));
+                        let roadKm = Math.round((dData.routes[0].distance / 1000) * 10) / 10;
+                        let roadMins = Math.max(1, Math.round(dData.routes[0].duration / 60));
+
                         if (dData.routes[0].geometry && dData.routes[0].geometry.coordinates) {
-                            stop.detourWaypoints = dData.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
-                            if (stop.detourWaypoints.length > 0) {
-                                stop.turnOffCoords = stop.detourWaypoints[0];
+                            let rawDetour = dData.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
+
+                            // Trim any overlapping prefix that still runs on the main blue highway
+                            let lastOnMainIdx = 0;
+                            for (let k = 0; k < rawDetour.length; k++) {
+                                if (pointDistanceAndIndexToPolyline(rawDetour[k], polyline).dist <= 0.15) {
+                                    lastOnMainIdx = k;
+                                }
+                            }
+                            if (lastOnMainIdx > 0 && lastOnMainIdx < rawDetour.length - 1) {
+                                rawDetour = rawDetour.slice(lastOnMainIdx);
+                                let trimmedKm = 0;
+                                for (let k = 1; k < rawDetour.length; k++) {
+                                    trimmedKm += haversineKm(rawDetour[k - 1], rawDetour[k]);
+                                }
+                                const origKm = Math.max(0.1, dData.routes[0].distance / 1000);
+                                roadKm = Math.round(trimmedKm * 10) / 10;
+                                roadMins = Math.max(1, Math.round((dData.routes[0].duration / 60) * (trimmedKm / origKm)));
+                            }
+
+                            stop.detourWaypoints = rawDetour;
+                            if (rawDetour.length > 0) {
+                                stop.turnOffCoords = rawDetour[0];
+                                const trueJunction = pointDistanceAndIndexToPolyline(rawDetour[0], polyline);
+                                stop.polyIdx = trueJunction.idx;
+                                stop.kmAlongRoute = totalRouteKm
+                                    ? Math.round(totalRouteKm * (polyLen > 1 ? (trueJunction.idx / (polyLen - 1)) : 0))
+                                    : stop.kmAlongRoute;
                             }
                         }
+
                         stop.distOffRoad = roadKm;
                         if (roadKm <= 0.6) {
                             stop.turnOffBadge = `🛣️ On Route (Km ${stop.kmAlongRoute})`;
@@ -4593,6 +4620,7 @@
 
             // Filter out impractical cliff/mountain-blocked detours whose actual road drive exceeds 18 km
             const finalStops = candidates.filter(s => s.distOffRoad <= 18.0);
+            finalStops.sort((a, b) => a.polyIdx - b.polyIdx);
             return finalStops.slice(0, maxStops);
         }
 
