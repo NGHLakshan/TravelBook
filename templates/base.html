@@ -4592,6 +4592,8 @@
                                 roadKm = Math.round(trimmedKm * 10) / 10;
                                 roadMins = Math.max(1, Math.round((dData.routes[0].duration / 60) * (trimmedKm / origKm)));
                             }
+                            // Apply realistic Sri Lankan local/mountain road speed factor
+                            roadMins = Math.max(2, Math.round(roadMins * 1.45));
 
                             stop.detourWaypoints = rawDetour;
                             if (rawDetour.length > 0) {
@@ -4766,18 +4768,43 @@
                 rawRoutes.sort((a, b) => a.osrm.duration - b.osrm.duration);
                 const totalRoutesFound = rawRoutes.length;
 
+                function estimateSriLankaDriveTime(distanceKm, osrmDurationSec, waypoints, legSummary) {
+                    const summaryLow = (legSummary || '').toLowerCase();
+                    if (summaryLow.includes('expressway') || /\be0[1-4]\b/.test(summaryLow)) {
+                        const sec = Math.max(osrmDurationSec * 1.15, (distanceKm / 78) * 3600);
+                        return sec;
+                    }
+                    // Check if route passes through Sri Lanka Central Highlands (6.65..7.38 N, 80.40..81.20 E)
+                    let hillPts = 0, totalSampled = 0;
+                    const step = Math.max(1, Math.floor(waypoints.length / 40));
+                    for (let i = 0; i < waypoints.length; i += step) {
+                        const [la, lo] = waypoints[i];
+                        totalSampled++;
+                        if (la >= 6.65 && la <= 7.38 && lo >= 80.40 && lo <= 81.20) hillPts++;
+                    }
+                    const hillRatio = totalSampled > 0 ? (hillPts / totalSampled) : 0;
+                    if (hillRatio >= 0.30) {
+                        // Hill country winding roads: ~30 km/h real Sri Lankan average
+                        return Math.max(osrmDurationSec * 1.55, (distanceKm / 30) * 3600);
+                    }
+                    // Normal Sri Lankan A/B highways: ~40 km/h real average
+                    return Math.max(osrmDurationSec * 1.35, (distanceKm / 40) * 3600);
+                }
+
                 // Discover all en-route & side-detour attractions for each discovered route in parallel
                 const dynamicRoutes = await Promise.all(rawRoutes.map(async (item, idx) => {
                     const r = item.osrm;
                     const latLngs = r.geometry.coordinates.map(c => [c[1], c[0]]);
                     const distanceKm = Math.max(1, Math.round(r.distance / 1000));
-                    const hours = Math.floor(r.duration / 3600);
-                    const mins = Math.round((r.duration % 3600) / 60);
-                    const durationStr = hours > 0 ? `${hours}h ${mins}m` : `${mins} mins`;
+                    const legSummary = (r.legs && r.legs[0] && r.legs[0].summary && r.legs[0].summary.trim()) ? r.legs[0].summary : '';
+                    const estSec = estimateSriLankaDriveTime(distanceKm, r.duration, latLngs, legSummary);
+                    const totalMins = Math.round(estSec / 60);
+                    const hours = Math.floor(totalMins / 60);
+                    const mins = totalMins % 60;
+                    const durationStr = hours > 0 ? `~${hours}h ${mins}m` : `~${mins} mins`;
 
                     const enRouteStops = await discoverAllAttractionsForRoute(latLngs, distanceKm, fromVal, toVal);
 
-                    const legSummary = (r.legs && r.legs[0] && r.legs[0].summary && r.legs[0].summary.trim()) ? r.legs[0].summary : '';
                     const roadLabel = item.viaName
                         ? `Via ${item.viaName}`
                         : (legSummary ? `Via ${legSummary}` : (idx === 0 ? 'Primary Main Highway' : idx === 1 ? 'Alternative Scenic Highway' : 'Secondary Valley Highway'));
