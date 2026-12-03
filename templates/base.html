@@ -1586,7 +1586,7 @@
                 mapEl.classList.remove('zoom-detailed');
 
                 // Auto-clear zone spots ONLY when user manually zooms all the way out (zoom <= 7.6)
-                if (!isZoomingToTarget && activeZoneKey !== 'all' && currentZoom <= 7.6) {
+                if (currentExplorerMode !== 'roadtrip' && !isZoomingToTarget && activeZoneKey !== 'all' && currentZoom <= 7.6) {
                     clearSpotMarkers();
                     activeZoneKey = 'all';
                     updateZoomPillsUI('all');
@@ -1864,12 +1864,12 @@
             });
         }
 
-        // Hide overview landmark orbs in the active zone so they don't clash/overlap with spot pins
+        // Hide overview landmark orbs in the active zone (or all orbs in roadtrip mode)
         function setLandmarksVisibilityForZone(activeZone) {
             landmarkMarkers.forEach(function (item) {
                 if (!item || !item.marker) return;
                 const el = item.marker.getElement();
-                if (activeZone && item.zone === activeZone) {
+                if (activeZone === '__all__' || (activeZone && item.zone === activeZone)) {
                     item.marker.setOpacity(0);
                     if (el) el.style.display = 'none';
                 } else {
@@ -3571,8 +3571,10 @@
                 // Re-render zone spot pins for tourist exploration
                 if (currentSelectedRegion) {
                     renderZoneSpotMarkers(currentSelectedRegion);
+                    setLandmarksVisibilityForZone(currentSelectedRegion.id || null);
                 } else {
                     renderZoneSpotMarkers(SRI_LANKA_REGIONS_DATA.ella_nuwara_eliya);
+                    setLandmarksVisibilityForZone(null);
                 }
 
                 if (currentSelectedSpot && destSidebar) {
@@ -3588,8 +3590,9 @@
                 if (destSidebar) destSidebar.style.display = 'none';
                 if (roadTripSidebar) roadTripSidebar.style.display = 'flex';
 
-                // Hide general tourist spots so ONLY the en-route road trip stops are shown!
+                // Hide ALL general tourist spots & zone orbs so ONLY road-trip routes & stops appear!
                 clearSpotMarkers();
+                setLandmarksVisibilityForZone('__all__');
 
                 const emptyState = document.getElementById('roadTripEmptyState');
                 const resultsBox = document.getElementById('roadTripResultsContainer');
@@ -3794,15 +3797,29 @@
                 activeRoute.stops.forEach((stop, sIdx) => {
                     const isDetour = (typeof stop.distOffRoad === 'number' && stop.distOffRoad > 0.6 && stop.turnOffCoords);
                     if (isDetour) {
-                        const detourLine = L.polyline([stop.turnOffCoords, stop.coords], {
+                        const detourCoords = (stop.detourWaypoints && stop.detourWaypoints.length > 1)
+                            ? stop.detourWaypoints
+                            : [stop.turnOffCoords, stop.coords];
+
+                        const detourCasing = L.polyline(detourCoords, {
+                            color: '#9a3412',
+                            weight: 5.5,
+                            opacity: 0.75,
+                            lineCap: 'round',
+                            lineJoin: 'round'
+                        }).addTo(leafletMapInstance);
+                        roadTripLayers.push(detourCasing);
+
+                        const detourLine = L.polyline(detourCoords, {
                             color: '#f97316',
-                            weight: 2.5,
-                            opacity: 0.85,
-                            dashArray: '4, 5'
+                            weight: 3.5,
+                            opacity: 0.98,
+                            lineCap: 'round',
+                            lineJoin: 'round'
                         }).addTo(leafletMapInstance);
                         roadTripLayers.push(detourLine);
 
-                        const junctionDot = L.circleMarker(stop.turnOffCoords, {
+                        const junctionDot = L.circleMarker(detourCoords[0], {
                             radius: 4,
                             color: '#ffffff',
                             weight: 1.5,
@@ -4540,13 +4557,13 @@
             const maxStops = totalRouteKm > 150 ? 15 : 12;
             const candidates = collected.slice(0, maxStops + 4);
 
-            // 3. Enrich turn-off detours with REAL OSRM driving road distance & travel time
+            // 3. Enrich turn-off detours with REAL OSRM driving road geometry, distance & travel time
             await Promise.all(candidates.map(async (stop) => {
                 if (!stop.turnOffCoords || stop.distOffRoad <= 0.4) return;
                 try {
-                    const dUrl = `https://router.project-osrm.org/route/v1/driving/${stop.turnOffCoords[1]},${stop.turnOffCoords[0]};${stop.coords[1]},${stop.coords[0]}?overview=false`;
+                    const dUrl = `https://router.project-osrm.org/route/v1/driving/${stop.turnOffCoords[1]},${stop.turnOffCoords[0]};${stop.coords[1]},${stop.coords[0]}?overview=full&geometries=geojson`;
                     const controller = new AbortController();
-                    const timer = setTimeout(() => controller.abort(), 3000);
+                    const timer = setTimeout(() => controller.abort(), 3500);
                     const dRes = await fetch(dUrl, { signal: controller.signal });
                     clearTimeout(timer);
                     if (!dRes.ok) return;
@@ -4554,6 +4571,12 @@
                     if (dData && dData.routes && dData.routes[0]) {
                         const roadKm = Math.round((dData.routes[0].distance / 1000) * 10) / 10;
                         const roadMins = Math.max(1, Math.round(dData.routes[0].duration / 60));
+                        if (dData.routes[0].geometry && dData.routes[0].geometry.coordinates) {
+                            stop.detourWaypoints = dData.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
+                            if (stop.detourWaypoints.length > 0) {
+                                stop.turnOffCoords = stop.detourWaypoints[0];
+                            }
+                        }
                         stop.distOffRoad = roadKm;
                         if (roadKm <= 0.6) {
                             stop.turnOffBadge = `🛣️ On Route (Km ${stop.kmAlongRoute})`;
