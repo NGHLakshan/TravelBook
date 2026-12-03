@@ -3803,8 +3803,8 @@
 
                         const detourCasing = L.polyline(detourCoords, {
                             color: '#9a3412',
-                            weight: 5.5,
-                            opacity: 0.75,
+                            weight: 3.2,
+                            opacity: 0.55,
                             lineCap: 'round',
                             lineJoin: 'round'
                         }).addTo(leafletMapInstance);
@@ -3812,17 +3812,17 @@
 
                         const detourLine = L.polyline(detourCoords, {
                             color: '#f97316',
-                            weight: 3.5,
-                            opacity: 0.98,
+                            weight: 1.8,
+                            opacity: 0.95,
                             lineCap: 'round',
                             lineJoin: 'round'
                         }).addTo(leafletMapInstance);
                         roadTripLayers.push(detourLine);
 
                         const junctionDot = L.circleMarker(detourCoords[0], {
-                            radius: 4,
+                            radius: 3,
                             color: '#ffffff',
-                            weight: 1.5,
+                            weight: 1,
                             fillColor: '#f97316',
                             fillOpacity: 1
                         }).addTo(leafletMapInstance);
@@ -4651,7 +4651,7 @@
                     return;
                 }
 
-                const url = `https://router.project-osrm.org/route/v1/driving/${fromCoords[1]},${fromCoords[0]};${toCoords[1]},${toCoords[0]}?overview=full&geometries=geojson&alternatives=true`;
+                const url = `https://router.project-osrm.org/route/v1/driving/${fromCoords[1]},${fromCoords[0]};${toCoords[1]},${toCoords[0]}?overview=full&geometries=geojson&alternatives=3`;
                 const res = await fetch(url);
                 if (!res.ok) throw new Error('OSRM routing failed');
                 const data = await res.json();
@@ -4660,11 +4660,87 @@
                     throw new Error('No driving route found');
                 }
 
-                const totalRoutesFound = data.routes.length;
-                const rawRoutes = data.routes.slice(0, 3);
+                let rawRoutes = data.routes.slice(0, 3).map(r => ({ osrm: r, viaName: '' }));
+                const primaryOsrm = rawRoutes[0].osrm;
+                const primaryDistKm = primaryOsrm.distance / 1000;
+
+                // If trip >= 40km and OSRM returned < 3 routes, probe genuine alternative main highway hubs on left/right flanks
+                if (rawRoutes.length < 3 && primaryDistKm >= 40) {
+                    const primaryPoly = primaryOsrm.geometry.coordinates.map(c => [c[1], c[0]]);
+                    const dx = toCoords[0] - fromCoords[0];
+                    const dy = toCoords[1] - fromCoords[1];
+                    const lenSq = dx * dx + dy * dy;
+                    const maxSideKm = Math.max(48, primaryDistKm * 0.40);
+
+                    const leftCandidates = [];
+                    const rightCandidates = [];
+
+                    SRI_LANKA_TOWNS.forEach(t => {
+                        const pt = [t.lat, t.lng];
+                        if (haversineKm(pt, fromCoords) < 15 || haversineKm(pt, toCoords) < 15) return;
+                        const tProj = lenSq > 0 ? (((t.lat - fromCoords[0]) * dx + (t.lng - fromCoords[1]) * dy) / lenSq) : 0;
+                        if (tProj < 0.22 || tProj > 0.78) return;
+
+                        const dToPrimary = pointDistanceAndIndexToPolyline(pt, primaryPoly).dist;
+                        if (dToPrimary < 18 || dToPrimary > maxSideKm) return;
+
+                        const cross = dx * (t.lng - fromCoords[1]) - dy * (t.lat - fromCoords[0]);
+                        const score = Math.abs(tProj - 0.5) * 40 + Math.abs(dToPrimary - 28);
+                        if (cross >= 0) leftCandidates.push({ town: t, score });
+                        else rightCandidates.push({ town: t, score });
+                    });
+
+                    leftCandidates.sort((a, b) => a.score - b.score);
+                    rightCandidates.sort((a, b) => a.score - b.score);
+
+                    const probeTowns = [];
+                    if (leftCandidates[0]) probeTowns.push(leftCandidates[0].town);
+                    if (rightCandidates[0]) probeTowns.push(rightCandidates[0].town);
+
+                    const viaResults = await Promise.all(probeTowns.map(async (hub) => {
+                        try {
+                            const vUrl = `https://router.project-osrm.org/route/v1/driving/${fromCoords[1]},${fromCoords[0]};${hub.lng},${hub.lat};${toCoords[1]},${toCoords[0]}?overview=full&geometries=geojson`;
+                            const vCtrl = new AbortController();
+                            const vTimer = setTimeout(() => vCtrl.abort(), 4500);
+                            const vRes = await fetch(vUrl, { signal: vCtrl.signal });
+                            clearTimeout(vTimer);
+                            if (!vRes.ok) return null;
+                            const vData = await vRes.json();
+                            if (vData && vData.routes && vData.routes[0]) {
+                                return { osrm: vData.routes[0], viaName: hub.name };
+                            }
+                        } catch (e) {}
+                        return null;
+                    }));
+
+                    viaResults.filter(Boolean).forEach(cand => {
+                        if (rawRoutes.length >= 3) return;
+                        const candKm = cand.osrm.distance / 1000;
+                        if (candKm > primaryDistKm * 1.45) return; // Skip overly long detours
+
+                        const candCoords = cand.osrm.geometry.coordinates;
+                        const midPt = candCoords[Math.floor(candCoords.length / 2)];
+                        const midLatLng = [midPt[1], midPt[0]];
+
+                        // Ensure this alternative highway is genuinely distinct from existing routes (>= 10 km apart at midpoint)
+                        const isDistinct = rawRoutes.every(existing => {
+                            const exPoly = existing.osrm.geometry.coordinates.map(c => [c[1], c[0]]);
+                            return pointDistanceAndIndexToPolyline(midLatLng, exPoly).dist >= 10;
+                        });
+
+                        if (isDistinct) {
+                            rawRoutes.push(cand);
+                        }
+                    });
+                }
+
+                // Sort routes by shortest driving time first
+                rawRoutes.sort((a, b) => a.osrm.duration - b.osrm.duration);
+                const totalRoutesFound = rawRoutes.length;
 
                 // Discover all en-route & side-detour attractions for each discovered route in parallel
-                const dynamicRoutes = await Promise.all(rawRoutes.map(async (r, idx) => {
+                const dynamicRoutes = await Promise.all(rawRoutes.map(async (item, idx) => {
+                    const r = item.osrm;
                     const latLngs = r.geometry.coordinates.map(c => [c[1], c[0]]);
                     const distanceKm = Math.max(1, Math.round(r.distance / 1000));
                     const hours = Math.floor(r.duration / 3600);
@@ -4673,19 +4749,20 @@
 
                     const enRouteStops = await discoverAllAttractionsForRoute(latLngs, distanceKm, fromVal, toVal);
 
-                    const roadSummary = (r.legs && r.legs[0] && r.legs[0].summary && r.legs[0].summary.trim())
-                        ? `Via ${r.legs[0].summary}`
-                        : (idx === 0 ? 'Primary Driving Highway' : idx === 1 ? 'Alternative Scenic Pass' : 'Valley Nature Pass');
+                    const legSummary = (r.legs && r.legs[0] && r.legs[0].summary && r.legs[0].summary.trim()) ? r.legs[0].summary : '';
+                    const roadLabel = item.viaName
+                        ? `Via ${item.viaName}`
+                        : (legSummary ? `Via ${legSummary}` : (idx === 0 ? 'Primary Main Highway' : idx === 1 ? 'Alternative Scenic Highway' : 'Secondary Valley Highway'));
 
                     let badgeText = `⭐ Direct Route (${durationStr})`;
                     if (totalRoutesFound > 1) {
-                        badgeText = (idx === 0) ? `⚡ Fastest (${durationStr})` : (idx === 1 ? `🍃 Scenic Pass (${durationStr})` : `🏞️ Nature Route (${durationStr})`);
+                        badgeText = (idx === 0) ? `⚡ Fastest (${durationStr})` : (idx === 1 ? `🍃 Alternative (${durationStr})` : `🏞️ Scenic Hwy (${durationStr})`);
                     }
 
                     return {
                         id: `custom_route_${idx}`,
-                        name: (totalRoutesFound === 1) ? `🌿 ${roadSummary}` : `Route ${idx + 1}: ${roadSummary}`,
-                        desc: (idx === 0) ? `Includes roadside landmarks & turn-off attractions along your drive.` : `Alternative scenic corridor with unique stops along the way.`,
+                        name: (totalRoutesFound === 1) ? `🌿 ${roadLabel}` : `Route ${idx + 1}: ${roadLabel}`,
+                        desc: (idx === 0) ? `Fastest main highway with roadside landmarks & turn-off attractions.` : `Alternative main road corridor passing different towns and scenery.`,
                         badge: badgeText,
                         distanceKm: distanceKm,
                         durationStr: durationStr,
