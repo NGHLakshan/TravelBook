@@ -178,6 +178,9 @@
         .zoom-detailed .roadtrip-stop-pin .rt-pin-pill {
             padding: 3px 8px !important;
         }
+        .leaflet-marker-icon.roadtrip-stop-pin:hover {
+            z-index: 9999 !important;
+        }
 
         /* HOVER INTERACTIVITY (Even when zoomed out): Orb scales & name pops up in bright orange */
         .game-badge-wrapper:hover .game-pin-label {
@@ -3851,7 +3854,7 @@
                         iconAnchor: [11, 28]
                     });
 
-                    const stopMarker = L.marker(stop.coords, { icon: stopIcon }).addTo(leafletMapInstance);
+                    const stopMarker = L.marker(stop.coords, { icon: stopIcon, riseOnHover: true }).addTo(leafletMapInstance);
                     stopMarker.on('click', function () {
                         leafletMapInstance.flyTo(stop.coords, 14.5, { duration: 1.0 });
                         showMapToast(`📍 Stop ${sIdx + 1}: ${stop.name} (${stop.turnOffBadge || stop.km})`);
