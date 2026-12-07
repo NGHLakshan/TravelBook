@@ -3718,6 +3718,38 @@
                 try { leafletMapInstance.removeLayer(layer); } catch (e) {}
             });
             roadTripLayers = [];
+            window.roadTripStopMarkers = [];
+        }
+
+        function spreadOverlappingStopPins() {
+            if (!leafletMapInstance || !window.roadTripStopMarkers || window.roadTripStopMarkers.length === 0) return;
+            const placed = [];
+            const minDistPx = 22;
+
+            window.roadTripStopMarkers.forEach(item => {
+                const el = item.marker.getElement();
+                if (!el) return;
+                const inner = el.querySelector('.rt-pin-inner');
+                if (!inner) return;
+
+                const pt = leafletMapInstance.latLngToLayerPoint(item.coords);
+                let x = pt.x, y = pt.y;
+                let offsetX = 0, offsetY = 0;
+
+                // Push slightly outward in a spiral/fan if too close to an already-placed pin
+                let attempts = 0;
+                while (attempts < 12 && placed.some(p => Math.hypot((x + offsetX) - p.x, (y + offsetY) - p.y) < minDistPx)) {
+                    attempts++;
+                    const angle = attempts * 1.15;
+                    const radius = 13 + Math.floor(attempts / 3) * 10;
+                    offsetX = Math.round(Math.cos(angle) * radius);
+                    offsetY = Math.round(Math.sin(angle) * radius);
+                }
+
+                inner.style.marginLeft = `${offsetX}px`;
+                inner.style.marginTop = `${offsetY}px`;
+                placed.push({ x: x + offsetX, y: y + offsetY });
+            });
         }
 
         function renderAlternativeRoutesOnMap(corridor, activeIdx) {
@@ -3838,7 +3870,7 @@
                     const stopIcon = L.divIcon({
                         className: 'roadtrip-stop-pin',
                         html: `
-                        <div style="cursor:pointer;display:flex;flex-direction:column;align-items:center;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'">
+                        <div class="rt-pin-inner" style="cursor:pointer;display:flex;flex-direction:column;align-items:center;transition:transform 0.2s, margin 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'">
                             <div class="rt-pin-pill" style="background:#ffffff;border:2.5px solid ${badgeColor};color:#0f172a;border-radius:9999px;padding:3px 8px;font-size:10px;font-weight:900;box-shadow:0 4px 12px rgba(0,0,0,0.25);white-space:nowrap;display:flex;align-items:center;gap:4px;">
                                 <span style="background:${badgeColor};color:#fff;border-radius:9999px;width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0;">${sIdx + 1}</span>
                                 <span class="rt-pin-text" style="align-items:center;gap:4px;">
@@ -3860,7 +3892,12 @@
                         showMapToast(`📍 Stop ${sIdx + 1}: ${stop.name} (${stop.turnOffBadge || stop.km})`);
                     });
                     roadTripLayers.push(stopMarker);
+                    if (!window.roadTripStopMarkers) window.roadTripStopMarkers = [];
+                    window.roadTripStopMarkers.push({ marker: stopMarker, coords: stop.coords });
                 });
+                setTimeout(spreadOverlappingStopPins, 60);
+                leafletMapInstance.off('zoomend', spreadOverlappingStopPins);
+                leafletMapInstance.on('zoomend', spreadOverlappingStopPins);
             }
         }
 
