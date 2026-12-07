@@ -3956,6 +3956,29 @@
                     </div>
                 </div>`;
             }).join('');
+
+            if (r.allStops && r.allStops.length > r.stops.length && !r.showingAll) {
+                container.innerHTML += `
+                <button type="button" onclick="expandAllRouteStops()"
+                    class="w-full py-2.5 px-4 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-black text-xs flex items-center justify-center gap-2 transition cursor-pointer shadow-2xs">
+                    <i class="fa-solid fa-angles-down text-[11px]"></i>
+                    <span>Show All (${r.allStops.length} Tourist Attractions)</span>
+                </button>`;
+            }
+        }
+
+        function expandAllRouteStops() {
+            const corridor = SCENIC_CORRIDORS[currentCorridorKey];
+            if (!corridor || !corridor.routes[activeAlternativeRouteIdx]) return;
+            const r = corridor.routes[activeAlternativeRouteIdx];
+            if (r.allStops && r.allStops.length > 0) {
+                r.stops = r.allStops;
+                r.showingAll = true;
+                updateRouteComparisonCards(corridor, activeAlternativeRouteIdx);
+                renderAlternativeRoutesOnMap(corridor, activeAlternativeRouteIdx);
+                renderEnRouteStops(corridor, activeAlternativeRouteIdx);
+                showMapToast(`✓ Showing all ${r.allStops.length} tourist attractions along this route!`);
+            }
         }
 
         function addEnRouteStopToTrip(stopName, passKey) {
@@ -4595,7 +4618,7 @@
             collected.sort((a, b) => a.polyIdx - b.polyIdx);
 
             const maxStops = totalRouteKm > 150 ? 15 : 12;
-            const candidates = collected.slice(0, maxStops + 4);
+            const candidates = collected.slice(0, 35);
 
             // 3. Enrich turn-off detours with REAL OSRM driving road geometry, distance & travel time
             await Promise.all(candidates.map(async (stop) => {
@@ -4663,7 +4686,10 @@
             // Filter out impractical cliff/mountain-blocked detours whose actual road drive exceeds 18 km
             const finalStops = candidates.filter(s => s.distOffRoad <= 18.0);
             finalStops.sort((a, b) => a.polyIdx - b.polyIdx);
-            return finalStops.slice(0, maxStops);
+            return {
+                stops: finalStops.slice(0, maxStops),
+                allStops: finalStops
+            };
         }
 
         async function calculateCustomRoadTrip() {
@@ -4843,7 +4869,7 @@
                     const mins = totalMins % 60;
                     const durationStr = hours > 0 ? `~${hours}h ${mins}m` : `~${mins} mins`;
 
-                    const enRouteStops = await discoverAllAttractionsForRoute(latLngs, distanceKm, fromVal, toVal);
+                    const stopDiscovery = await discoverAllAttractionsForRoute(latLngs, distanceKm, fromVal, toVal);
 
                     const roadLabel = item.viaName
                         ? `Via ${item.viaName}`
@@ -4863,7 +4889,8 @@
                         durationStr: durationStr,
                         passKey: `pass_custom_${idx}`,
                         waypoints: latLngs,
-                        stops: enRouteStops
+                        stops: stopDiscovery.stops,
+                        allStops: stopDiscovery.allStops
                     };
                 }));
 
