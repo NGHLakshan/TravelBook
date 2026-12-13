@@ -3723,32 +3723,63 @@
 
         function spreadOverlappingStopPins() {
             if (!leafletMapInstance || !window.roadTripStopMarkers || window.roadTripStopMarkers.length === 0) return;
+            const mapEl = document.getElementById('sriLankaMap');
+            const isDetailed = mapEl && mapEl.classList.contains('zoom-detailed');
             const placed = [];
-            const minDistPx = 22;
 
             window.roadTripStopMarkers.forEach(item => {
                 const el = item.marker.getElement();
                 if (!el) return;
                 const inner = el.querySelector('.rt-pin-inner');
+                const pill = el.querySelector('.rt-pin-pill');
                 if (!inner) return;
 
                 const pt = leafletMapInstance.latLngToLayerPoint(item.coords);
-                let x = pt.x, y = pt.y;
+                const w = isDetailed ? Math.max(120, (pill ? pill.offsetWidth : 150)) + 8 : 24;
+                const h = isDetailed ? Math.max(26, (pill ? pill.offsetHeight : 28)) + 6 : 24;
+
                 let offsetX = 0, offsetY = 0;
 
-                // Push slightly outward in a spiral/fan if too close to an already-placed pin
-                let attempts = 0;
-                while (attempts < 12 && placed.some(p => Math.hypot((x + offsetX) - p.x, (y + offsetY) - p.y) < minDistPx)) {
-                    attempts++;
-                    const angle = attempts * 1.15;
-                    const radius = 13 + Math.floor(attempts / 3) * 10;
-                    offsetX = Math.round(Math.cos(angle) * radius);
-                    offsetY = Math.round(Math.sin(angle) * radius);
+                function collides(ox, oy) {
+                    const cx = pt.x + ox;
+                    const cy = pt.y + oy;
+                    if (!isDetailed) {
+                        return placed.some(p => Math.hypot(cx - p.cx, cy - p.cy) < 23);
+                    }
+                    return placed.some(p =>
+                        Math.abs(cx - p.cx) < (w + p.w) / 2 &&
+                        Math.abs(cy - p.cy) < (h + p.h) / 2
+                    );
+                }
+
+                if (isDetailed) {
+                    // Try vertical/horizontal nudges so full text pills never overlap each other
+                    const candidates = [
+                        [0, 0], [0, -32], [0, 32], [-95, 0], [95, 0],
+                        [0, -64], [0, 64], [-95, -32], [95, -32], [-95, 32], [95, 32],
+                        [0, -96], [0, 96], [-140, 0], [140, 0]
+                    ];
+                    for (const [cxOff, cyOff] of candidates) {
+                        if (!collides(cxOff, cyOff)) {
+                            offsetX = cxOff;
+                            offsetY = cyOff;
+                            break;
+                        }
+                    }
+                } else {
+                    let attempts = 0;
+                    while (attempts < 12 && collides(offsetX, offsetY)) {
+                        attempts++;
+                        const angle = attempts * 1.15;
+                        const radius = 13 + Math.floor(attempts / 3) * 10;
+                        offsetX = Math.round(Math.cos(angle) * radius);
+                        offsetY = Math.round(Math.sin(angle) * radius);
+                    }
                 }
 
                 inner.style.marginLeft = `${offsetX}px`;
                 inner.style.marginTop = `${offsetY}px`;
-                placed.push({ x: x + offsetX, y: y + offsetY });
+                placed.push({ cx: pt.x + offsetX, cy: pt.y + offsetY, w, h });
             });
         }
 
