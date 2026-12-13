@@ -4791,28 +4791,31 @@
                 const primaryOsrm = rawRoutes[0].osrm;
                 const primaryDistKm = primaryOsrm.distance / 1000;
 
-                // If trip >= 40km and OSRM returned < 3 routes, probe genuine alternative main highway hubs on left/right flanks
-                if (rawRoutes.length < 3 && primaryDistKm >= 40) {
+                // If trip >= 10km and OSRM returned < 3 routes, probe genuine alternative main highway hubs on left/right flanks
+                if (rawRoutes.length < 3 && primaryDistKm >= 10) {
                     const primaryPoly = primaryOsrm.geometry.coordinates.map(c => [c[1], c[0]]);
                     const dx = toCoords[0] - fromCoords[0];
                     const dy = toCoords[1] - fromCoords[1];
                     const lenSq = dx * dx + dy * dy;
-                    const maxSideKm = Math.max(48, primaryDistKm * 0.40);
+                    const minEndpointDist = Math.min(15, Math.max(3, primaryDistKm * 0.18));
+                    const minOffPrimary = Math.min(18, Math.max(2.2, primaryDistKm * 0.12));
+                    const maxSideKm = Math.max(10, primaryDistKm * 0.45);
+                    const distinctThresholdKm = Math.min(10, Math.max(2.0, primaryDistKm * 0.12));
 
                     const leftCandidates = [];
                     const rightCandidates = [];
 
                     SRI_LANKA_TOWNS.forEach(t => {
                         const pt = [t.lat, t.lng];
-                        if (haversineKm(pt, fromCoords) < 15 || haversineKm(pt, toCoords) < 15) return;
+                        if (haversineKm(pt, fromCoords) < minEndpointDist || haversineKm(pt, toCoords) < minEndpointDist) return;
                         const tProj = lenSq > 0 ? (((t.lat - fromCoords[0]) * dx + (t.lng - fromCoords[1]) * dy) / lenSq) : 0;
-                        if (tProj < 0.22 || tProj > 0.78) return;
+                        if (tProj < 0.18 || tProj > 0.82) return;
 
                         const dToPrimary = pointDistanceAndIndexToPolyline(pt, primaryPoly).dist;
-                        if (dToPrimary < 18 || dToPrimary > maxSideKm) return;
+                        if (dToPrimary < minOffPrimary || dToPrimary > maxSideKm) return;
 
                         const cross = dx * (t.lng - fromCoords[1]) - dy * (t.lat - fromCoords[0]);
-                        const score = Math.abs(tProj - 0.5) * 40 + Math.abs(dToPrimary - 28);
+                        const score = Math.abs(tProj - 0.5) * 40 + Math.abs(dToPrimary - Math.min(28, maxSideKm * 0.5));
                         if (cross >= 0) leftCandidates.push({ town: t, score });
                         else rightCandidates.push({ town: t, score });
                     });
@@ -4849,10 +4852,10 @@
                         const midPt = candCoords[Math.floor(candCoords.length / 2)];
                         const midLatLng = [midPt[1], midPt[0]];
 
-                        // Ensure this alternative highway is genuinely distinct from existing routes (>= 10 km apart at midpoint)
+                        // Ensure this alternative highway is genuinely distinct from existing routes
                         const isDistinct = rawRoutes.every(existing => {
                             const exPoly = existing.osrm.geometry.coordinates.map(c => [c[1], c[0]]);
-                            return pointDistanceAndIndexToPolyline(midLatLng, exPoly).dist >= 10;
+                            return pointDistanceAndIndexToPolyline(midLatLng, exPoly).dist >= distinctThresholdKm;
                         });
 
                         if (isDistinct) {
