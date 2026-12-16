@@ -4717,8 +4717,19 @@
             // Filter out impractical cliff/mountain-blocked detours whose actual road drive exceeds 18 km
             const finalStops = candidates.filter(s => s.distOffRoad <= 18.0);
             finalStops.sort((a, b) => a.polyIdx - b.polyIdx);
+
+            // Evenly sample across the entire route so Start, Middle, and End all show stops (instead of crowding only the start)
+            let initialStops = finalStops;
+            if (finalStops.length > maxStops) {
+                initialStops = [];
+                for (let i = 0; i < maxStops; i++) {
+                    const idx = Math.round((i * (finalStops.length - 1)) / (maxStops - 1));
+                    initialStops.push(finalStops[idx]);
+                }
+            }
+
             return {
-                stops: finalStops.slice(0, maxStops),
+                stops: initialStops,
                 allStops: finalStops
             };
         }
