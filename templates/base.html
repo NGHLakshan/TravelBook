@@ -4827,6 +4827,23 @@
                     if (leftCandidates[0]) probeTowns.push(leftCandidates[0].town);
                     if (rightCandidates[0]) probeTowns.push(rightCandidates[0].town);
 
+                    // If no town hub exists on a flank (common in 15-35km hill corridors), probe geometric perpendicular road offsets
+                    if (probeTowns.length < 2 && lenSq > 0) {
+                        const distDeg = Math.sqrt(lenSq);
+                        const midLat = (fromCoords[0] + toCoords[0]) / 2;
+                        const midLng = (fromCoords[1] + toCoords[1]) / 2;
+                        const perpLat = -dy / distDeg;
+                        const perpLng = dx / distDeg;
+                        const offsetDeg = Math.min(0.22, Math.max(0.035, distDeg * 0.22));
+
+                        if (!leftCandidates[0]) {
+                            probeTowns.push({ name: '', lat: midLat + perpLat * offsetDeg, lng: midLng + perpLng * offsetDeg });
+                        }
+                        if (!rightCandidates[0]) {
+                            probeTowns.push({ name: '', lat: midLat - perpLat * offsetDeg, lng: midLng - perpLng * offsetDeg });
+                        }
+                    }
+
                     const viaResults = await Promise.all(probeTowns.map(async (hub) => {
                         try {
                             const vUrl = `https://router.project-osrm.org/route/v1/driving/${fromCoords[1]},${fromCoords[0]};${hub.lng},${hub.lat};${toCoords[1]},${toCoords[0]}?overview=full&geometries=geojson`;
