@@ -4844,9 +4844,9 @@
                     const dy = toCoords[1] - fromCoords[1];
                     const lenSq = dx * dx + dy * dy;
                     const minEndpointDist = Math.min(15, Math.max(3, primaryDistKm * 0.18));
-                    const minOffPrimary = Math.min(18, Math.max(2.2, primaryDistKm * 0.12));
+                    const minOffPrimary = Math.min(18, Math.max(1.2, primaryDistKm * 0.10));
                     const maxSideKm = Math.max(10, primaryDistKm * 0.45);
-                    const distinctThresholdKm = Math.min(10, Math.max(2.0, primaryDistKm * 0.12));
+                    const distinctThresholdKm = Math.min(10, Math.max(1.0, primaryDistKm * 0.08));
 
                     const leftCandidates = [];
                     const rightCandidates = [];
