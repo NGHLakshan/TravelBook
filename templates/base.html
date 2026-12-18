@@ -4844,9 +4844,9 @@
                     const dy = toCoords[1] - fromCoords[1];
                     const lenSq = dx * dx + dy * dy;
                     const minEndpointDist = Math.min(15, Math.max(3, primaryDistKm * 0.18));
-                    const minOffPrimary = Math.min(18, Math.max(1.2, primaryDistKm * 0.10));
+                    const minOffPrimary = 1.2;
                     const maxSideKm = Math.max(10, primaryDistKm * 0.45);
-                    const distinctThresholdKm = Math.min(10, Math.max(1.0, primaryDistKm * 0.08));
+                    const distinctThresholdKm = 1.2;
 
                     const leftCandidates = [];
                     const rightCandidates = [];
@@ -4914,19 +4914,26 @@
 
                         const candCoords = cand.osrm.geometry.coordinates;
                         const candPoly = candCoords.map(c => [c[1], c[0]]);
-                        const midPt = candPoly[Math.floor(candPoly.length / 2)];
+                        const q25 = candPoly[Math.floor(candPoly.length * 0.25)];
+                        const q50 = candPoly[Math.floor(candPoly.length * 0.50)];
+                        const q75 = candPoly[Math.floor(candPoly.length * 0.75)];
 
-                        // Anti-U-turn / Anti-duplicate check: reject if > 82% of sampled points overlap an existing route
+                        // Anti-U-turn / Anti-duplicate check: genuine branch if any quarter-point is >=1.2km off AND <=88% overlap
                         const isDistinct = rawRoutes.every(existing => {
                             const exPoly = existing.osrm.geometry.coordinates.map(c => [c[1], c[0]]);
-                            if (pointDistanceAndIndexToPolyline(midPt, exPoly).dist < distinctThresholdKm) return false;
+                            const maxSep = Math.max(
+                                pointDistanceAndIndexToPolyline(q25, exPoly).dist,
+                                pointDistanceAndIndexToPolyline(q50, exPoly).dist,
+                                pointDistanceAndIndexToPolyline(q75, exPoly).dist
+                            );
+                            if (maxSep < distinctThresholdKm) return false;
                             let overlapCount = 0, sampled = 0;
-                            const step = Math.max(1, Math.floor(candPoly.length / 20));
+                            const step = Math.max(1, Math.floor(candPoly.length / 24));
                             for (let i = 0; i < candPoly.length; i += step) {
                                 sampled++;
-                                if (pointDistanceAndIndexToPolyline(candPoly[i], exPoly).dist < 1.0) overlapCount++;
+                                if (pointDistanceAndIndexToPolyline(candPoly[i], exPoly).dist < 0.8) overlapCount++;
                             }
-                            return sampled === 0 || (overlapCount / sampled) <= 0.82;
+                            return sampled === 0 || (overlapCount / sampled) <= 0.88;
                         });
 
                         if (isDistinct) {
