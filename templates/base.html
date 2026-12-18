@@ -1061,6 +1061,25 @@
                                     <span id="route2StopsCount" class="text-[10px] text-orange-600">📍 2 Key Stops</span>
                                 </div>
                             </div>
+
+                            <!-- Route 4 Card (Dynamic 4th Main Highway) -->
+                            <div id="routeCard3" onclick="selectAlternativeRoute(3)" style="display:none;"
+                                class="p-3 rounded-2xl bg-white border border-gray-200 shadow-xs cursor-pointer transition-all hover:scale-[1.01]">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="w-5 h-5 rounded-md bg-gray-600 text-white text-[10px] font-black flex items-center justify-center" id="routeBadgeNum3">4</span>
+                                            <h5 class="text-xs font-black text-gray-900" id="route3Name">🛣️ Route 4: Alternative Highway</h5>
+                                        </div>
+                                        <p class="text-[10px] text-gray-500 mt-1 font-medium" id="route3Desc">Alternative main road corridor.</p>
+                                    </div>
+                                    <span id="route3Badge" class="text-[9px] font-black text-teal-700 bg-teal-100 px-2 py-0.5 rounded-full flex-shrink-0">🛣️ Alt Route</span>
+                                </div>
+                                <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-gray-100 text-xs font-black text-gray-700">
+                                    <span id="route3Stats" class="text-gray-900">🛣️ -- km • --</span>
+                                    <span id="route3StopsCount" class="text-[10px] text-orange-600">📍 -- Stops</span>
+                                </div>
+                            </div>
                         </div>
 
                         <!-- Active Route En-Route Stops List -->
@@ -3679,7 +3698,7 @@
                 }
             }
 
-            [0, 1, 2].forEach(idx => {
+            [0, 1, 2, 3].forEach(idx => {
                 const card = document.getElementById('routeCard' + idx);
                 if (!card) return;
                 const r = corridor.routes[idx];
@@ -3940,7 +3959,21 @@
             const r = corridor.routes[activeIdx];
             if (!r) return;
 
-            if (heading) heading.textContent = `Attractions Along Route ${activeIdx + 1} (${r.stops.length}):`;
+            const totalCount = (r.allStops && r.allStops.length > r.stops.length) ? r.allStops.length : r.stops.length;
+            if (heading) {
+                heading.textContent = (r.allStops && r.allStops.length > r.stops.length && !r.showingAll)
+                    ? `Attractions Along Route ${activeIdx + 1} (${r.stops.length} of ${totalCount}):`
+                    : `Attractions Along Route ${activeIdx + 1} (${r.stops.length}):`;
+            }
+
+            const subtextEl = document.getElementById('activeRouteStopsSubtext');
+            if (subtextEl) {
+                if (r.allStops && r.allStops.length > r.stops.length && !r.showingAll) {
+                    subtextEl.innerHTML = `<button type="button" onclick="expandAllRouteStops()" class="px-2.5 py-1 rounded-full bg-orange-500 hover:bg-orange-600 text-white font-black text-[10px] shadow-xs transition cursor-pointer flex items-center gap-1"><i class="fa-solid fa-angles-down text-[9px]"></i><span>Show All ${r.allStops.length}</span></button>`;
+                } else {
+                    subtextEl.textContent = 'Click any to zoom on map';
+                }
+            }
 
             if (!r.stops || r.stops.length === 0) {
                 container.innerHTML = `<div class="p-4 rounded-2xl bg-white border border-gray-100 text-center text-xs text-gray-500 font-medium">No major tourist stops detected directly along this highway stretch.</div>`;
@@ -4465,10 +4498,10 @@
 
         async function fetchWikipediaAttractionsAlongRoute(polyline, totalRouteKm) {
             if (!polyline || polyline.length === 0) return [];
-            const numSamples = totalRouteKm < 45 ? 3 : totalRouteKm < 120 ? 4 : 6;
+            const numSamples = totalRouteKm < 35 ? 4 : totalRouteKm < 100 ? 6 : 8;
             const samplePts = [];
             for (let s = 0; s < numSamples; s++) {
-                const frac = 0.08 + (0.84 * (s / Math.max(1, numSamples - 1)));
+                const frac = 0.06 + (0.88 * (s / Math.max(1, numSamples - 1)));
                 const idx = Math.min(polyline.length - 1, Math.floor(frac * (polyline.length - 1)));
                 samplePts.push(polyline[idx]);
             }
@@ -4476,7 +4509,7 @@
             const pageMap = new Map();
             await Promise.all(samplePts.map(async (pt) => {
                 try {
-                    const url = `https://en.wikipedia.org/w/api.php?action=query&generator=geosearch&ggscoord=${pt[0]}|${pt[1]}&ggsradius=9000&ggslimit=22&prop=description|pageimages|coordinates&piprop=thumbnail&pithumbsize=300&format=json&origin=*`;
+                    const url = `https://en.wikipedia.org/w/api.php?action=query&generator=geosearch&ggscoord=${pt[0]}|${pt[1]}&ggsradius=9500&ggslimit=25&prop=description|pageimages|coordinates&piprop=thumbnail&pithumbsize=300&format=json&origin=*`;
                     const controller = new AbortController();
                     const timer = setTimeout(() => controller.abort(), 5000);
                     const res = await fetch(url, { signal: controller.signal });
@@ -4532,10 +4565,10 @@
             }
             const pad = 0.08; // ~9km box padding
             const bbox = `${(minLat - pad).toFixed(4)},${(minLng - pad).toFixed(4)},${(maxLat + pad).toFixed(4)},${(maxLng + pad).toFixed(4)}`;
-            const q = `[out:json][timeout:4];(node["waterway"="waterfall"]["name"](${bbox});node["tourism"="viewpoint"]["name"](${bbox}););out 25;`;
+            const q = `[out:json][timeout:4];(node["waterway"="waterfall"]["name"](${bbox});node["tourism"~"viewpoint|attraction"]["name"](${bbox});node["historic"~"monument|ruins|fort|archaeological_site"]["name"](${bbox}););out 45;`;
             try {
                 const controller = new AbortController();
-                const timer = setTimeout(() => controller.abort(), 3500);
+                const timer = setTimeout(() => controller.abort(), 3800);
                 const res = await fetch(`https://overpass-api.de/api/interpreter?data=${encodeURIComponent(q)}`, { signal: controller.signal });
                 clearTimeout(timer);
                 if (!res.ok) return [];
@@ -4545,12 +4578,14 @@
                     const name = tags['name:en'] || tags.name;
                     if (!name) return null;
                     const isWaterfall = (tags.waterway === 'waterfall');
+                    const isHistoric = Boolean(tags.historic);
+                    const isAttraction = (tags.tourism === 'attraction');
                     return {
                         name: name,
-                        type: isWaterfall ? 'Waterfall Cascade' : 'Scenic Viewpoint',
+                        type: isWaterfall ? 'Waterfall Cascade' : isHistoric ? 'Historic Landmark' : isAttraction ? 'Tourist Attraction' : 'Scenic Viewpoint',
                         coords: [el.lat, el.lon],
-                        icon: isWaterfall ? '💦' : '🔭',
-                        desc: isWaterfall ? 'Natural waterfall located off this route corridor.' : 'Panoramic roadside viewpoint along your journey.',
+                        icon: isWaterfall ? '💦' : isHistoric ? '🏛️' : isAttraction ? '📍' : '🔭',
+                        desc: isWaterfall ? 'Natural waterfall located off this route corridor.' : isHistoric ? 'Historic site discovered along this route.' : 'Scenic attraction along your journey.',
                         source: 'overpass'
                     };
                 }).filter(Boolean);
@@ -4649,7 +4684,7 @@
             collected.sort((a, b) => a.polyIdx - b.polyIdx);
 
             const maxStops = totalRouteKm > 150 ? 15 : 12;
-            const candidates = collected.slice(0, 35);
+            const candidates = collected.slice(0, 60);
 
             // 3. Enrich turn-off detours with REAL OSRM driving road geometry, distance & travel time
             await Promise.all(candidates.map(async (stop) => {
@@ -4872,18 +4907,25 @@
                     }));
 
                     viaResults.filter(Boolean).forEach(cand => {
-                        if (rawRoutes.length >= 3) return;
+                        if (rawRoutes.length >= 4) return;
                         const candKm = cand.osrm.distance / 1000;
                         if (candKm > primaryDistKm * 1.45) return; // Skip overly long detours
 
                         const candCoords = cand.osrm.geometry.coordinates;
-                        const midPt = candCoords[Math.floor(candCoords.length / 2)];
-                        const midLatLng = [midPt[1], midPt[0]];
+                        const candPoly = candCoords.map(c => [c[1], c[0]]);
+                        const midPt = candPoly[Math.floor(candPoly.length / 2)];
 
-                        // Ensure this alternative highway is genuinely distinct from existing routes
+                        // Anti-U-turn / Anti-duplicate check: reject if > 82% of sampled points overlap an existing route
                         const isDistinct = rawRoutes.every(existing => {
                             const exPoly = existing.osrm.geometry.coordinates.map(c => [c[1], c[0]]);
-                            return pointDistanceAndIndexToPolyline(midLatLng, exPoly).dist >= distinctThresholdKm;
+                            if (pointDistanceAndIndexToPolyline(midPt, exPoly).dist < distinctThresholdKm) return false;
+                            let overlapCount = 0, sampled = 0;
+                            const step = Math.max(1, Math.floor(candPoly.length / 20));
+                            for (let i = 0; i < candPoly.length; i += step) {
+                                sampled++;
+                                if (pointDistanceAndIndexToPolyline(candPoly[i], exPoly).dist < 1.0) overlapCount++;
+                            }
+                            return sampled === 0 || (overlapCount / sampled) <= 0.82;
                         });
 
                         if (isDistinct) {
@@ -4933,9 +4975,28 @@
 
                     const stopDiscovery = await discoverAllAttractionsForRoute(latLngs, distanceKm, fromVal, toVal);
 
+                    // Find main towns along this route so user immediately sees which towns each road passes through
+                    const townsAlong = [];
+                    const normF = normalizePlaceName(fromVal);
+                    const normT = normalizePlaceName(toVal);
+                    SRI_LANKA_TOWNS.forEach(t => {
+                        const nt = normalizePlaceName(t.name);
+                        if (nt === normF || nt === normT) return;
+                        const res = pointDistanceAndIndexToPolyline([t.lat, t.lng], latLngs);
+                        if (res.dist <= 3.5) {
+                            townsAlong.push({ name: t.name, idx: res.idx });
+                        }
+                    });
+                    townsAlong.sort((a, b) => a.idx - b.idx);
+                    const mainTownNames = townsAlong.map(t => t.name).slice(0, 4);
+
                     const roadLabel = item.viaName
                         ? `Via ${item.viaName}`
-                        : (legSummary ? `Via ${legSummary}` : (idx === 0 ? 'Primary Main Highway' : idx === 1 ? 'Alternative Scenic Highway' : 'Secondary Valley Highway'));
+                        : (mainTownNames.length > 0 ? `Via ${mainTownNames[0]}` : (legSummary ? `Via ${legSummary}` : (idx === 0 ? 'Primary Main Highway' : idx === 1 ? 'Alternative Scenic Highway' : 'Secondary Valley Highway')));
+
+                    const townsSummaryLine = mainTownNames.length > 0
+                        ? `🏘️ Towns: ${mainTownNames.join(' ➔ ')}`
+                        : ((idx === 0) ? `Fastest main highway with roadside landmarks & turn-off attractions.` : `Alternative main road corridor passing different towns and scenery.`);
 
                     let badgeText = `⭐ Direct Route (${durationStr})`;
                     if (totalRoutesFound > 1) {
@@ -4945,7 +5006,7 @@
                     return {
                         id: `custom_route_${idx}`,
                         name: (totalRoutesFound === 1) ? `🌿 ${roadLabel}` : `Route ${idx + 1}: ${roadLabel}`,
-                        desc: (idx === 0) ? `Fastest main highway with roadside landmarks & turn-off attractions.` : `Alternative main road corridor passing different towns and scenery.`,
+                        desc: townsSummaryLine,
                         badge: badgeText,
                         distanceKm: distanceKm,
                         durationStr: durationStr,
