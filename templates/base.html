@@ -4909,7 +4909,8 @@
                     viaResults.filter(Boolean).forEach(cand => {
                         if (rawRoutes.length >= 4) return;
                         const candKm = cand.osrm.distance / 1000;
-                        if (candKm > primaryDistKm * 1.45) return; // Skip overly long detours
+                        const maxRatio = primaryDistKm < 25 ? 1.75 : 1.48;
+                        if (candKm > primaryDistKm * maxRatio) return; // Skip overly long detours
 
                         const candCoords = cand.osrm.geometry.coordinates;
                         const candPoly = candCoords.map(c => [c[1], c[0]]);
