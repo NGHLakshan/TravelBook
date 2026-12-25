@@ -4871,7 +4871,9 @@
 
                     const probeTowns = [];
                     if (leftCandidates[0]) probeTowns.push(leftCandidates[0].town);
+                    if (leftCandidates[1]) probeTowns.push(leftCandidates[1].town);
                     if (rightCandidates[0]) probeTowns.push(rightCandidates[0].town);
+                    if (rightCandidates[1]) probeTowns.push(rightCandidates[1].town);
 
                     // If no town hub exists on a flank (common in 15-35km hill corridors), probe geometric perpendicular road offsets
                     if (probeTowns.length < 2 && lenSq > 0) {
@@ -4933,7 +4935,7 @@
                                 sampled++;
                                 if (pointDistanceAndIndexToPolyline(candPoly[i], exPoly).dist < 0.8) overlapCount++;
                             }
-                            return sampled === 0 || (overlapCount / sampled) <= 0.88;
+                            return sampled === 0 || (overlapCount / sampled) <= 0.94;
                         });
 
                         if (isDistinct) {
