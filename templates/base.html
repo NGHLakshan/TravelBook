@@ -998,98 +998,72 @@
                             </div>
                         </div>
 
-                        <!-- 3 Route Comparison Cards -->
+                        <!-- Compact Route Selector Tabs + Active Route Summary -->
                         <div class="space-y-2">
                             <div class="flex items-center justify-between">
-                                <span class="text-[10px] font-black uppercase tracking-wider text-gray-500" id="routeSectionTitle">Select Alternative Route:</span>
+                                <span class="text-[10px] font-black uppercase tracking-wider text-gray-500" id="routeSectionTitle">Select Route:</span>
                                 <span class="text-[9px] font-extrabold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full" id="routeCountBadge">Interactive Roads</span>
                             </div>
 
-                            <!-- Route 1 Card -->
-                            <div id="routeCard0" onclick="selectAlternativeRoute(0)"
-                                class="p-3 rounded-2xl bg-white border-2 border-blue-600 shadow-md cursor-pointer transition-all hover:scale-[1.01]">
-                                <div class="flex items-start justify-between gap-2">
-                                    <div>
-                                        <div class="flex items-center gap-1.5">
-                                            <span class="w-5 h-5 rounded-md bg-blue-600 text-white text-[10px] font-black flex items-center justify-center" id="routeBadgeNum0">1</span>
-                                            <h5 class="text-xs font-black text-gray-900" id="route0Name">🌿 Route 1: Via Nuwara Eliya & Tea Country (A5)</h5>
-                                        </div>
-                                        <p class="text-[10px] text-gray-500 mt-1 font-medium" id="route0Desc">Classic hill country tea estates, cascading waterfalls, and cool mountain pass.</p>
+                            <!-- Compact Horizontal Route Pills -->
+                            <div id="routeTabsBar" class="grid grid-cols-2 gap-1.5">
+                                <button type="button" id="routeCard0" onclick="selectAlternativeRoute(0)"
+                                    class="p-2 rounded-xl bg-blue-600 text-white shadow-sm cursor-pointer transition-all text-left border-2 border-blue-600">
+                                    <div class="flex items-center justify-between gap-1">
+                                        <span class="text-[10px] font-black truncate" id="route0Name">Route 1</span>
+                                        <span class="text-[9px] font-extrabold opacity-90 flex-shrink-0" id="route0Stats">-- km</span>
                                     </div>
-                                    <span id="route0Badge" class="text-[9px] font-black text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full flex-shrink-0">⭐ Most Scenic</span>
-                                </div>
-                                <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-gray-100 text-xs font-black text-gray-700">
-                                    <span id="route0Stats" class="text-blue-900">🛣️ 138 km • 4h 15m</span>
-                                    <span id="route0StopsCount" class="text-[10px] text-orange-600">📍 4 Key Stops</span>
-                                </div>
+                                    <p class="text-[9px] opacity-85 truncate mt-0.5" id="route0Badge">Fastest</p>
+                                </button>
+                                <button type="button" id="routeCard1" onclick="selectAlternativeRoute(1)"
+                                    class="p-2 rounded-xl bg-white text-gray-800 shadow-2xs cursor-pointer transition-all text-left border border-gray-200 hover:border-blue-300">
+                                    <div class="flex items-center justify-between gap-1">
+                                        <span class="text-[10px] font-black truncate" id="route1Name">Route 2</span>
+                                        <span class="text-[9px] font-extrabold text-gray-500 flex-shrink-0" id="route1Stats">-- km</span>
+                                    </div>
+                                    <p class="text-[9px] text-gray-500 truncate mt-0.5" id="route1Badge">Alternative</p>
+                                </button>
+                                <button type="button" id="routeCard2" onclick="selectAlternativeRoute(2)"
+                                    class="p-2 rounded-xl bg-white text-gray-800 shadow-2xs cursor-pointer transition-all text-left border border-gray-200 hover:border-blue-300">
+                                    <div class="flex items-center justify-between gap-1">
+                                        <span class="text-[10px] font-black truncate" id="route2Name">Route 3</span>
+                                        <span class="text-[9px] font-extrabold text-gray-500 flex-shrink-0" id="route2Stats">-- km</span>
+                                    </div>
+                                    <p class="text-[9px] text-gray-500 truncate mt-0.5" id="route2Badge">Scenic</p>
+                                </button>
+                                <button type="button" id="routeCard3" onclick="selectAlternativeRoute(3)" style="display:none;"
+                                    class="p-2 rounded-xl bg-white text-gray-800 shadow-2xs cursor-pointer transition-all text-left border border-gray-200 hover:border-blue-300">
+                                    <div class="flex items-center justify-between gap-1">
+                                        <span class="text-[10px] font-black truncate" id="route3Name">Route 4</span>
+                                        <span class="text-[9px] font-extrabold text-gray-500 flex-shrink-0" id="route3Stats">-- km</span>
+                                    </div>
+                                    <p class="text-[9px] text-gray-500 truncate mt-0.5" id="route3Badge">Alt Route</p>
+                                </button>
                             </div>
 
-                            <!-- Route 2 Card -->
-                            <div id="routeCard1" onclick="selectAlternativeRoute(1)"
-                                class="p-3 rounded-2xl bg-white border border-gray-200 shadow-xs cursor-pointer transition-all hover:scale-[1.01]">
-                                <div class="flex items-start justify-between gap-2">
-                                    <div>
-                                        <div class="flex items-center gap-1.5">
-                                            <span class="w-5 h-5 rounded-md bg-gray-600 text-white text-[10px] font-black flex items-center justify-center" id="routeBadgeNum1">2</span>
-                                            <h5 class="text-xs font-black text-gray-900" id="route1Name">🌀 Route 2: Via 18 Hairpin Bends & Mahiyanganaya (A26)</h5>
-                                        </div>
-                                        <p class="text-[10px] text-gray-500 mt-1 font-medium" id="route1Desc">Thrilling valley views, historic religious shrines, and majestic Dunhinda Falls.</p>
-                                    </div>
-                                    <span id="route1Badge" class="text-[9px] font-black text-sky-700 bg-sky-100 px-2 py-0.5 rounded-full flex-shrink-0">⚡ Faster Flow</span>
+                            <!-- Selected Route Summary Bar -->
+                            <div id="selectedRouteSummaryCard" class="p-2.5 rounded-xl bg-white border border-blue-100 shadow-2xs flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <h5 class="text-xs font-black text-gray-900 truncate" id="selectedRouteTitle">Route 1</h5>
+                                    <p class="text-[10px] text-gray-500 font-medium truncate mt-0.5" id="selectedRouteTowns">Loading towns...</p>
                                 </div>
-                                <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-gray-100 text-xs font-black text-gray-700">
-                                    <span id="route1Stats" class="text-gray-900">🛣️ 152 km • 3h 50m</span>
-                                    <span id="route1StopsCount" class="text-[10px] text-orange-600">📍 3 Key Stops</span>
-                                </div>
-                            </div>
-
-                            <!-- Route 3 Card -->
-                            <div id="routeCard2" onclick="selectAlternativeRoute(2)"
-                                class="p-3 rounded-2xl bg-white border border-gray-200 shadow-xs cursor-pointer transition-all hover:scale-[1.01]">
-                                <div class="flex items-start justify-between gap-2">
-                                    <div>
-                                        <div class="flex items-center gap-1.5">
-                                            <span class="w-5 h-5 rounded-md bg-gray-600 text-white text-[10px] font-black flex items-center justify-center" id="routeBadgeNum2">3</span>
-                                            <h5 class="text-xs font-black text-gray-900" id="route2Name">🏞️ Route 3: Via Randenigala Dam & Reservoir Sanctuary (B36)</h5>
-                                        </div>
-                                        <p class="text-[10px] text-gray-500 mt-1 font-medium" id="route2Desc">Quiet, winding nature pass through protected wildlife corridors and mega dams.</p>
-                                    </div>
-                                    <span id="route2Badge" class="text-[9px] font-black text-purple-700 bg-purple-100 px-2 py-0.5 rounded-full flex-shrink-0">🍃 Nature Pass</span>
-                                </div>
-                                <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-gray-100 text-xs font-black text-gray-700">
-                                    <span id="route2Stats" class="text-gray-900">🛣️ 142 km • 4h 10m</span>
-                                    <span id="route2StopsCount" class="text-[10px] text-orange-600">📍 2 Key Stops</span>
-                                </div>
-                            </div>
-
-                            <!-- Route 4 Card (Dynamic 4th Main Highway) -->
-                            <div id="routeCard3" onclick="selectAlternativeRoute(3)" style="display:none;"
-                                class="p-3 rounded-2xl bg-white border border-gray-200 shadow-xs cursor-pointer transition-all hover:scale-[1.01]">
-                                <div class="flex items-start justify-between gap-2">
-                                    <div>
-                                        <div class="flex items-center gap-1.5">
-                                            <span class="w-5 h-5 rounded-md bg-gray-600 text-white text-[10px] font-black flex items-center justify-center" id="routeBadgeNum3">4</span>
-                                            <h5 class="text-xs font-black text-gray-900" id="route3Name">🛣️ Route 4: Alternative Highway</h5>
-                                        </div>
-                                        <p class="text-[10px] text-gray-500 mt-1 font-medium" id="route3Desc">Alternative main road corridor.</p>
-                                    </div>
-                                    <span id="route3Badge" class="text-[9px] font-black text-teal-700 bg-teal-100 px-2 py-0.5 rounded-full flex-shrink-0">🛣️ Alt Route</span>
-                                </div>
-                                <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-gray-100 text-xs font-black text-gray-700">
-                                    <span id="route3Stats" class="text-gray-900">🛣️ -- km • --</span>
-                                    <span id="route3StopsCount" class="text-[10px] text-orange-600">📍 -- Stops</span>
-                                </div>
+                                <span id="selectedRouteStopsBadge" class="text-[10px] font-black text-orange-600 bg-orange-50 border border-orange-100 px-2 py-0.5 rounded-full flex-shrink-0">📍 0 Stops</span>
                             </div>
                         </div>
 
-                        <!-- Active Route En-Route Stops List -->
-                        <div class="space-y-2 mt-1">
+                        <!-- Active Route En-Route Stops List + Category Tabs -->
+                        <div class="space-y-2 mt-0.5">
                             <div class="flex items-center justify-between">
                                 <h5 class="text-xs font-black uppercase tracking-wider text-gray-800 flex items-center gap-1.5">
                                     <span>📍</span>
-                                    <span id="activeRouteStopsHeading">En-Route Sightseeing Along Route 1:</span>
+                                    <span id="activeRouteStopsHeading">Attractions Along Route 1:</span>
                                 </h5>
                                 <span class="text-[9px] text-gray-500 font-bold" id="activeRouteStopsSubtext">Click any to zoom on map</span>
+                            </div>
+
+                            <!-- Category Filter Tabs -->
+                            <div id="routeStopCategoryBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                                <!-- Dynamic Category Pills Injected via JS -->
                             </div>
 
                             <div id="enRouteStopsContainer" class="space-y-2">
@@ -3642,9 +3616,35 @@
             }
         }
 
+        let activeRoadTripCategory = 'all';
+
+        function classifyStopCategory(stop) {
+            const text = `${stop.name || ''} ${stop.type || ''} ${stop.desc || ''}`.toLowerCase();
+            if (text.includes('waterfall') || text.includes('falls') || text.includes('cascade') || text.includes('ella')) return 'waterfalls';
+            if (text.includes('temple') || text.includes('vihara') || text.includes('kovil') || text.includes('devalaya') || text.includes('church') || text.includes('mosque') || text.includes('monastery') || text.includes('stupa') || text.includes('buddha') || text.includes('shrine') || text.includes('fort') || text.includes('heritage') || text.includes('historic') || text.includes('ruin') || text.includes('archaeological') || text.includes('museum')) return 'temples';
+            if (text.includes('viewpoint') || text.includes('lookout') || text.includes('peak') || text.includes('mountain') || text.includes('gap') || text.includes('tea') || text.includes('estate') || text.includes('rock') || text.includes('bend')) return 'viewpoints';
+            if (text.includes('national park') || text.includes('forest') || text.includes('sanctuary') || text.includes('reserve') || text.includes('botanical') || text.includes('garden') || text.includes('lake') || text.includes('reservoir') || text.includes('dam') || text.includes('beach') || text.includes('zoo')) return 'nature';
+            return 'landmarks';
+        }
+
+        function getFilteredStopsForRoute(r) {
+            if (!r || !r.stops) return [];
+            if (!activeRoadTripCategory || activeRoadTripCategory === 'all') return r.stops;
+            return r.stops.filter(s => classifyStopCategory(s) === activeRoadTripCategory);
+        }
+
+        function selectRoadTripCategory(cat) {
+            activeRoadTripCategory = cat || 'all';
+            const corridor = SCENIC_CORRIDORS[currentCorridorKey];
+            if (!corridor) return;
+            renderAlternativeRoutesOnMap(corridor, activeAlternativeRouteIdx);
+            renderEnRouteStops(corridor, activeAlternativeRouteIdx);
+        }
+
         function selectCorridor(corridorKey, routeIdx) {
             currentCorridorKey = corridorKey;
             activeAlternativeRouteIdx = (typeof routeIdx === 'number') ? routeIdx : 0;
+            activeRoadTripCategory = 'all';
             const corridor = SCENIC_CORRIDORS[corridorKey];
             if (!corridor) return;
 
@@ -3670,6 +3670,7 @@
             const corridor = SCENIC_CORRIDORS[currentCorridorKey];
             if (!corridor || !corridor.routes[idx]) return;
             activeAlternativeRouteIdx = idx;
+            activeRoadTripCategory = 'all';
 
             updateRouteComparisonCards(corridor, idx);
             renderAlternativeRoutesOnMap(corridor, idx);
@@ -3709,26 +3710,33 @@
                 card.style.display = 'block';
 
                 const nameEl = document.getElementById('route' + idx + 'Name');
-                const descEl = document.getElementById('route' + idx + 'Desc');
                 const badgeEl = document.getElementById('route' + idx + 'Badge');
                 const statsEl = document.getElementById('route' + idx + 'Stats');
-                const stopsCountEl = document.getElementById('route' + idx + 'StopsCount');
-                const numEl = document.getElementById('routeBadgeNum' + idx);
 
-                if (nameEl) nameEl.textContent = r.name;
-                if (descEl) descEl.textContent = r.desc;
+                if (nameEl) nameEl.textContent = r.name.replace(/^[^\w]+/, '');
                 if (badgeEl) badgeEl.textContent = r.badge;
-                if (statsEl) statsEl.textContent = `🛣️ ${r.distanceKm} km • ${r.durationStr}`;
-                if (stopsCountEl) stopsCountEl.textContent = `📍 ${r.stops ? r.stops.length : 0} En-Route Stops`;
+                if (statsEl) statsEl.textContent = `${r.distanceKm} km`;
 
                 if (idx === activeIdx) {
-                    card.className = "p-3 rounded-2xl bg-white border-2 border-blue-600 shadow-md cursor-pointer transition-all hover:scale-[1.01]";
-                    if (numEl) numEl.className = "w-5 h-5 rounded-md bg-blue-600 text-white text-[10px] font-black flex items-center justify-center";
+                    card.className = "p-2 rounded-xl bg-blue-600 text-white shadow-sm cursor-pointer transition-all text-left border-2 border-blue-600";
+                    if (statsEl) statsEl.className = "text-[9px] font-extrabold opacity-95 flex-shrink-0";
+                    if (badgeEl) badgeEl.className = "text-[9px] opacity-90 truncate mt-0.5";
                 } else {
-                    card.className = "p-3 rounded-2xl bg-white border border-gray-200 shadow-xs cursor-pointer transition-all hover:scale-[1.01]";
-                    if (numEl) numEl.className = "w-5 h-5 rounded-md bg-gray-500 text-white text-[10px] font-black flex items-center justify-center";
+                    card.className = "p-2 rounded-xl bg-white text-gray-800 shadow-2xs cursor-pointer transition-all text-left border border-gray-200 hover:border-blue-300";
+                    if (statsEl) statsEl.className = "text-[9px] font-extrabold text-gray-500 flex-shrink-0";
+                    if (badgeEl) badgeEl.className = "text-[9px] text-gray-500 truncate mt-0.5";
                 }
             });
+
+            const activeR = corridor.routes[activeIdx];
+            if (activeR) {
+                const sTitle = document.getElementById('selectedRouteTitle');
+                const sTowns = document.getElementById('selectedRouteTowns');
+                const sStops = document.getElementById('selectedRouteStopsBadge');
+                if (sTitle) sTitle.textContent = `${activeR.name} • ${activeR.distanceKm} km (${activeR.durationStr})`;
+                if (sTowns) sTowns.textContent = activeR.desc || 'Scenic Sri Lankan highway corridor';
+                if (sStops) sStops.textContent = `📍 ${activeR.stops ? activeR.stops.length : 0} Stops`;
+            }
         }
 
         function clearRoadTripLayers() {
@@ -3876,10 +3884,11 @@
                 }
             });
 
-            // Draw En-Route Sightseeing Stops for active route
+            // Draw En-Route Sightseeing Stops for active route (respecting active category filter)
             const activeRoute = corridor.routes[activeIdx];
-            if (activeRoute && activeRoute.stops) {
-                activeRoute.stops.forEach((stop, sIdx) => {
+            const visibleStops = getFilteredStopsForRoute(activeRoute);
+            if (visibleStops.length > 0) {
+                visibleStops.forEach((stop, sIdx) => {
                     const isDetour = (typeof stop.distOffRoad === 'number' && stop.distOffRoad > 0.6 && stop.turnOffCoords);
                     if (isDetour) {
                         const detourCoords = (stop.detourWaypoints && stop.detourWaypoints.length > 1)
@@ -3954,16 +3963,40 @@
         function renderEnRouteStops(corridor, activeIdx) {
             const container = document.getElementById('enRouteStopsContainer');
             const heading = document.getElementById('activeRouteStopsHeading');
+            const catBar = document.getElementById('routeStopCategoryBar');
             if (!container || !corridor) return;
 
             const r = corridor.routes[activeIdx];
             if (!r) return;
 
+            // Render Category Filter Tabs with live counts
+            if (catBar && r.stops) {
+                const counts = { all: r.stops.length, waterfalls: 0, temples: 0, viewpoints: 0, nature: 0, landmarks: 0 };
+                r.stops.forEach(s => { counts[classifyStopCategory(s)]++; });
+                const cats = [
+                    { id: 'all', label: '🗺️ All', count: counts.all },
+                    { id: 'waterfalls', label: '💦 Waterfalls', count: counts.waterfalls },
+                    { id: 'temples', label: '🛕 Temples', count: counts.temples },
+                    { id: 'viewpoints', label: '⛰️ Viewpoints & Tea', count: counts.viewpoints },
+                    { id: 'nature', label: '🌳 Nature', count: counts.nature },
+                    { id: 'landmarks', label: '📍 Landmarks', count: counts.landmarks }
+                ].filter(c => c.id === 'all' || c.count > 0);
+
+                catBar.innerHTML = cats.map(c => {
+                    const isActive = (activeRoadTripCategory === c.id);
+                    const cls = isActive
+                        ? 'px-2.5 py-1 rounded-full text-[10px] font-black bg-gray-900 text-white shadow-xs whitespace-nowrap cursor-pointer transition'
+                        : 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-white text-gray-700 border border-gray-200 hover:border-orange-300 hover:text-orange-700 whitespace-nowrap cursor-pointer transition';
+                    return `<button type="button" onclick="selectRoadTripCategory('${c.id}')" class="${cls}">${c.label} (${c.count})</button>`;
+                }).join('');
+            }
+
+            const filteredStops = getFilteredStopsForRoute(r);
             const totalCount = (r.allStops && r.allStops.length > r.stops.length) ? r.allStops.length : r.stops.length;
             if (heading) {
-                heading.textContent = (r.allStops && r.allStops.length > r.stops.length && !r.showingAll)
-                    ? `Attractions Along Route ${activeIdx + 1} (${r.stops.length} of ${totalCount}):`
-                    : `Attractions Along Route ${activeIdx + 1} (${r.stops.length}):`;
+                heading.textContent = (r.allStops && r.allStops.length > r.stops.length && !r.showingAll && activeRoadTripCategory === 'all')
+                    ? `Attractions (${filteredStops.length} of ${totalCount}):`
+                    : `Attractions (${filteredStops.length}):`;
             }
 
             const subtextEl = document.getElementById('activeRouteStopsSubtext');
@@ -3975,12 +4008,12 @@
                 }
             }
 
-            if (!r.stops || r.stops.length === 0) {
-                container.innerHTML = `<div class="p-4 rounded-2xl bg-white border border-gray-100 text-center text-xs text-gray-500 font-medium">No major tourist stops detected directly along this highway stretch.</div>`;
+            if (filteredStops.length === 0) {
+                container.innerHTML = `<div class="p-4 rounded-2xl bg-white border border-gray-100 text-center text-xs text-gray-500 font-medium">No attractions in this category along this route.</div>`;
                 return;
             }
 
-            container.innerHTML = r.stops.map((stop, sIdx) => {
+            container.innerHTML = filteredStops.map((stop, sIdx) => {
                 const safeName = (stop.name || '').replace(/'/g, "\\'");
                 const safePassKey = (r.passKey || '').replace(/'/g, "\\'");
                 const isDetour = (typeof stop.distOffRoad === 'number' && stop.distOffRoad > 0.6);
