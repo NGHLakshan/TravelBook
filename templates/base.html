@@ -3627,6 +3627,17 @@
             return 'landmarks';
         }
 
+        function getCategoryColor(cat) {
+            const map = {
+                waterfalls: '#0284c7', // Sky Blue
+                temples: '#d97706',    // Amber Gold
+                viewpoints: '#7c3aed', // Royal Purple
+                nature: '#059669',     // Emerald Green
+                landmarks: '#e11d48'   // Rose Coral
+            };
+            return map[cat] || '#2563eb';
+        }
+
         function getFilteredStopsForRoute(r) {
             if (!r || !r.stops) return [];
             if (!activeRoadTripCategory || activeRoadTripCategory === 'all') return r.stops;
@@ -3951,7 +3962,7 @@
                         roadTripLayers.push(junctionDot);
                     }
 
-                    const badgeColor = isDetour ? '#ea580c' : '#2563eb';
+                    const badgeColor = getCategoryColor(classifyStopCategory(stop));
                     const detourTag = isDetour ? `<span style="background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;border-radius:9999px;padding:0 5px;font-size:8px;font-weight:900;">+${stop.distOffRoad.toFixed(1)} km</span>` : '';
 
                     const stopIcon = L.divIcon({
@@ -4022,10 +4033,12 @@
 
                 catBar.innerHTML = cats.map(c => {
                     const isActive = (activeRoadTripCategory === c.id);
+                    const catCol = c.id === 'all' ? '#111827' : getCategoryColor(c.id);
+                    const styleAttr = isActive ? `style="background:${catCol};border-color:${catCol};"` : '';
                     const cls = isActive
-                        ? 'px-2.5 py-1 rounded-full text-[10px] font-black bg-gray-900 text-white shadow-xs whitespace-nowrap cursor-pointer transition'
+                        ? 'px-2.5 py-1 rounded-full text-[10px] font-black text-white shadow-xs whitespace-nowrap cursor-pointer transition border'
                         : 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-white text-gray-700 border border-gray-200 hover:border-orange-300 hover:text-orange-700 whitespace-nowrap cursor-pointer transition';
-                    return `<button type="button" onclick="selectRoadTripCategory('${c.id}')" class="${cls}">${c.label} (${c.count})</button>`;
+                    return `<button type="button" onclick="selectRoadTripCategory('${c.id}')" ${styleAttr} class="${cls}">${c.label} (${c.count})</button>`;
                 }).join('');
             }
 
@@ -4065,11 +4078,12 @@
                     ? `<img src="${stop.thumb}" alt="${safeName}" class="w-11 h-11 rounded-xl object-cover flex-shrink-0 border border-gray-100 shadow-2xs">`
                     : '';
 
+                const catCol = getCategoryColor(classifyStopCategory(stop));
                 return `
                 <div class="p-3 rounded-2xl bg-white border border-gray-100 shadow-2xs hover:border-blue-200 transition">
                     <div class="flex items-start justify-between gap-2">
                         <div class="flex items-center gap-2.5 min-w-0">
-                            <span class="w-6 h-6 rounded-full ${isDetour ? 'bg-orange-50 text-orange-700 border-orange-200' : 'bg-blue-50 text-blue-700 border-blue-200'} border text-xs font-black flex items-center justify-center flex-shrink-0">${sIdx + 1}</span>
+                            <span style="background:${catCol};color:#ffffff;" class="w-6 h-6 rounded-full text-xs font-black flex items-center justify-center flex-shrink-0 shadow-2xs">${sIdx + 1}</span>
                             ${imgHtml}
                             <div class="min-w-0">
                                 <h6 class="text-xs font-black text-gray-900 truncate">${stop.icon} ${stop.name}</h6>
