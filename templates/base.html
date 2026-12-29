@@ -3666,17 +3666,40 @@
             updateItineraryPreview(corridor, activeAlternativeRouteIdx);
         }
 
-        function selectAlternativeRoute(idx) {
+        async function selectAlternativeRoute(idx) {
             const corridor = SCENIC_CORRIDORS[currentCorridorKey];
             if (!corridor || !corridor.routes[idx]) return;
             activeAlternativeRouteIdx = idx;
             activeRoadTripCategory = 'all';
 
+            const r = corridor.routes[idx];
+            updateRouteComparisonCards(corridor, idx);
+            renderAlternativeRoutesOnMap(corridor, idx);
+
+            if (r.stops === null) {
+                const container = document.getElementById('enRouteStopsContainer');
+                const heading = document.getElementById('activeRouteStopsHeading');
+                const catBar = document.getElementById('routeStopCategoryBar');
+                if (heading) heading.textContent = `Discovering Attractions Along Route ${idx + 1}...`;
+                if (catBar) catBar.innerHTML = '';
+                if (container) {
+                    container.innerHTML = `<div class="p-6 rounded-2xl bg-white border border-blue-100 text-center space-y-2">
+                        <i class="fa-solid fa-compass fa-spin text-2xl text-orange-500"></i>
+                        <p class="text-xs font-black text-gray-800">Finding all tourist attractions along Route ${idx + 1}...</p>
+                        <p class="text-[10px] text-gray-500">Scanning waterfalls, temples, viewpoints &amp; heritage sites</p>
+                    </div>`;
+                }
+                const stopDiscovery = await discoverAllAttractionsForRoute(r.waypoints, r.distanceKm, r.fromVal || '', r.toVal || '');
+                r.stops = stopDiscovery.allStops || stopDiscovery.stops || [];
+                r.allStops = r.stops;
+                r.showingAll = true;
+            }
+
             updateRouteComparisonCards(corridor, idx);
             renderAlternativeRoutesOnMap(corridor, idx);
             renderEnRouteStops(corridor, idx);
             updateItineraryPreview(corridor, idx);
-            showMapToast(`Switched to Route ${idx + 1}`);
+            showMapToast(`✓ Route ${idx + 1}: ${r.stops.length} attractions found!`);
         }
 
         function updateRouteComparisonCards(corridor, activeIdx) {
@@ -3728,14 +3751,18 @@
                 }
             });
 
-            const activeR = corridor.routes[activeIdx];
+            const summaryCard = document.getElementById('selectedRouteSummaryCard');
+            const activeR = (activeIdx >= 0) ? corridor.routes[activeIdx] : null;
             if (activeR) {
+                if (summaryCard) summaryCard.style.display = 'flex';
                 const sTitle = document.getElementById('selectedRouteTitle');
                 const sTowns = document.getElementById('selectedRouteTowns');
                 const sStops = document.getElementById('selectedRouteStopsBadge');
                 if (sTitle) sTitle.textContent = `${activeR.name} • ${activeR.distanceKm} km (${activeR.durationStr})`;
                 if (sTowns) sTowns.textContent = activeR.desc || 'Scenic Sri Lankan highway corridor';
-                if (sStops) sStops.textContent = `📍 ${activeR.stops ? activeR.stops.length : 0} Stops`;
+                if (sStops) sStops.textContent = activeR.stops === null ? '⏳ Loading...' : `📍 ${activeR.stops.length} Stops`;
+            } else {
+                if (summaryCard) summaryCard.style.display = 'none';
             }
         }
 
@@ -3814,8 +3841,9 @@
             if (!leafletMapInstance || !corridor) return;
             clearRoadTripLayers();
 
-            if (corridor.routes && corridor.routes[activeIdx] && corridor.routes[activeIdx].waypoints && corridor.routes[activeIdx].waypoints.length > 0) {
-                const polyBounds = L.latLngBounds(corridor.routes[activeIdx].waypoints);
+            const fitIdx = (activeIdx >= 0 && corridor.routes[activeIdx]) ? activeIdx : 0;
+            if (corridor.routes && corridor.routes[fitIdx] && corridor.routes[fitIdx].waypoints && corridor.routes[fitIdx].waypoints.length > 0) {
+                const polyBounds = L.latLngBounds(corridor.routes[fitIdx].waypoints);
                 leafletMapInstance.fitBounds(polyBounds, { padding: [45, 45] });
             } else if (corridor.bounds) {
                 leafletMapInstance.fitBounds(corridor.bounds, { padding: [40, 40] });
@@ -3966,8 +3994,18 @@
             const catBar = document.getElementById('routeStopCategoryBar');
             if (!container || !corridor) return;
 
-            const r = corridor.routes[activeIdx];
-            if (!r) return;
+            const r = (activeIdx >= 0) ? corridor.routes[activeIdx] : null;
+            if (!r) {
+                if (heading) heading.textContent = 'Choose a Route Above:';
+                if (catBar) catBar.innerHTML = '';
+                const subtextEl = document.getElementById('activeRouteStopsSubtext');
+                if (subtextEl) subtextEl.textContent = 'Step 2 of 2';
+                container.innerHTML = `<div class="p-5 rounded-2xl bg-gradient-to-br from-blue-50/80 to-indigo-50/50 border border-blue-100 text-center space-y-1.5">
+                    <p class="text-xs font-black text-blue-950">👆 Select Your Preferred Route Above</p>
+                    <p class="text-[11px] text-blue-700 leading-relaxed">Click any route tab (or tap a road on the map) to reveal all tourist attractions along that road.</p>
+                </div>`;
+                return;
+            }
 
             // Render Category Filter Tabs with live counts
             if (catBar && r.stops) {
@@ -4531,7 +4569,7 @@
 
         async function fetchWikipediaAttractionsAlongRoute(polyline, totalRouteKm) {
             if (!polyline || polyline.length === 0) return [];
-            const numSamples = totalRouteKm < 35 ? 4 : totalRouteKm < 100 ? 6 : 8;
+            const numSamples = Math.min(12, Math.max(4, Math.ceil((totalRouteKm || 30) / 18)));
             const samplePts = [];
             for (let s = 0; s < numSamples; s++) {
                 const frac = 0.06 + (0.88 * (s / Math.max(1, numSamples - 1)));
@@ -4786,18 +4824,8 @@
             const finalStops = candidates.filter(s => s.distOffRoad <= 18.0);
             finalStops.sort((a, b) => a.polyIdx - b.polyIdx);
 
-            // Evenly sample across the entire route so Start, Middle, and End all show stops (instead of crowding only the start)
-            let initialStops = finalStops;
-            if (finalStops.length > maxStops) {
-                initialStops = [];
-                for (let i = 0; i < maxStops; i++) {
-                    const idx = Math.round((i * (finalStops.length - 1)) / (maxStops - 1));
-                    initialStops.push(finalStops[idx]);
-                }
-            }
-
             return {
-                stops: initialStops,
+                stops: finalStops,
                 allStops: finalStops
             };
         }
@@ -5004,8 +5032,8 @@
                     return Math.max(osrmDurationSec * 1.35, (distanceKm / 40) * 3600);
                 }
 
-                // Discover all en-route & side-detour attractions for each discovered route in parallel
-                const dynamicRoutes = await Promise.all(rawRoutes.map(async (item, idx) => {
+                // Build route tabs immediately (attractions are discovered when user selects their preferred route)
+                const dynamicRoutes = rawRoutes.map((item, idx) => {
                     const r = item.osrm;
                     const latLngs = r.geometry.coordinates.map(c => [c[1], c[0]]);
                     const distanceKm = Math.max(1, Math.round(r.distance / 1000));
@@ -5015,8 +5043,6 @@
                     const hours = Math.floor(totalMins / 60);
                     const mins = totalMins % 60;
                     const durationStr = hours > 0 ? `~${hours}h ${mins}m` : `~${mins} mins`;
-
-                    const stopDiscovery = await discoverAllAttractionsForRoute(latLngs, distanceKm, fromVal, toVal);
 
                     // Find main towns along this route so user immediately sees which towns each road passes through
                     const townsAlong = [];
@@ -5055,10 +5081,12 @@
                         durationStr: durationStr,
                         passKey: `pass_custom_${idx}`,
                         waypoints: latLngs,
-                        stops: stopDiscovery.stops,
-                        allStops: stopDiscovery.allStops
+                        fromVal: fromVal,
+                        toVal: toVal,
+                        stops: null,
+                        allStops: null
                     };
-                }));
+                });
 
                 const dynamicCorridor = {
                     title: `${fromVal} ➔ ${toVal}`,
@@ -5069,13 +5097,12 @@
                 };
 
                 SCENIC_CORRIDORS['custom_active'] = dynamicCorridor;
-                selectCorridor('custom_active', 0);
-
-                const totalStopsShown = dynamicRoutes[0] ? dynamicRoutes[0].stops.length : 0;
                 if (totalRoutesFound === 1) {
-                    showMapToast(`✓ Found route (${dynamicRoutes[0].distanceKm} km) with ${totalStopsShown} attractions along the way!`);
+                    selectCorridor('custom_active', 0);
+                    await selectAlternativeRoute(0);
                 } else {
-                    showMapToast(`✓ Found ${dynamicRoutes.length} routes from ${fromVal} to ${toVal}!`);
+                    selectCorridor('custom_active', -1);
+                    showMapToast(`✓ Found ${dynamicRoutes.length} routes! Select a route to see all attractions.`);
                 }
 
             } catch (err) {
