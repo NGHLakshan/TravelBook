@@ -3621,7 +3621,7 @@
         function classifyStopCategory(stop) {
             const text = `${stop.name || ''} ${stop.type || ''} ${stop.desc || ''}`.toLowerCase();
             if (text.includes('waterfall') || text.includes('falls') || text.includes('cascade') || text.includes('ella')) return 'waterfalls';
-            if (text.includes('temple') || text.includes('vihara') || text.includes('kovil') || text.includes('devalaya') || text.includes('church') || text.includes('mosque') || text.includes('monastery') || text.includes('stupa') || text.includes('buddha') || text.includes('shrine') || text.includes('fort') || text.includes('heritage') || text.includes('historic') || text.includes('ruin') || text.includes('archaeological') || text.includes('museum')) return 'temples';
+            if (text.includes('temple') || text.includes('vihara') || text.includes('kovil') || text.includes('devalaya') || text.includes('church') || text.includes('mosque') || text.includes('monastery') || text.includes('stupa') || text.includes('dagoba') || text.includes('buddha') || text.includes('shrine') || text.includes('pirivena')) return 'temples';
             if (text.includes('viewpoint') || text.includes('lookout') || text.includes('peak') || text.includes('mountain') || text.includes('gap') || text.includes('tea') || text.includes('estate') || text.includes('rock') || text.includes('bend')) return 'viewpoints';
             if (text.includes('national park') || text.includes('forest') || text.includes('sanctuary') || text.includes('reserve') || text.includes('botanical') || text.includes('garden') || text.includes('lake') || text.includes('reservoir') || text.includes('dam') || text.includes('beach') || text.includes('zoo')) return 'nature';
             return 'landmarks';
